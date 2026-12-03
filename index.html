@@ -532,7 +532,7 @@ nav button.on{background:transparent;color:var(--ink);border-radius:0;box-shadow
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v84 · 12/3 缺的要有替代';
+const APP_VERSION='v85 · 12/3 修開始煮沒反應';
 const COLORS=['#C2410C','#1B5FA8','#237A3B','#7C3AED','#B0124F','#0B7285','#8A4B00'];
 const KLABEL={ingredient:'食材',seasoning:'調味料',tool:'器具',shopping:'採買'};
 const KINDS=['ingredient','seasoning','tool','shopping'];
@@ -1387,7 +1387,7 @@ function dcSplit(s){
 function dcSplitList(t){const out=[];let cur='',d=0;for(const ch of String(t)){if('（('.includes(ch))d++;if('）)'.includes(ch))d=Math.max(0,d-1);if(d===0&&'、;；'.includes(ch)){if(cur.trim())out.push(cur.trim());cur=''}else cur+=ch}if(cur.trim())out.push(cur.trim());return out}
 function dcPrepItems(steps){const items=[];
   steps.forEach(ps=>{const ls=String(ps.task||'').split(/\n+/).map(x=>x.replace(/^[\s・\-•*\d.、]+/,'').trim()).filter(Boolean);
-    (ls.length>1?ls.slice(1):ls).forEach(l=>{const m=l.match(/^([^：:]{1,8})[：:](.+)$/),g=m?m[1].trim():'',body=m?m[2].trim():l;
+    (ls.length>1?ls.slice(1):ls).forEach(l=>{const m=l.match(/^([^：:]{1,8})[：:](.+)$/),g=m?m[1].trim():'';let body=m?m[2].trim():l;
       if(!m&&/備料[：:]?$/.test(l))return;
       let use=null;const am=body.match(/^(.*?)\s*(?:→|->|➜|⇒)\s*(.+)$/);
       if(am){body=am[1].trim();use=dcSplitList(am[2].replace(/[。]$/,'')).map(u=>{const q=u.match(/^(.*?[^\s\d.])\s*((?:約\s*)?[\d.½¼一二兩三四五半~～\-\/]+\s*[^\s\d]{0,3})$/);return q?{dish:q[1].trim(),q:q[2].trim()}:{dish:u.trim(),q:''}})}
