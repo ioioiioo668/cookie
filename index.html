@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<script>
+/* 平板（iPad 等）：把版面寬度固定成橫放 900、直放 600，讓瀏覽器整頁等比放大，字和留白一起變大 */
+(function(){try{
+  var t=navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)>=700;
+  if(!t)return;document.documentElement.classList.add('tab');
+  var m=document.querySelector('meta[name=viewport]');
+  function set(){var land=matchMedia('(orientation: landscape)').matches;m.setAttribute('content','width='+(land?900:600)+', viewport-fit=cover')}
+  set();addEventListener('orientationchange',function(){setTimeout(set,60)});matchMedia('(orientation: landscape)').addEventListener('change',set);
+}catch(e){}})();
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="我家廚房">
+<meta name="theme-color" content="#F2EBDF">
+<title>我家廚房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F6;--surf:#fff;--ink:#1A1A1A;--sub:#6B6B66;--line:#E5E3DD;--acc:#C2410C;--accs:#FBE9DF;--blu:#1B5FA8;--blus:#E3EEFA;--grn:#237A3B;--grns:#E4F3E8;--amb:#8A4B00;--ambs:#FFF1D6;--warn:#B42318;--warns:#FDECEA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer;color:inherit}
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body.kit{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+main{padding:calc(26px + env(safe-area-inset-top)) 20px 0}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--sub)}
+.h1{font-size:36px;font-weight:800;line-height:1.12;letter-spacing:-1px;margin:4px 0 0}
+.sub{color:var(--sub);font-size:14px}
+.grow{flex:1;min-width:0}
+.btn{height:50px;border:0;border-radius:16px;padding:0 18px;font-size:16px;font-weight:800;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.acc{background:var(--acc)}
+.btn.line{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.soft{background:var(--surf);border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+.btn.sm{height:38px;border-radius:12px;padding:0 14px;font-size:14px}
+.btn.w{width:100%}
+.btn:disabled,.link:disabled{opacity:.4}
+button{transition:transform .08s,filter .15s,opacity .15s}
+button:active{transform:scale(.96)}
+button.busy{filter:grayscale(1);opacity:.45;pointer-events:none}
+.link{border:0;background:none;color:var(--sub);font-size:14px;font-weight:700;min-height:44px;padding:0 6px}
+.iconbtn{width:44px;height:44px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.kt{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:#fff;color:var(--grn);margin-left:4px;white-space:nowrap;vertical-align:middle;border:1px solid var(--grns)}
+.kt.p{color:#A61E4D;border-color:#FBD3E0}.kt.n{color:var(--sub);border-color:var(--line)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;flex:none}
+.err{color:var(--warn);font-size:14px;margin:8px 0;line-height:1.5}
+.empty{text-align:center;color:var(--sub);padding:36px 0;line-height:1.7}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.ver{margin:34px 0 8px;font-size:11px;line-height:1.6;color:#9A968E}
+input.in,textarea,select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;font-size:16px;background:#fff;font-family:inherit;color:var(--ink)}
+textarea{min-height:96px;resize:vertical;line-height:1.55}
+input.in:focus,textarea:focus{outline:0;border-color:var(--ink)}
+
+/* 導覽 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;height:52px;border:0;border-radius:16px;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
+nav button.on{background:var(--ink);color:#fff;font-weight:800}
+
+/* 廚房 */
+.khead{display:flex;align-items:center;justify-content:space-between}
+.ksw{display:flex;align-items:baseline;gap:13px}
+.ksw button{border:0;background:none;padding:0;font-size:19px;font-weight:500;color:var(--sub);letter-spacing:-.5px;display:flex;align-items:baseline;gap:3px;min-height:44px}
+.ksw button.on{font-size:30px;font-weight:800;color:var(--ink)}
+.ksw small{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:0}
+.shelf{margin-bottom:20px}
+.shelf-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);display:inline-flex;align-items:center;gap:7px;font-size:16px;font-weight:700;text-align:left}
+.chip small{font-size:13px;font-weight:500;opacity:.7}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip img{width:26px;height:26px;border-radius:7px;object-fit:cover;margin-left:-6px}
+.shelf.used .chip{background:none;border-style:dashed;color:var(--sub)}.shelf.used .chip.on{background:var(--ink);color:#fff;border-style:solid}
+.act button.pm{min-width:52px;font-size:17px}
+.rail{height:3px;border-radius:2px;background:var(--line);margin-top:12px}
+.act{margin-top:10px;background:var(--ink);color:#fff;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px}
+.act-t{flex:1 0 100%;font-size:14px;font-weight:700;padding:4px 6px 2px;color:#D6D3CC}
+.act button{height:42px;border:0;border-radius:11px;background:#333;color:#fff;font-size:14px;font-weight:700;padding:0 13px}
+.act-m{font-size:13px;font-weight:500;color:#FFD9C7;margin-top:3px;line-height:1.5}
+.chip .mm{font-size:11px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--accs);color:var(--acc)}
+.chip.on .mm{background:#fff}
+.act button.main{background:#fff;color:var(--ink)}
+.act button.del{color:#FF9B80}
+#dock{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:7;height:58px;background:var(--surf);border:1.5px solid var(--ink);border-radius:20px;display:none;align-items:center;gap:4px;padding:0 6px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+body.kit #dock{display:flex}
+#dock input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:none;height:44px;padding:0 4px;font-family:inherit;color:var(--ink)}
+#dock .btn{height:42px;border-radius:13px;padding:0 13px;font-size:14px}
+#dock .btn.soft{padding:0 10px}
+
+/* 今天 */
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:26px 0 4px;gap:10px}
+.ditem{border-bottom:1px solid var(--line)}
+.rowi{display:flex;align-items:center;gap:10px;min-height:68px;padding:8px 0}
+.rowmain{flex:1;min-width:0;border:0;background:none;text-align:left;padding:4px 0}
+.rowmain .t{font-size:18px;font-weight:700}
+.st{display:block;font-size:13px;font-weight:600;margin-top:3px;line-height:1.4}
+.st.ok{color:var(--grn)}.st.amb{color:var(--amb)}.st.warn{color:var(--warn)}
+.plus{width:42px;height:42px;border:1.5px solid var(--ink);border-radius:21px;background:none;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+.plus.on{background:var(--ink)}
+.wishtag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--acc);color:#fff}
+.ddet{padding:0 0 14px;font-size:14px;line-height:1.6;color:#3d3a35}
+.ddet h5{margin:10px 0 4px;font-size:12px;letter-spacing:1px;color:var(--sub)}
+.tg{display:inline-block;font-size:13px;padding:3px 9px;border-radius:99px;background:#EFEDE7;margin:2px 4px 2px 0}
+.tg.ok{background:var(--grns);color:var(--grn)}.tg.bad{background:var(--warns);color:var(--warn)}
+.tray{background:var(--surf);border:1.5px solid var(--line);border-radius:24px;padding:16px}
+.tray-i{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700}
+.msel{flex:1 0 100%;display:flex;align-items:center;gap:8px;margin:2px 0 4px 16px;font-size:14px;font-weight:600;color:var(--sub)}
+.msel select{width:auto;max-width:72%;height:38px;padding:0 10px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:16px;font-family:inherit;color:var(--ink)}
+.setline{display:flex;width:100%;align-items:center;justify-content:space-between;border:0;background:none;padding:14px 0;font-size:15px;font-weight:600}
+.setline u{color:var(--acc);text-decoration:none;font-weight:800}
+.pc{background:var(--ink);color:#fff;border-radius:28px;padding:20px}
+.pc .eyebrow{color:#B8B5AD}
+.pc-top{display:flex;align-items:center;justify-content:space-between;min-height:32px}
+.pc-names{font-size:20px;font-weight:800;line-height:1.5;margin-top:6px}
+.pc-names div{display:flex;align-items:center}
+.pc-time{display:flex;align-items:baseline;gap:6px;margin:12px 0 14px}
+.pc-time .big{font-size:50px;font-weight:800;line-height:1}
+.pc-time .m{font-size:13px;color:#B8B5AD;margin-left:6px}
+.pc-go{background:#fff;color:var(--ink);height:56px;border-radius:18px;font-size:17px;margin-top:14px}
+.pc-row{display:flex;gap:6px;margin-top:8px}
+.pc-row button{flex:1;height:44px;border:0;border-radius:13px;background:#2E2E2E;color:#fff;font-size:14px;font-weight:700}
+.badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.badge.ok{background:#21452D;color:#A7E3B3}
+.badge.no{background:#3A3A3A;color:#D6D3CC;border:0}
+.warnbox ul{margin:4px 0 0;padding-left:20px}
+.warnbox{margin-top:12px;background:var(--warns);color:var(--warn);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.55}
+
+/* 時間軌 */
+.lanes{position:relative}
+.ln{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ln .l{width:42px;font-size:11px;font-weight:700;color:var(--sub);flex:none}
+.ln .bar{position:relative;flex:1;height:13px;border-radius:6px;background:#EFEDE7}
+.lanes.dark .bar{background:#2E2E2E}.lanes.dark .l{color:#B8B5AD}
+.ln .b{position:absolute;top:0;bottom:0;border-radius:6px;box-sizing:border-box}
+.ln .b.w{border:1.5px dashed}
+.ln .b.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.mbar{position:relative;height:14px;border-radius:7px;background:#EFEDE7;margin-top:2px}
+.mb{position:absolute;top:0;height:14px;border-radius:5px;box-shadow:0 0 0 1px var(--bg)}
+.mb.w{top:9px;height:5px;z-index:0}
+.mb:not(.w){z-index:1}
+.mb.cur{z-index:2;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.mnow{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px;z-index:3}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11px;font-weight:700;color:var(--sub)}
+.mleg span{display:inline-flex;align-items:center;gap:4px}
+.mleg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.mleg i.wl{height:4px;background:#A8A39A}
+.nowl{position:absolute;top:-6px;bottom:0;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+
+/* 底部面板 */
+.sheet{position:fixed;inset:0;background:rgba(26,26,26,.5);z-index:40;display:none;align-items:flex-end}
+.sheet.show{display:flex}
+.panel{background:var(--bg);width:100%;max-height:90vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
+.grab{width:40px;height:5px;border-radius:3px;background:#D6D3CC;margin:0 auto 12px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ph h3{margin:0;font-size:24px;font-weight:800}
+.info h4{margin:14px 0 4px;font-size:12px;letter-spacing:1px;color:var(--sub)}
+.info ul{margin:0;padding-left:20px;line-height:1.65}
+.info a{color:var(--blu)}
+.prow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.prow input[type=checkbox]{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.seg{display:flex;background:#EFEDE7;border-radius:14px;padding:4px}
+.seg button{flex:1;height:42px;border:0;border-radius:11px;background:none;font-size:15px;font-weight:600;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:0 0 6px}
+.slist{border-left:2px solid var(--line);margin-left:6px}
+.si{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 0 12px 16px;position:relative}
+.si::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:4px;background:var(--c)}
+.si .m{font-size:12px;font-weight:700;color:var(--sub)}
+.si .t{font-size:16px;font-weight:700;line-height:1.45;margin-top:2px;white-space:pre-line}
+.si .n{font-size:13px;color:var(--sub);line-height:1.5;margin-top:3px}
+.si.wait .t{color:var(--blu)}
+.si.cur{background:var(--accs);border-radius:0 14px 14px 0}
+
+/* 烹調模式 */
+.cook{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+.cook.show{display:flex}
+.c-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.c-head{flex:none}
+.c-mid{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 2px 20px}
+.c-foot{flex:none;padding-top:4px}
+.ctask.long{font-size:19px;line-height:1.55}
+.cnext.side{margin:0 0 14px}
+.c-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{height:30px;padding:0 12px;border-radius:15px;color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center}
+.c-dish{display:inline-flex;align-items:center;font-size:14px;font-weight:700}
+.ctask{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.3px;margin-top:16px}
+.cnote{margin-top:18px;padding:4px 0 4px 14px;border-left:4px solid var(--line);font-size:16px;line-height:1.65;color:var(--sub)}
+.clist{list-style:none;margin:12px 0 0;padding:0}
+.clist li{font-size:19px;font-weight:600;line-height:1.5;padding:10px 0;border-bottom:1px solid var(--line)}
+.clist li b{display:inline-block;min-width:4.2em;margin-right:6px;color:var(--acc)}
+.station{display:flex;align-items:center;gap:14px;border:2.5px solid;border-radius:18px;padding:12px 16px}
+.st-l{font-size:12px;font-weight:800;letter-spacing:1px}
+.st-n{font-size:28px;font-weight:900;line-height:1.15;letter-spacing:-.5px}
+.stove{display:grid;grid-template-columns:repeat(2,34px);gap:6px;padding:8px;border-radius:12px;background:#fff;border:1.5px solid var(--line)}
+.bn{width:34px;height:34px;border-radius:50%;border:3px solid;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;box-sizing:border-box}
+.bn.on{color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px currentColor}
+.rtag{display:inline-block;color:#fff;font-weight:800;padding:1px 7px;border-radius:6px;font-size:12px}
+.cwait{margin-top:14px;border:1.5px dashed #9DBFE5;background:var(--blus);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:600;line-height:1.5;color:#123E6B}
+.cwait b{display:block;font-size:12px;letter-spacing:1px;color:var(--blu);margin-bottom:2px}
+.cwatch{margin-top:14px;background:var(--surf);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.cwatch b{display:block;font-size:12px;letter-spacing:1px;color:var(--acc);margin-bottom:4px}
+.cwatch .wr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-top:1px dashed var(--line);font-size:16px;line-height:1.45}
+.cwatch .wr:first-of-type{border-top:0}
+.cwatch .ws{color:var(--sub);font-weight:600}.cwatch .wa{color:var(--acc);font-weight:900}.cwatch .wd{font-weight:800}
+#tw{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:35;width:236px;background:var(--ink);color:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+#tw.min{width:auto;min-width:150px}
+.tw-h{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 10px;font-size:13px;font-weight:700;color:#D6D3CC;background:#2A2A2A;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tw-g{letter-spacing:-2px;opacity:.6}
+.tw-b{width:34px;height:34px;border:0;border-radius:10px;background:#3A3A3A;color:#fff;font-size:16px;font-weight:800;padding:0}
+.tw-r{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;border-top:1px solid #333}
+.tw-l{font-size:12px;color:#B8B5AD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-t{font-size:32px;font-weight:900;line-height:1.1;letter-spacing:.5px}
+.tw-x{height:38px;border:0;border-radius:10px;background:#3A3A3A;color:#fff;font-size:13px;font-weight:800;padding:0 9px;flex:none}
+.tw-x.stop{background:#fff;color:#B42318;font-size:15px;padding:0 14px}
+.tw-r.done{background:#B42318;animation:blink 1s steps(2) infinite}
+.tw-r.done .tw-l{color:#FFD9D4}
+@keyframes blink{50%{background:#7A1A12}}
+.tw-mini{display:flex;gap:10px;padding:6px 12px 8px;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.tw-mini .done{color:#FF9B80}
+.ccue{margin-top:16px;background:var(--grns);color:#173F24;border-radius:14px;padding:11px 14px;font-size:17px;font-weight:600;line-height:1.55}
+.ccue b{display:block;font-size:12px;letter-spacing:1px;color:var(--grn);margin-bottom:2px}
+.cnext{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--surf);border-radius:18px;padding:12px 14px;margin:12px 0}
+.cnext.wait{border:1.5px dashed #9DBFE5;background:var(--blus)}
+.cnext .tm{font-size:13px;font-weight:800;color:var(--sub);flex:none}
+.cnext .l{font-size:12px;font-weight:700;color:var(--sub)}
+.cnext.wait .l,.cnext.wait .tm{color:var(--blu)}
+.cnext .t{font-size:15px;font-weight:700;margin-top:1px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cbig{height:68px;border-radius:22px;font-size:20px}
+.cd{font-weight:800;color:var(--blu)}
+
+.brand,.desk-only{display:none}
+body.setup nav,body.setup #dock{display:none!important}
+body.setup{padding-left:0!important}
+.tgrid,.rgrid{display:block}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){
+  .mob-only{display:none!important}
+  .desk-only{display:block}
+  body,body.kit{padding:0 0 40px 240px}
+  nav{top:0;right:auto;width:240px;flex-direction:column;justify-content:flex-start;gap:6px;padding:28px 18px;border-top:0;border-right:1px solid var(--line)}
+  nav .brand{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px;padding:0 12px 22px}
+  nav button{flex:none;justify-content:flex-start;padding:0 16px;height:50px}
+  nav button:not(.on):hover{background:#EFEDE7;color:var(--ink)}
+  main{max-width:1180px;padding:44px 48px 0}
+  .h1{font-size:44px}
+  .tgrid.two{display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:40px;align-items:start}
+  .tgrid.two .tcol:first-child{position:sticky;top:24px}
+  .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+  .rgrid .sec-h:first-child{margin-top:26px}
+  .chips{gap:10px}
+  #dock{left:288px;right:48px;max-width:1084px;bottom:24px}
+  body.kit{padding-bottom:120px}
+  .sheet{align-items:center;justify-content:center}
+  .panel{width:600px;max-width:92vw;max-height:84vh;border-radius:24px;padding:16px 28px 28px}
+  .grab{display:none}
+  .toast{bottom:40px}
+  .btn:not(:disabled):hover{filter:brightness(1.12)}
+  .btn.soft:not(:disabled):hover,.btn.line:not(:disabled):hover{background:#F3F1EC;filter:none}
+  .link:not(:disabled):hover{color:var(--ink)}
+  .rowmain:hover .t{color:var(--acc)}
+  .chip:not(.on):hover{border-color:var(--ink)}
+  .si:hover{background:#F3F1EC}
+  /* 烹調模式：左邊目前這一步，右邊全部步驟 */
+  .cook{display:none;padding:24px 40px;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) auto;column-gap:36px}
+  .cook.show{display:grid}
+  .c-head{grid-column:1;grid-row:1}
+  .c-mid{grid-column:1;grid-row:2;padding-right:8px}
+  .c-foot{grid-column:1;grid-row:3}
+  .c-foot .cnext{display:none}
+  .cook .cside{grid-column:2;grid-row:1/4;min-height:0;overflow-y:auto;border-left:1px solid var(--line);padding-left:24px}
+  .ctask{font-size:28px}
+  .ctask.long{font-size:22px}
+  /* 內容區：步驟文字在左，「邊煮邊留意／好了的樣子」在右，寬螢幕一眼看完 */
+  .c-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  .c-r:empty{display:none}
+  .c-body:has(.c-r:empty){grid-template-columns:1fr}
+  .cbig{height:64px}
+}
+/* iPad 等平板（觸控）：直向整體放大 1.4 倍；橫向放大 1.2 倍，側欄和欄寬縮一點，避免擠 */
+@media (min-width:700px) and (max-width:899px) and (min-height:600px) and (pointer:coarse){html:not(.tab){zoom:1.4}}
+@media (min-width:900px) and (min-height:560px) and (pointer:coarse){
+  html:not(.tab){zoom:1.2}
+  body,body.kit{padding-left:200px}
+  nav{width:200px;padding:24px 14px}
+  main{padding:32px 28px 0}
+  #dock{left:224px;right:28px}
+  .tgrid.two{grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:28px}
+  .rgrid{gap:28px}
+  .cook{grid-template-columns:minmax(0,1fr) 290px;column-gap:24px;padding:18px 24px}
+  .cook .cside{padding-left:18px}
+  .cbig{height:72px;font-size:22px}
+}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;z-index:60;max-width:88%;display:none;text-align:center}
+/* 手機橫放：維持手機版，內容置中不要拉太寬 */
+@media (max-height:559px) and (pointer:coarse){main{max-width:640px;margin-left:auto;margin-right:auto}}
+/* iPhone：輸入框字小於 16px，點下去 Safari 會自動放大畫面且不會縮回 */
+@media (pointer:coarse){input,textarea,select{font-size:max(16px,1em)}}
+/* 手機烹調模式：上下欄壓扁，把空間留給步驟內容 */
+@media (max-width:899px),(max-height:559px) and (pointer:coarse){
+  .cook .c-top{margin-bottom:6px}
+  .cook .c-mid{padding:8px 2px 8px}
+  .cook .station{padding:6px 12px;border-radius:14px;gap:10px}
+  .cook .st-n{font-size:21px}
+  .cook .stove{grid-template-columns:repeat(2,26px);padding:5px;gap:4px}
+  .cook .bn{width:26px;height:26px;font-size:12px}
+  .cook .ctask{margin-top:10px}
+  .cook .c-foot .cnext{padding:8px 12px;margin:6px 0 8px;border-radius:14px}
+  .cook .c-foot .cnext .t{-webkit-line-clamp:1;font-size:14px}
+  .cook .cbig{height:58px;font-size:19px}
+  .cook .c-foot .link{padding-top:6px;padding-bottom:4px}
+}
+
+/* 雙爐模式 */
+#cook.dual{display:none}#cook.dual.show{display:flex!important;flex-direction:column}#cook.dual>*{grid-column:auto!important;grid-row:auto!important}
+.dc-ph{font-size:13px;font-weight:800;color:var(--sub)}
+.dc-mode{font-size:13px;font-weight:800;color:var(--sub);border:1.5px solid var(--line);border-radius:10px;padding:4px 10px;background:#fff}
+.dc-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dc-intro{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.dc-intro b{display:block;font-size:21px}.dc-intro span{font-size:14px;color:var(--sub);line-height:1.6}
+.dc-st{display:flex;align-items:center;gap:10px;border:2px solid var(--c);border-radius:16px;padding:12px;margin-bottom:10px;background:color-mix(in srgb,var(--c) 8%,#fff)}
+.dc-st .t{flex:1;font-size:17px;font-weight:800;line-height:1.45}.dc-st .w{font-size:14px;font-weight:600;color:var(--sub);margin-top:2px}
+.dc-st button{flex:none;background:var(--c);color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;border:0}
+.dc-st.ok{opacity:.45}.dc-st .ck{font-weight:900;color:var(--c);font-size:20px}
+.dc-prep{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:4px 14px}
+.dc-ph2{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.dc-ph2 b{font-size:20px;flex:1}.dc-ph2 span{color:var(--sub);font-size:14px}
+.dc-all{font-size:14px;font-weight:800;color:#15803D;border:1.5px solid #15803D;border-radius:10px;padding:5px 12px;background:#fff}
+.dc-chk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none}
+.dc-chk .bx{flex:none;width:28px;height:28px;border-radius:9px;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.dc-chk.on .bx{background:#15803D;border-color:#15803D}.dc-chk.on .ct{color:var(--sub);text-decoration:line-through}
+.dc-chk .ct{font-size:17px;font-weight:700;line-height:1.5}.dc-chk .ct b{color:var(--acc);margin-right:6px}
+.dc-chips{display:flex;flex-wrap:wrap;gap:8px;flex:none}.dc-chips:empty{display:none}
+.dc-prep,.dc-chips+.dc-scroll{margin-top:0}
+.dc-chip{flex:1 1 120px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:7px 10px;font-size:13px;white-space:nowrap;min-width:0}
+.dc-chip .n{font-weight:900;color:var(--c)}.dc-chip .l{overflow:hidden;text-overflow:ellipsis;min-width:0}.dc-chip .v{margin-left:auto;font-weight:900}
+.dc-chip button{display:none;border:0;background:var(--c);color:#fff;font-weight:900;border-radius:8px;padding:4px 8px;font-size:12px}
+.dc-chip.ring{border-color:var(--c);animation:dcp 1s infinite}.dc-chip.ring button{display:block}
+.cook .c-top+.dc-chips{margin-bottom:10px}
+.dc-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.dc-lanes{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.dc-side{display:flex;flex-direction:column;gap:8px;flex:none}
+.dl{flex:1;min-height:0;min-width:0;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 8%,#fff);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column}
+.dl.alarm{animation:dcp 1s infinite}
+@keyframes dcp{50%{box-shadow:0 0 0 5px var(--c)}}
+.dl .dh{display:flex;align-items:center;gap:8px;flex:none}.dl .dh .rtag{font-size:15px;padding:3px 10px;border-radius:8px}
+.dl .dd{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:800}.dl .dn{margin-left:auto;font-size:12px;font-weight:800;color:var(--sub)}
+.dl .bd{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:6px 0}.dl .bi{margin:auto 0;display:flex;flex-direction:column}
+.dtask{font-size:21px;font-weight:900;line-height:1.4}.dsub{font-size:15px;font-weight:600;line-height:1.55;margin-top:4px}
+.dw{font-size:15px;font-weight:700;color:var(--blu);margin-top:6px;line-height:1.5}
+.dt{display:flex;align-items:baseline;gap:8px;margin-top:6px;color:var(--c)}.dt .v{font-size:17px;font-weight:900}.dt .u{font-size:13px;font-weight:700;color:var(--sub)}
+.dt.w .v{font-size:38px;line-height:1.1}
+.dc-go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:2px solid var(--c);color:var(--c);background:#fff;border-radius:12px;padding:8px 14px;font-size:16px;font-weight:800}
+.dc-re{margin-left:auto;border:0;background:none;font-size:12px;font-weight:700;color:var(--sub);text-decoration:underline}
+.dl.sm .dc-go{display:none}
+.dbar{height:5px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:4px}.dbar i{display:block;height:100%;width:0;background:var(--c)}
+.dwatch{margin-top:8px;font-size:15px;line-height:1.5}.dwatch b{color:var(--c)}
+.dcue{margin-top:6px;font-size:14px;font-weight:700;color:#15803D;background:#E6F4EA;border-radius:10px;padding:4px 10px;align-self:flex-start}
+.dnote{margin-top:6px;font-size:13px;color:var(--sub)}
+.dl .df{flex:none;display:flex;align-items:center;gap:10px}
+.dl .nx{flex:1;min-width:0;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-undo{font-size:13px;font-weight:700;color:var(--sub);padding:8px 4px;border:0;background:none}
+.dc-done{flex:none;background:var(--c);color:#fff;font-weight:900;font-size:19px;border-radius:16px;padding:0 24px;height:54px;border:0}
+.dl.sm{flex:none;flex-direction:row;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-width:2px;border-radius:14px}.dl.sm .dh .dd,.dl.sm .dh .dn,.dl.sm .nx,.dl.sm .dc-undo,.dl.sm .dcue,.dl.sm .dw{display:none}.dl.sm .bd{padding:0;flex:1;min-width:0;overflow:hidden}.dl.sm .bi{margin:0}.dl.sm .dtask{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl.sm .dt.w{margin-top:0}
+.dl.sm .dtask{font-size:15px}.dl.sm .dt:not(.w){display:none}.dl.sm .dsub,.dl.sm .dwatch,.dl.sm .dbar{display:none}.dl.sm .dt.w .v{font-size:20px}.dl.sm .dc-done{height:38px;font-size:15px;padding:0 14px;border-radius:12px}.dl.sm .dh .rtag{font-size:13px}
+.dl.fin{flex:.35;align-items:center;justify-content:center;text-align:center;font-size:17px}.dl.fin.sm{flex:none}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){
+  .dc-main{flex-direction:row}.dc-lanes{flex-direction:row}.dc-side{width:300px;overflow-y:auto}.dc-side .dc-chip{flex:1 1 100%}
+  .dl.fin{flex:1}.dtask{font-size:27px}.dt.w .v{font-size:54px}.dwatch{font-size:17px}.dc-done{height:64px;font-size:22px}
+  .dc-scroll{max-width:760px;width:100%;margin:0 auto}
+}
+
+.wk{margin-bottom:18px}.wk-row{display:flex;align-items:center;gap:10px;margin:6px 0}.wk-row>span{width:72px;font-size:14px;font-weight:700;color:var(--sub)}
+.wk .seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.wk .seg button{white-space:nowrap;padding:6px 12px;font-size:14px;font-weight:700;border:0;background:#fff;color:var(--sub)}.wk .seg button.on{background:var(--ink);color:#fff}
+.wk-day{border-top:1px solid var(--line);padding:10px 0}.wk-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.wk-dh b{font-size:16px}
+.wk-d{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:15px;font-weight:600}.wk-d .sub{font-weight:500;font-size:13px}
+.wk-w{font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:6px;padding:1px 6px;margin-right:6px}
+.wk-m{flex:none;font-size:12px;font-weight:700;color:var(--acc);background:var(--accs);border-radius:8px;padding:2px 8px}
+.wk-note{font-size:13px;color:#1B5FA8;background:#E7F0FA;border-radius:8px;padding:4px 10px;margin-top:6px}
+.wk-buy{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;font-size:15px}
+.wk-buy .bx{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px}
+.wk-buy.on .bx{background:#15803D;border-color:#15803D}.wk-buy .sub{display:block;font-size:12px;margin-top:1px}.wk-buy>.sub{flex:none;font-size:12px}
+
+.hb-top{display:flex;align-items:center;width:100%;border:0;background:none;padding:0}
+.hb-peek{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hb-peek span{font-size:13px;background:var(--bg,#F3F1EC);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.hb-i{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}.hb-i.ed{background:var(--accs)}
+.hb-add{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.hb-cats{display:flex;flex-wrap:wrap;gap:6px}.hb-cats button{font-size:13px;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;color:var(--sub)}.hb-cats button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (max-width:899px){nav{gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}nav button{flex-direction:column;gap:2px;height:54px;font-size:12px;border-radius:14px}}
+
+.cd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 12px}.cd-stats div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+.cd-stats b{display:block;font-size:30px;font-weight:900;color:var(--acc);line-height:1.1}.cd-stats span{font-size:12px;color:var(--sub);font-weight:700}
+.cd-goal{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600}.cd-goal b{color:var(--acc)}.cd .link{color:var(--sub)}
+.cd-bar{height:8px;border-radius:4px;background:var(--line);margin:8px 0 14px;overflow:hidden}.cd-bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.cd-mh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cd-mh b{font-size:18px}.cd-mh .iconbtn{font-size:26px;font-weight:700;line-height:1}.cd-mh .sub{margin-right:auto}
+.cd-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cd-wk span{text-align:center;font-size:12px;font-weight:800;color:var(--sub);padding:4px 0}
+.cd,.cd button{color:var(--ink)}.cd-d{position:relative;aspect-ratio:1;border:0;border-radius:12px;background:none;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cd-d.on{background:var(--acc);color:#fff!important}.cd-d.td{box-shadow:inset 0 0 0 2px var(--ink)}.cd-d.sel{outline:3px solid #F2B79A;outline-offset:1px}.cd-d.fut{color:#C9C5BD!important}
+.cd-d i{position:absolute;right:3px;bottom:2px;line-height:0}
+.cd-det{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.cd-dh{display:flex;align-items:baseline;justify-content:space-between}.cd-dh b{font-size:17px}
+.cd-e{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+
+.tm{background:#F6F4EF;border-radius:14px;padding:10px 12px;margin:6px 0 4px}.tm-h{font-size:12px;font-weight:800;color:var(--sub);margin:6px 0 2px}
+.tm-r{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:14px;line-height:1.45}.tm-r b{font-variant-numeric:tabular-nums;white-space:nowrap}.tm-r b.over{color:var(--acc)}
+.tm-p{font-size:11px;white-space:nowrap;min-width:58px;text-align:right}
+.tm-n{flex:none;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){.cd-d{aspect-ratio:auto;height:56px;font-size:17px}.cd{max-width:760px}.cd-stats{max-width:760px}}
+.cd-praise{background:var(--accs);border-radius:18px;padding:14px 16px;margin:8px 0 12px}.cd-praise b{display:block;font-size:19px;color:#8A2D07}.cd-praise>span{display:block;font-size:14px;color:#8A2D07;opacity:.85;margin-top:2px;line-height:1.6}
+.cd-more{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cd-more span{font-size:12px;font-weight:700;color:#8A2D07;background:#fff;border-radius:99px;padding:3px 10px}
+.dc-cheer{flex:none;font-size:16px;font-weight:800;color:#8A2D07;background:var(--accs);border-radius:14px;padding:10px 14px;margin-bottom:10px;line-height:1.5}
+.pc-cheer{font-size:14px;font-weight:700;color:#8A2D07;margin:4px 2px 8px;line-height:1.5}
+.cheer-pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99;background:#fff;border:2px solid var(--acc);border-radius:20px;padding:20px 22px;width:min(86vw,420px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.18);transition:opacity .5s}
+.cheer-pop b{display:block;font-size:20px;line-height:1.5;color:#8A2D07}.cheer-pop span{display:block;margin-top:6px;font-size:13px;color:var(--sub)}.cheer-pop.out{opacity:0}
+.cd-day{font-size:15px;font-weight:800;color:#8A2D07;background:var(--accs);border-radius:12px;padding:8px 12px;margin:8px 0 2px;line-height:1.5}
+.cd-anim{animation:cdin .35s ease}@keyframes cdin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.stsw{display:inline-flex;align-items:center;gap:0;margin:18px 0 0;font-size:12px;color:var(--sub)}.stsw span{margin-right:8px}.stsw button{font:inherit;font-size:12px;padding:3px 10px;min-height:0;border:1px solid var(--line);background:transparent;color:var(--sub)}.stsw button:first-of-type{border-radius:999px 0 0 999px}.stsw button:last-of-type{border-radius:0 999px 999px 0;border-left:0}.stsw button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.stepmode{display:flex;align-items:center;gap:10px;margin:6px 0 6px}.stepmode>span{font-size:14px;color:var(--sub);flex:none}.stepmode .pseg{flex:1;margin:0}
+.dc-chk .ct{flex:1;min-width:0}.dc-chk .dd{flex:none;max-width:42%;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:2px}.dc-chk .dd span{font-size:13px;line-height:1.35;color:var(--ink);background:rgba(176,100,74,.10);border:1px solid rgba(176,100,74,.25);border-radius:8px;padding:2px 8px;text-align:right}.dc-chk .dd i{font-style:normal;color:var(--acc)}.dc-chk.on .dd{opacity:.55}.dc-chk .dd em{font-style:normal}.dc-chk .dd .sh{display:none}@media (max-width:600px){.dc-chk .dd .fl{display:none}.dc-chk .dd .sh{display:inline}.dc-chk .dd span{white-space:nowrap}}
+.dc-chk .ct .dn{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-top:2px}.dc-chk.on .ct .dn{text-decoration:none}
+
+/* ═══════ 大人繪本風格 ═══════ */
+:root{--bg:#F2EBDF;--surf:#FBF7F0;--ink:#3B332C;--sub:#8C7E6E;--line:#DDD2C1;--acc:#B0644A;--accs:#EFDCCF;--blu:#46657A;--blus:#E2E7E6;--grn:#6F7A4E;--grns:#E6E8D8;--amb:#93692B;--ambs:#F3E6CC;--warn:#A8452F;--warns:#F3DDD3}
+html,body,button,input,textarea,select{font-family:"Iansui","PingFang TC","Noto Sans TC",serif}
+body *{font-weight:400!important}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(rgba(60,40,20,.045) .8px,transparent 1px) 0 0/4px 4px}
+.h1{letter-spacing:2px}
+.eyebrow{letter-spacing:4px;color:var(--sub)}
+.btn{border-radius:10px}.btn.acc{background:var(--acc)}
+.btn.soft{background:transparent;border:1px solid var(--line)}.btn.line{border-width:1px}
+.tray,.cd,.dc-prep,.dc-intro{background:var(--surf);border:1px solid var(--line)!important;box-shadow:none;border-radius:8px}
+.chip{border:1px solid var(--line);background:var(--surf);border-radius:999px}.chip.on{background:var(--ink);border-color:var(--ink)}
+.plus{border-width:1px}
+nav{background:#EAE1D2;border-top:1px solid var(--line)}
+nav svg{display:none}
+nav button{letter-spacing:3px;font-size:14px}
+nav button.on{background:transparent;color:var(--ink);border-radius:0;box-shadow:inset 0 -2px 0 var(--acc)}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){nav button.on{box-shadow:inset 3px 0 0 var(--acc)}}
+.ksw button.on{color:var(--ink)}
+#dock{border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.kt{border-color:var(--line)}
+.dl{border-width:1.5px!important;border-radius:10px;background:color-mix(in srgb,var(--c) 6%,#FBF7F0)!important}
+.dc-done,.dc-go{border-radius:10px}
+.dc-cheer,.cd-praise,.cd-day{background:var(--accs);color:#7A3E2A}
+.cd-praise b,.cd-praise>span,.cd-more span{color:#7A3E2A}
+.cd-d{border-radius:50%}.cd-d.on{background:var(--acc)}.cd-d.on i{display:none}
+.cheer-pop{border:1px solid var(--line);border-radius:10px;background:var(--surf)}.cheer-pop b{color:var(--ink)}
+/* 今天：插畫與目錄 */
+.ill{margin:calc(-26px - env(safe-area-inset-top)) -20px 0;height:270px;overflow:hidden;position:relative}
+.ill svg{display:block;width:100%;height:100%}
+.tdate{font-size:12px;letter-spacing:4px;color:var(--sub);margin-top:16px}
+.tq{margin-top:12px;font-size:15px;line-height:1.9;color:#5E5348}.tq::before{content:"";display:block;width:28px;height:1px;background:var(--acc);margin-bottom:8px}
+.toc{margin:16px 0 6px;border-top:1px solid var(--line)}
+.toc button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 2px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;letter-spacing:1px;text-align:left}
+.toc small{margin-left:auto;font-size:12px;color:var(--sub)}
+/* 日曆 */
+.hm-h{display:flex;justify-content:space-between;font-size:12px;letter-spacing:3px;color:var(--sub);margin:22px 0 10px}
+.heat{display:flex;gap:3px;justify-content:space-between}.hc{display:flex;flex-direction:column;gap:3px}
+.heat i,.hm-lg i{width:10px;height:10px;border-radius:2px;display:block;background:#E4DACB}
+.heat i.h1,.hm-lg i.h1{background:#DDB29F}.heat i.h2,.hm-lg i.h2{background:#C4826A}.heat i.h3,.hm-lg i.h3{background:#9C4F37}.heat i.hx{background:transparent}
+.heat i.sel{outline:1.5px solid var(--ink);outline-offset:1px}
+.hm-lg{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--sub);margin-top:8px}.hm-lg span{margin-left:auto}
+.mchart{display:flex;justify-content:space-between;align-items:flex-end;height:118px;margin-bottom:34px;border-bottom:1px solid var(--line);padding:0 6px}
+.mchi{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--sub)}.mchi i{width:22px;background:#D9C7B4;border-radius:3px 3px 0 0;display:block}.mchi i.cur{background:var(--acc)}.mchi em{font-style:normal;color:#5E5348}.mchi span{margin-bottom:-22px}
+.bdg{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.bdg .b{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;background:var(--surf)}
+.bdg .b i{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#FBF7F0;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:11px}
+.bdg .b.off{opacity:.45}.bdg .b.off i{background:#CDBFAA}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){.ill{margin:-44px -48px 0;height:300px}.heat i{width:13px;height:13px}}
+.pseg{display:flex;gap:0;margin:14px 0 6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.pseg button{flex:none;border:0;background:none;padding:10px 14px 9px;font-size:15px;letter-spacing:2px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.pseg button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.dl.mid{flex:.8}.dl.mid .dtask{font-size:18px}.dl.mid .dc-done{height:48px;font-size:17px}
+.dl .rsub{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--surf)}
+@media (max-width:899px),(max-height:559px) and (pointer:coarse){.dc-side{display:contents}.dl.mid{order:3;min-height:0}.dc-main{flex-direction:column}.dc-lanes{flex:2}}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){.dc-side{width:340px}.dl.mid{flex:1;min-height:260px}}
+@media (max-width:899px),(max-height:559px) and (pointer:coarse){.dc-main.three .dtask{font-size:17px;line-height:1.45}.dc-main.three .dwatch,.dc-main.three .dnote{display:none}.dc-main.three .dc-go{margin-top:6px;padding:5px 12px;font-size:14px}.dc-main.three .dc-done{height:46px;font-size:17px}.dc-main.three .dl{padding:10px 12px}.dc-chips{order:4}}
+.dl .dh .rtag,.dl .rsub{white-space:nowrap;flex:none}.dl .dh .dd{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gstat{display:flex;flex-wrap:wrap;gap:8px;flex:none;margin-bottom:10px}
+.gs{flex:1 1 140px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:7px 10px;font-size:13px;min-width:0;white-space:nowrap}
+.gs .n{color:var(--c);flex:none}.gs .l{overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink)}.gs .v{margin-left:auto;flex:none}
+.gs.idle{opacity:.55}.gs.idle .l{color:var(--sub)}
+.gs button{display:none;border:0;background:var(--c);color:#fff;border-radius:8px;padding:3px 8px;font-size:12px}
+.gs.ring{border-color:var(--c);animation:dcp 1s infinite}.gs.ring button{display:block}
+.gcard{flex:1;min-height:0;overflow-y:auto;border:1.5px solid var(--c,var(--line));border-radius:12px;background:color-mix(in srgb,var(--c,#B0644A) 6%,#FBF7F0);padding:16px 18px;display:flex;flex-direction:column}
+.gcard.fin{justify-content:center;text-align:center}
+.gh{display:flex;align-items:center;gap:8px}.gh .rtag{font-size:15px;padding:3px 10px;border-radius:8px;white-space:nowrap}.gh .dd{display:inline-flex;align-items:center;gap:5px;font-size:14px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.gh .dn{margin-left:auto;font-size:12px;color:var(--sub)}
+.gwait{margin-top:10px;background:var(--ambs);color:#6B4A12;border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.5}
+.gbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0}
+.gbody .dtask{font-size:24px;line-height:1.5}.gw{margin-top:10px;font-size:15px;color:var(--sub);line-height:1.6}
+.gbtn{flex:none;color:#fff;border:0}
+.gnx{flex:none;margin-top:12px;font-size:13px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
+.gnx div{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gnx .rtag{font-size:11px;padding:1px 7px;border-radius:6px;flex:none;color:#fff}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){.gcard{max-width:760px;width:100%;margin:0 auto;padding:24px 30px}.gstat{max-width:760px;width:100%;margin:0 auto 12px}.gbody .dtask{font-size:30px}}
+.ss-mask{position:absolute;inset:0;background:rgba(40,30,20,.18);z-index:5}
+.ss{position:absolute;left:0;right:0;bottom:0;max-height:58%;z-index:6;background:var(--surf);border-top:3px solid var(--c);border-radius:18px 18px 0 0;padding:16px 20px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(60,40,20,.18);animation:ssin .3s ease}
+@keyframes ssin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.ss-h{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--c);flex:none}.ss-h .rtag{color:#fff;font-size:13px;padding:2px 9px;border-radius:7px}.ss-h .dd{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-b{flex:1;min-height:0;overflow-y:auto;padding:10px 0}.ss-b .dtask{font-size:21px;line-height:1.5}
+.ss-f{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#cook.dual{position:fixed}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){.ss{left:50%;right:auto;width:620px;margin-left:-310px;max-height:50%}}
+.ss-pill{flex:1 1 100%;display:flex;align-items:center;gap:8px;border:1px dashed var(--c);background:var(--surf);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink);min-width:0;text-align:left}
+.ss-pill .rtag{flex:none;color:#fff;font-size:12px;padding:1px 8px;border-radius:6px}.ss-pill .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ss-pill b{color:var(--c);font-size:18px;font-weight:400}
+</style>
+</head>
+<body>
+<main id="main"></main>
+
+<div id="dock">
+  <button class="iconbtn" aria-label="拍照加入" onclick="dockCam()" id="dockCamBtn"></button>
+  <input id="dockTxt" type="text" enterkeyhint="done" autocomplete="off">
+  <button class="btn soft" id="dockAI" onclick="dockAI()">AI 辨識</button>
+  <button class="btn" id="dockAdd" onclick="dockAdd()">加入</button>
+</div>
+
+<nav aria-label="主選單">
+  <div class="brand">我家廚房</div>
+  <button data-tab="today" onclick="goTab('today')"></button>
+  <button data-tab="week" onclick="goTab('week')"></button>
+  <button data-tab="kitchen" onclick="goTab('kitchen')"></button>
+  <button data-tab="recipe" onclick="goTab('recipe')"></button>
+  <button data-tab="habit" onclick="goTab('habit')"></button>
+</nav>
+
+<div class="cook" id="cook"></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div id="tw" style="display:none"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" style="display:none">
+
+<script>
+const APP_VERSION='v84 · 12/3 缺的要有替代';
+const COLORS=['#C2410C','#1B5FA8','#237A3B','#7C3AED','#B0124F','#0B7285','#8A4B00'];
+const KLABEL={ingredient:'食材',seasoning:'調味料',tool:'器具',shopping:'採買'};
+const KINDS=['ingredient','seasoning','tool','shopping'];
+const LOCS=['冷藏','冷凍','常溫'];
+const PACE={fast:'趕快',normal:'正常',relaxed:'從容'};
+let tab='today',kind='ingredient',cache={},settings={people:2,burners:2,maxMinutes:60,style:'',pace:'normal'},setLoaded=false;
+let planDishes=[],dishes=[],picked=new Set(),plan=null,planSavedId=null,timer=null,KEYS=null,wake=null;
+let shopSel=new Set(),sel=null,search='',searching=false,openDish=-1,openRec=null,editingId=null;
+let pending=[],addSrc='text',lastThumb='',usage=[];
+let ci=0,cookStart=0,cdEnd=0;
+
+/* ─── 小工具 ─── */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2800)}
+/* 按下按鈕立刻變灰；有等伺服器的，等回應完才恢復（避免重複按） */
+let lastBtn=null;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;
+  b.classList.add('busy');b._p=b._p||0;lastBtn=b;setTimeout(()=>{if(!b._p)b.classList.remove('busy')},350)},true);
+/* ─── 呼叫後端：在 Apps Script 裡用 google.script.run；放在 Netlify 等網站時用 fetch 呼叫 Apps Script API ─── */
+const API_URL='https://script.google.com/macros/s/AKfycbwWrMhf9nJqJLwB6MeN6SstAwMAUoMfR4YntoRFIHBPfqA5_8ioPnobnPGPR3s536lXlA/exec';   // ← 放到 Netlify 前，把 Apps Script「網頁版 API」部署網址貼在這裡（留空的話，第一次打開會請使用者貼）
+const WEB=!(window.google&&google.script&&google.script.run);
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function apiUrl(){return API_URL||lsGet('kc_api')||''}
+function syncCode(){return lsGet('kc_code')||''}
+async function callApi(fn,args){
+  const url=apiUrl();if(!url)throw new Error('還沒設定伺服器網址');
+  let r;
+  try{r=await fetch(url,{method:'POST',body:JSON.stringify({code:syncCode(),key:lsGet('kc_key')||'',fn,args})})}
+  catch(e){throw new Error('NetworkError：連不到伺服器，請檢查網路或伺服器網址')}
+  let j;try{j=await r.json()}catch(e){throw new Error('伺服器回應看不懂（HTTP '+r.status+'），請確認伺服器網址是「網頁版 API」的部署網址')}
+  if(!j.ok)throw new Error(j.error||'伺服器錯誤');
+  return j.result;
+}
+function run(fn,...args){
+  const b=lastBtn&&lastBtn.classList.contains('busy')&&document.body.contains(lastBtn)?lastBtn:null;if(b)b._p++;
+  const done=()=>{if(b){b._p--;setTimeout(()=>{if(!b._p)b.classList.remove('busy')},200)}};
+  const fail=e=>{const m=String(e&&e.message||e).replace(/^(Exception|Error):\s*/,'');if(/還沒設定你的 Gemini 金鑰/.test(m)&&KEYS)KEYS.free=false;return new Error(m)};
+  if(WEB)return callApi(fn,args).then(r=>{done();return r},e=>{done();throw fail(e)});
+  return new Promise((res,rej)=>google.script.run.withSuccessHandler(r=>{done();res(r)}).withFailureHandler(e=>{done();rej(fail(e))})[fn](...args));
+}
+async function runRetry(fn,...args){try{return await run(fn,...args)}catch(e){if(/HTTP 0|NetworkError/.test(e.message)){await sleep(1500);return run(fn,...args)}throw e}}
+const ICONS={
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+ camera:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ today:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+ kitchen:'<path d="M4 9h16l-1.6 9a2 2 0 0 1-2 1.7H7.6a2 2 0 0 1-2-1.7L4 9z"/><path d="M8 9l3-5M16 9l-3-5"/>',
+ book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+ note:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
+ clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'};
+function ico(n,s,c,w){return `<svg width="${s||22}" height="${s||22}" viewBox="0 0 24 24" fill="none" stroke="${c||'currentColor'}" stroke-width="${w||1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`}
+/* AI 按鈕上的小標籤：只用免費金鑰 */
+let AIGEN=0;
+function noKey(){return !!KEYS&&!KEYS.free}
+function pbtn(js,label){return `<button class="btn soft w" style="margin-top:10px" onclick="AIGEN++;${js}">${label||'改用提示詞'}<span class="kt n">不用API</span></button>`}
+function kt(){if(!KEYS)return '';return KEYS.free?'<span class="kt">免費</span>':'<span class="kt n">未設金鑰</span>'}
+function keyLine(){
+  if(!KEYS)return '';
+  return '一般功能：'+esc(KEYS.model)+'・排流程/審核：'+esc(KEYS.modelPlan)+'・Gemini 金鑰 '+(KEYS.free?'✓':'✗ 尚未設定');
+}
+function verHtml(){return '<div class="ver">版本 '+APP_VERSION+(KEYS?'<br>'+keyLine():'')+'<br><button class="link" style="padding:0;min-height:36px;font-size:12px;color:var(--acc)" onclick="openKey()">'+(WEB?'設定（同步碼・金鑰）':KEYS&&KEYS.free?'金鑰設定':'設定金鑰')+'</button></div>'}
+/* 每個人用自己的免費 Gemini 金鑰（只存在自己的 Google 帳號裡） */
+function openKey(){
+  const has=KEYS&&KEYS.free,own=KEYS&&KEYS.own;
+  const syncBox=WEB?`<div class="eyebrow" style="margin-bottom:8px">同步碼</div>
+    <div class="tray" style="padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px"><b class="num grow" style="font-size:20px;letter-spacing:1px" id="codeTxt">${esc(syncCode())}</b><button class="btn soft sm" onclick="copyText(syncCode())">複製</button></div>
+    <div class="sub" style="margin-bottom:6px">在手機、電腦輸入同一組同步碼，就會看到同一份資料。請把它記下來，別給不相干的人。</div>
+    <button class="link" style="padding:0;color:var(--warn)" onclick="logout()">這台裝置登出同步碼</button>
+    <div style="height:18px"></div><div class="eyebrow" style="margin-bottom:8px">Gemini 金鑰</div>`:'';
+  openSheet(WEB?'設定':'你的 Gemini 金鑰',syncBox+`<div class="info" style="margin-bottom:12px">AI 功能（辨識、上網找菜、查用途…）要用你自己的免費 Gemini 金鑰，額度算你自己的。${WEB?'金鑰只存在這台裝置的瀏覽器裡，換裝置要再填一次。':'金鑰只存在你的 Google 帳號裡，別人看不到。'}<br>不設也沒關係，「用提示詞」的功能不需要金鑰。</div>
+    ${has?`<div class="tray" style="padding:12px 14px;margin-bottom:14px">目前使用中：結尾 <b class="num">${esc(KEYS.tail)}</b>${own?'':'（沿用管理者原本的設定）'}</div>`:''}
+    <div class="eyebrow" style="margin-bottom:8px">怎麼拿到免費金鑰</div>
+    <ol class="info" style="margin:0 0 14px;padding-left:20px;line-height:1.8"><li>打開 <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>，用你的 Google 帳號登入</li><li>按「建立 API 金鑰」（Create API key）</li><li>複製那一整串，貼到下面</li></ol>
+    <input class="in" id="keyIn" placeholder="貼上整串金鑰" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="status"></div>
+    <button class="btn w" style="margin-top:10px" id="keyBtn" onclick="saveKey()">儲存並測試</button>
+    ${own?'<button class="link" style="width:100%;color:var(--warn)" onclick="clearKey()">刪除我的金鑰</button>':''}`);
+}
+async function saveKey(){
+  const v=$('#keyIn').value.trim();if(!v){toast('先貼上金鑰');return}
+  $('#status').innerHTML='<p class="sub"><span class="spin"></span>測試中…</p>';
+  try{KEYS=await run('setMyKey',v);if(WEB)lsSet('kc_key',v.replace(/\s+/g,''));closeSheet();toast('金鑰已設定，可以用 AI 功能了');render()}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+}
+async function clearKey(){if(!confirm('刪除你的金鑰？之後 AI 功能要重新設定才能用。'))return;
+  if(WEB)lsSet('kc_key',null);
+  try{KEYS=await run('clearMyKey');closeSheet();toast('已刪除');render()}catch(e){toast('失敗：'+e.message)}}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('已複製'),()=>toast(t));else toast(t)}
+function logout(){if(!confirm('這台裝置登出同步碼？資料還在，之後輸入同一組同步碼就能回來。'))return;lsSet('kc_code',null);location.reload()}
+
+/* ═══════════ 網頁版：第一次使用（設定伺服器與同步碼） ═══════════ */
+const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newCode(){const a=new Uint32Array(16);crypto.getRandomValues(a);const c=[...a].map(x=>CODE_CH[x%CODE_CH.length]).join('');return c.match(/.{4}/g).join('-')}
+function normCode(v){const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===16?c.match(/.{4}/g).join('-'):''}
+function showSetup(msg){
+  document.body.classList.add('setup');
+  const needUrl=!apiUrl();
+  $('#main').innerHTML=`<div style="max-width:520px;margin:0 auto">
+   <div class="h1">我家廚房</div><div class="sub" style="margin:6px 0 22px">第一次在這台裝置使用，先設定一下。</div>
+   ${msg?'<div class="err" style="margin-bottom:12px">'+esc(msg)+'</div>':''}
+   ${needUrl?`<div class="tray" style="margin-bottom:16px"><div class="eyebrow" style="margin-bottom:8px">伺服器網址</div>
+     <input class="in" id="apiIn" placeholder="貼上 Apps Script 網頁版 API 網址（https://script.google.com/macros/s/…/exec）"><div class="sub" style="margin-top:6px">這個網址由管理者提供。</div></div>`:''}
+   <div class="tray" style="margin-bottom:16px"><div style="font-size:18px;font-weight:800">第一次用</div><div class="sub" style="margin:4px 0 12px">建立一組同步碼，你的資料會存在它底下。</div>
+     <input class="in" id="invIn" placeholder="邀請碼（管理者有設才需要，沒有就留空）" style="margin-bottom:10px">
+     <button class="btn acc w" onclick="setupNew()">建立我的同步碼</button></div>
+   <div class="tray" style="margin-bottom:16px"><div style="font-size:18px;font-weight:800">在別台裝置用過</div><div class="sub" style="margin:4px 0 12px">輸入同一組同步碼，就會看到同一份資料。</div>
+     <input class="in num" id="codeIn" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" style="margin-bottom:10px;letter-spacing:1px">
+     <button class="btn w" onclick="setupLogin()">登入</button></div>
+   <details class="sub" style="margin-top:8px"><summary style="cursor:pointer;min-height:44px">管理者：沿用原本 Google 試算表的資料</summary>
+     <input class="in" id="admIn" type="password" placeholder="管理密碼（指令碼屬性 ADMIN_PASS）" style="margin:8px 0 10px">
+     <button class="btn soft w" onclick="setupAdmin()">建立同步碼並接上原本的資料</button></details>
+   <div id="status"></div></div>`;
+}
+function takeUrl(){const el=$('#apiIn');if(!el)return true;const u=el.value.trim();
+  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u)){toast('請貼上正確的伺服器網址');return false}lsSet('kc_api',u);return true}
+async function register(code,opts,isNew){
+  if(!takeUrl())return;
+  $('#status').innerHTML='<p class="sub"><span class="spin"></span>連線中…</p>';
+  const prev=syncCode();lsSet('kc_code',code);
+  try{await run('registerCode',opts);
+    document.body.classList.remove('setup');
+    cache={};dishes=[];picked=new Set();plan=null;planDishes=[];planSavedId=null;KEYS=null;setLoaded=false;sugNote='';
+    if(isNew)openSheet('記下你的同步碼',`<div class="tray num" style="text-align:center;font-size:24px;font-weight:900;letter-spacing:2px">${esc(code)}</div>
+      <div class="info" style="margin:12px 0">在手機、電腦輸入這組碼，就能看到同一份資料。請截圖或抄下來；忘記的話，可以在任一台已登入的裝置，從頁面最下面的「設定」看到。</div>
+      <button class="btn w" onclick="copyText('${code}')">複製同步碼</button>`);
+    startApp();
+  }catch(e){lsSet('kc_code',prev||null);$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+}
+function setupNew(){register(newCode(),{mode:'new',invite:($('#invIn').value||'').trim()},true)}
+function setupLogin(){const c=normCode($('#codeIn').value);if(!c){toast('同步碼是 16 個英數字');return}register(c,{mode:'check'},false)}
+function setupAdmin(){const p=$('#admIn').value;if(!p){toast('請輸入管理密碼');return}register(newCode(),{mode:'admin',admin:p},true)}
+function mdy(){const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()}
+function ul(a){return a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(typeof x==='string'?x:(x.title?x.title+'：'+(x.idea||''):JSON.stringify(x)))+'</li>').join('')+'</ul>':''}
+function sec(t,body){return body?'<h4>'+t+'</h4>'+body:''}
+
+/* ─── 底部面板 ─── */
+function openSheet(title,body){
+  $('#panel').innerHTML='<div class="grab"></div><div class="ph"><h3>'+title+'</h3><button class="link" onclick="closeSheet()">關閉</button></div>'+body;
+  $('#sheet').classList.add('show');
+}
+function closeSheet(){$('#sheet').classList.remove('show')}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* ─── 導覽 ─── */
+function drawNav(){
+  const L={today:['today','今天'],week:['list','這週'],kitchen:['kitchen','廚房'],recipe:['cal','日曆'],habit:['note','習慣']};
+  document.querySelectorAll('nav button').forEach(b=>{const k=b.dataset.tab,on=k===tab;b.classList.toggle('on',on);b.innerHTML=ico(L[k][0],20,null,on?2.1:1.7)+L[k][1]});
+}
+function goTab(t){tab=t;sel=null;searching=false;search='';drawNav();document.body.classList.toggle('kit',t==='kitchen');window.scrollTo(0,0);render()}
+function render(){if(tab==='kitchen')return renderKitchen();if(tab==='recipe')return renderRecipes();if(tab==='week')return renderWeek();if(tab==='habit')return renderHab();return renderToday()}
+
+/* ═══════════ 廚房 ═══════════ */
+async function loadKind(k){if(!cache[k]){const r=await run('listItems',k);if(!r)throw new Error('伺服器回傳空值，請確認已貼上最新版 Code.gs 並重新部署');cache[k]=r}return cache[k]}
+async function renderKitchen(){
+  updDock();
+  if(!cache[kind]){
+    $('#main').innerHTML=khead()+'<div class="empty"><span class="spin"></span>載入中…</div>';
+    try{await loadKind(kind)}catch(e){$('#main').innerHTML=khead()+'<div class="err">'+esc(e.message)+'</div>';return}
+  }
+  if(tab!=='kitchen')return;
+  drawKitchen();
+  KINDS.filter(k=>!cache[k]).forEach(k=>loadKind(k).then(()=>{if(tab==='kitchen'&&!searching)drawKitchen()}).catch(()=>{}));
+}
+function setKind(k){kind=k;sel=null;search='';searching=false;renderKitchen()}
+function khead(){
+  const cnt=k=>!cache[k]?'':k==='shopping'?cache[k].filter(x=>x.status!=='已買').length||'':cache[k].filter(x=>!isUsed(x)).length;
+  const sw=KINDS.map(k=>`<button class="${k===kind?'on':''}" onclick="setKind('${k}')">${KLABEL[k]}<small class="num">${cnt(k)}</small></button>`).join('');
+  return `<div class="khead"><div class="ksw">${sw}</div><button class="iconbtn" aria-label="搜尋" onclick="toggleSearch()">${ico(searching?'x':'search')}</button></div>`;
+}
+function drawKitchen(){
+  $('#main').innerHTML=khead()+
+    (searching?`<input id="q" class="in" placeholder="搜尋${KLABEL[kind]}" value="${esc(search)}" oninput="search=this.value;drawShelves()" style="margin:8px 0 14px">`
+      :`<div class="sub" style="margin:2px 0 20px">${kind==='ingredient'?'依存放位置排列・點一下就能操作':kind==='shopping'?'勾選買好的，一鍵加進庫存':'點一下看用途與用法（第一次會上網查）'}</div>`)+
+    '<div id="shelves"></div>'+verHtml();
+  drawShelves();
+}
+function toggleSearch(){searching=!searching;search='';drawKitchen();if(searching)setTimeout(()=>$('#q')&&$('#q').focus(),50)}
+function isUsed(x){return /^用完/.test(String(x.note||''))}
+function prevLoc(x){const p=String(x.note||'').split(':')[1];return LOCS.includes(p)?p:'冷藏'}
+function locOf(x){return LOCS.includes(x.note)?x.note:'冷藏'}
+const CN={'零':0,'一':1,'二':2,'兩':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10};
+function cnNum(t){if(t==='半')return .5;let f=t.match(/^(\d+)\/(\d+)$/);if(f)return +f[1]/+f[2];f=t.match(/^(.+)分之(.)$/);if(f){const a=cnNum(f[1]),b=CN[f[2]];return a&&b?b/a:null}if(/^\d+(\.\d+)?$/.test(t))return +t;
+  if(t==='十')return 10;let m=t.match(/^([一二兩三四五六七八九])?十([一二三四五六七八九])?$/);if(m)return (m[1]?CN[m[1]]:1)*10+(m[2]?CN[m[2]]:0);
+  return t.length===1&&t in CN?CN[t]:null}
+function parseQty(q){const m=String(q||'').trim().match(/^(約\s*)?(\d+\/\d+|\d+(?:\.\d+)?|[一二兩三四五六七八九十]+分之[一二三四五六七八九]|[一二兩三四五六七八九十]+|半)(\s*)(.*)$/);
+  if(!m)return null;const n=cnNum(m[2]);if(n==null)return null;return {n,pre:m[1]||'',sp:m[3],unit:m[4]}}
+function fmtN(n){return String(Math.round(n*10)/10)}
+function drawShelves(){
+  if(kind==='shopping')return drawShop();
+  const all=cache[kind]||[],q=search.trim();
+  if(!all.length){$('#shelves').innerHTML=`<div class="empty">還沒有${KLABEL[kind]}<br>在下方輸入框打字，或按相機拍照加入</div>`;return}
+  const items=q?all.filter(x=>String(x.name).includes(q)):all;
+  const act=items.filter(x=>!isUsed(x)),used=items.filter(isUsed);
+  const groups=kind==='ingredient'?LOCS.map(l=>[l,act.filter(x=>locOf(x)===l)]).filter(g=>g[1].length):[[kind==='seasoning'?'全部調味料':'全部器具',act]];
+  if(used.length)groups.push(['用完了・點一下加回',used]);
+  if(!items.length){$('#shelves').innerHTML='<div class="empty">找不到「'+esc(q)+'」</div>';return}
+  $('#shelves').innerHTML=groups.map(([l,arr])=>{const s=arr.find(x=>x.id===sel),u=/^用完/.test(l);
+    return `<div class="shelf${u?' used':''}"><div class="shelf-h"><span class="eyebrow">${l}</span><span class="sub num">${arr.length}</span></div>
+      <div class="chips">${arr.map(chipHtml).join('')}</div>${s?actHtml(s):''}<div class="rail"></div></div>`}).join('');
+}
+function drawShop(){
+  const all=cache.shopping||[],q=search.trim(),f=x=>!q||String(x.name).includes(q);
+  const todo=all.filter(x=>x.status!=='已買'&&f(x)),done=all.filter(x=>x.status==='已買'&&f(x)).slice(0,12);
+  [...shopSel].forEach(id=>{if(!todo.some(x=>x.id===id))shopSel.delete(id)});
+  const ds=todayDishes();
+  let h=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+    <button class="btn soft sm" onclick="shopSuggest(true)">${ico('search',16)}依今天的菜建議${kt()}</button>
+    <button class="btn soft sm" onclick="shopPrompt()">用提示詞建議<span class="kt n">不用API</span></button>
+    <button class="btn soft sm" onclick="shopSuggest(false)">只加缺的（不用 AI）</button></div>
+    <div class="sub" style="margin:-8px 0 16px">${ds.length?'今天的菜：'+ds.map(d=>esc(d.name)).join('、'):'先到「今天」選菜，才能依菜單建議'}</div>
+    <div id="shopStatus"></div>`;
+  h+=`<div class="shelf-h"><span class="eyebrow">要買</span><span class="sub num">${todo.length}</span></div>`;
+  h+=todo.length?todo.map(x=>{const on=shopSel.has(x.id);
+    return `<div class="ditem"><div class="rowi"><button class="plus ${on?'on':''}" aria-label="${on?'取消勾選':'勾選'} ${esc(x.name)}" onclick="shopSel.has('${x.id}')?shopSel.delete('${x.id}'):shopSel.add('${x.id}');drawShop()">${on?ico('check',20,'#fff',2.4):''}</button>
+      <div class="grow"><div style="font-size:17px;font-weight:700">${esc(x.name)} <span class="sub">${esc(x.qty||'')}</span></div>
+      <div class="sub" style="margin-top:2px">${esc(x.cat||'食材')}${x.note?'・'+esc(x.note):''}</div></div>
+      <button class="iconbtn" aria-label="移除" onclick="delShop('${x.id}')">${ico('x',18,'#6B6B66')}</button></div></div>`}).join('')
+    :'<div class="sub" style="padding:10px 0 4px">清單是空的。用上面的按鈕依菜單建議，或在下方輸入列自己加。</div>';
+  if(todo.length)h+=`<button class="btn acc w" style="margin-top:14px" id="buyBtn" onclick="buyNow()" ${shopSel.size?'':'disabled'}>買好了，加進庫存（${shopSel.size} 項）</button>
+    <button class="link" style="width:100%" onclick="todo_all()">全選</button>`;
+  if(done.length)h+=`<div class="shelf-h" style="margin-top:26px"><span class="eyebrow">最近買過</span></div><div class="chips">${done.map(x=>`<button class="chip" style="border-style:dashed;color:var(--sub);background:none" onclick="reShop('${x.id}')">${esc(x.name)}<small>再買</small></button>`).join('')}</div>`;
+  $('#shelves').innerHTML=h;
+}
+function todo_all(){(cache.shopping||[]).filter(x=>x.status!=='已買').forEach(x=>shopSel.add(x.id));drawShop()}
+function todayDishes(){return plan&&planDishes.length?planDishes:pickedList()}
+function shopPrompt(){const ds=todayDishes();if(!ds.length){toast('先到「今天」選要煮的菜');return}
+  pasteFlow('用提示詞建議採買','buildShopPrompt',[ds,settings],'parseShopText',x=>[x],async r=>{cache.shopping=r.list;
+    toast(r.added?'建議了 '+r.added+' 項（已存在的不重複加）':'AI 認為不用買什麼');
+    if(tab!=='kitchen'||kind!=='shopping'){kind='shopping';goTab('kitchen')}else drawKitchen()},'不會用到 API 額度。複製後貼給任一個 AI。')}
+async function shopSuggest(ai){
+  const ds=todayDishes();if(!ds.length){toast('先到「今天」選要煮的菜');return}
+  if(ai&&noKey())return shopPrompt();
+  if(tab!=='kitchen'||kind!=='shopping'){closeSheet();kind='shopping';goTab('kitchen');await sleep(50)}
+  const st=$('#shopStatus');
+  try{
+    if(ai){if(st)st.innerHTML='<p class="sub"><span class="spin"></span>AI 正在比對菜單和庫存…（約 10～20 秒）</p>'+pbtn('shopPrompt()');
+      const g=++AIGEN,r=await runRetry('suggestShopping',ds,settings);if(g!==AIGEN)return;cache.shopping=r.list;toast(r.added?'AI 建議了 '+r.added+' 項（已存在的不重複加）':'AI 認為不用買什麼')}
+    else{const miss=[];ds.forEach(d=>(d.missing||[]).forEach(m=>miss.push({name:m,cat:'食材',note:d.name})));
+      if(!miss.length){toast('今天的菜沒有缺少的主要材料');return}
+      cache.shopping=await run('addShopping',miss);toast('已加入缺少的 '+miss.length+' 項')}
+    if(tab==='kitchen'&&kind==='shopping')drawKitchen();
+  }catch(e){const t=$('#shopStatus');if(t)t.innerHTML='<div class="err">'+esc(e.message)+'</div>'+(ai?pbtn('shopPrompt()'):'');else toast(e.message)}
+}
+async function buyNow(){
+  const ids=[...shopSel];if(!ids.length)return;$('#buyBtn').disabled=true;
+  try{const r=await run('buyShopping',ids);
+    (cache.shopping||[]).forEach(x=>{if(ids.includes(x.id))x.status='已買'});shopSel.clear();cache.ingredient=null;cache.seasoning=null;
+    drawKitchen();toast('已加進庫存：新增 '+r.added+'、加回 '+r.restored+'、合併數量 '+r.merged);
+    loadKind('ingredient').catch(()=>{});loadKind('seasoning').then(()=>{if(tab==='kitchen')drawKitchen()}).catch(()=>{})}
+  catch(e){toast('失敗：'+e.message);$('#buyBtn').disabled=false}
+}
+async function delShop(id){cache.shopping=cache.shopping.filter(x=>x.id!==id);shopSel.delete(id);drawKitchen();try{await run('deleteItem',id)}catch(e){toast('刪除失敗：'+e.message)}}
+async function reShop(id){const x=cache.shopping.find(y=>y.id===id);if(!x)return;x.status='待買';drawKitchen();try{await run('saveItem',{id,type:'shopping',status:'待買'})}catch(e){toast('失敗：'+e.message)}}
+function chipHtml(it){return `<button class="chip ${it.id===sel?'on':''}" onclick="tapChip('${it.id}')">${it.thumb?`<img src="${esc(it.thumb)}" alt="">`:''}<span>${esc(it.name)}</span>${it.qty?'<small>'+esc(it.qty)+'</small>':''}${it.memo?'<span class="mm" title="'+esc(it.memo)+'">註</span>':''}</button>`}
+function tapChip(id){sel=sel===id?null:id;drawShelves()}
+function findIt(id){return (cache[kind]||[]).find(x=>x.id===id)}
+function actHtml(it){
+  const id=it.id,t=`<div class="act-t">${esc(it.name)}${it.qty?'・'+esc(it.qty):''}${it.memo?'<div class="act-m">'+esc(it.memo)+'</div>':''}</div>`,mb=`<button onclick="editMemo('${id}')">${it.memo?'改註解':'加註解'}</button>`;
+  if(isUsed(it)){
+    const p=prevLoc(it),others=LOCS.filter(l=>l!==p).map(l=>`<button onclick="restore('${id}','${l}')">加回${l}</button>`).join('');
+    return `<div class="act"><div class="act-t">${esc(it.name)}・已用完</div><button class="main" onclick="restore('${id}','${p}')">加回${p}</button>${others}<button class="del" onclick="delItem('${id}')">永久刪除</button></div>`;
+  }
+  if(kind==='ingredient'){
+    const mv=LOCS.filter(l=>l!==locOf(it)).map(l=>`<button onclick="moveLoc('${id}','${l}')">移到${l}</button>`).join('');
+    return `<div class="act">${t}<button class="pm" aria-label="減 1" onclick="bump('${id}',-1)">−1</button><button class="pm" aria-label="加 1" onclick="bump('${id}',1)">+1</button><button onclick="editQty('${id}')">改數量</button><button class="main" onclick="useUp('${id}')">用完了</button>${mb}${mv}<button class="del" onclick="delItem('${id}')">刪除</button></div>`;
+  }
+  return `<div class="act">${t}<button class="main" onclick="showInfo('${id}')">${it.info?'看用途・用法':'查用途・用法'}</button>${it.info?'':`<button onclick="infoByPrompt('${id}')">用提示詞查</button>`}${mb}<button class="del" onclick="delItem('${id}')">刪除</button></div>`;
+}
+async function useUp(id){
+  const it=findIt(id);if(!it)return;
+  try{await run('applyUsage',[{id,name:it.name,used:it.qty||'全部',remaining:'',finished:true}],'手動標記用完');
+    it.note='用完:'+locOf(it);it.qty='';sel=null;drawKitchen();toast(it.name+' 移到「用完了」，下次點一下就能加回')}
+  catch(e){toast('失敗：'+e.message)}
+}
+async function bump(id,d){
+  const it=findIt(id);if(!it)return;
+  const p=parseQty(it.qty);
+  if(!p&&it.qty){toast('數量「'+it.qty+'」不是數字開頭，請用「改數量」');editQty(id);return}
+  const n=(p?p.n:0)+d;
+  if(n<=0){if(confirm(it.name+' 減完就沒了，移到「用完了」？'))useUp(id);return}
+  const q=(p?p.pre:'')+fmtN(n)+(p?p.sp+p.unit:''),old=it.qty;it.qty=q;drawShelves();
+  try{await run('saveItem',{id,type:'ingredient',qty:q})}catch(e){it.qty=old;drawShelves();toast('失敗：'+e.message)}
+}
+async function restore(id,loc,qty){
+  const it=findIt(id);if(!it)return;const old={note:it.note,qty:it.qty};
+  it.note=loc;if(qty!=null)it.qty=qty;sel=qty==null?id:null;drawKitchen();
+  try{await run('saveItem',Object.assign({id,type:it.type,note:loc},qty!=null?{qty}:{}));
+    if(qty==null){toast('已加回'+loc+'，順手改一下數量');editQty(id)}}
+  catch(e){Object.assign(it,old);drawKitchen();toast('失敗：'+e.message)}
+}
+function editMemo(id){
+  const it=findIt(id);if(!it)return;
+  openSheet(esc(it.name)+'・註解',`<div class="sub" style="margin-bottom:10px">寫下這樣東西實際是什麼、怎麼用，AI 推薦和排流程時會照這個理解，不會只看名稱。</div>
+    <textarea id="memoIn" placeholder="${kind==='ingredient'?'例如：已經蒲燒調味過的魚腹排，只要加熱；或：是冷凍熟水餃，直接下鍋':kind==='seasoning'?'例如：牛頭牌沙茶醬，偏鹹，用量要少':'例如：Panasonic NN-BS1700，有蒸、烤、微波模式'}">${esc(it.memo||'')}</textarea>
+    <div id="status"></div><button class="btn w" style="margin-top:12px" onclick="saveMemo('${id}')">儲存</button>`);
+  setTimeout(()=>$('#memoIn')&&$('#memoIn').focus(),80);
+}
+async function saveMemo(id){
+  const it=findIt(id),v=$('#memoIn').value.trim();
+  try{await run('saveItem',{id,type:it.type,memo:v});it.memo=v;closeSheet();drawShelves();toast(v?'已存註解':'已清除註解')}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+}
+function editQty(id){
+  const it=findIt(id);if(!it)return;
+  openSheet(esc(it.name)+'・剩多少',`<input class="in" id="remain" placeholder="例如：剩 2 顆" value="${esc(it.qty||'')}">
+    <div id="status"></div><button class="btn w" style="margin-top:12px" onclick="saveQty('${id}')">更新</button>`);
+  setTimeout(()=>$('#remain').focus(),80);
+}
+async function saveQty(id){
+  const it=findIt(id),r=$('#remain').value.trim();
+  try{await run('applyUsage',[{id,name:it.name,used:'（手動更新）',remaining:r,finished:false}],'手動更新剩餘');
+    it.qty=r;closeSheet();drawShelves();toast('已更新')}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+}
+async function moveLoc(id,l){
+  const it=findIt(id);if(!it)return;const old=it.note;it.note=l;drawShelves();
+  try{await run('saveItem',{id,type:'ingredient',note:l});toast(it.name+' 移到'+l)}catch(e){it.note=old;drawShelves();toast('失敗：'+e.message)}
+}
+async function delItem(id){if(kind==='tool')cache._toolChanged=true;
+  const it=findIt(id);if(!it||!confirm('刪除「'+it.name+'」？'))return;
+  cache[kind]=cache[kind].filter(x=>x.id!==id);sel=null;drawKitchen();
+  try{await run('deleteItem',id)}catch(e){toast('刪除失敗：'+e.message)}
+}
+function infoByPrompt(id){const it=findIt(id);if(!it)return;
+  pasteFlow('用 Gemini App 查「'+esc(it.name)+'」','buildInfoPrompt',[it.type,it.name+(it.memo?'（'+it.memo+'）':'')],'saveInfoText',t=>[id,it.type,t],r=>{if(r&&r.info)it.info=r.info;drawShelves();showInfo(id)})}
+async function showInfo(id,force){
+  const it=findIt(id);if(!it)return;
+  if(force)it.info=null;
+  if(!it.info){
+    openSheet(esc(it.name),'<p class="sub"><span class="spin"></span>正在上網查「'+esc(it.name)+'」…（約 10～30 秒）</p>');
+    try{const r=await run('enrichItem',id,it.type,it.name+(it.memo?'（'+it.memo+'）':''));Object.assign(it,r)}
+    catch(e){openSheet(esc(it.name),'<div class="err">查詢失敗：'+esc(e.message)+'</div><button class="btn w" onclick="showInfo(\''+id+'\',true)">重試'+kt()+'</button><button class="btn soft w" style="margin-top:8px" onclick="infoByPrompt(\''+id+'\')">用提示詞查（不用 API）</button>');return}
+  }
+  const i=it.info||{},note=i.no_search?'<div class="sub" style="margin-bottom:8px">⚠️ 這次沒有上網查，是 AI 依自己的知識寫的，特定品牌或型號可能不準。可以改用提示詞重查。</div>':i.pasted?'<div class="sub" style="margin-bottom:8px">這份說明來自你貼上的 AI 回覆。</div>':'';
+  openSheet(esc(it.name),note+'<div class="info">'+infoHtml(it)+'</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn soft" style="flex:1" onclick="showInfo(\''+id+'\',true)">重新查詢'+kt()+'</button><button class="btn soft" style="flex:1" onclick="infoByPrompt(\''+id+'\')">用提示詞查</button></div>');
+}
+function infoHtml(it){
+  const i=it.info||{};let h='';
+  if(it.type==='seasoning')h+=sec('類別',esc(i.category))+sec('主要用途',ul(i.uses))+sec('怎麼用',ul(i.how))+sec('常見料理',ul(i.dishes))+sec('保存',esc(i.storage))+sec('可替代',esc(i.substitute));
+  else h+=sec('簡介',esc(i.intro))+sec('使用說明',ul(i.how))+sec('清潔保養',ul(i.care))+sec('網路菜譜',ul(i.recipes))+sec('網友心得',ul(i.reviews));
+  if(i.sources&&i.sources.length)h+='<h4>參考來源</h4>'+i.sources.map(s=>'<div><a href="'+esc(s.url)+'" target="_blank">'+esc(s.title)+'</a></div>').join('');
+  return h||'（沒有查到內容）';
+}
+
+/* 底部輸入列 */
+function updDock(){
+  $('#dockCamBtn').innerHTML=ico('camera');
+  $('#dockTxt').placeholder=kind==='ingredient'?'蒜頭 一大顆，蔥 兩把…':kind==='seasoning'?'醬油，味醂，白胡椒…':kind==='shopping'?'要買：大蒜，醬油 1瓶…':'電鍋，氣炸鍋…';
+  $('#dockCamBtn').style.display=kind==='shopping'?'none':'';
+  $('#dockAI').style.display=kind==='ingredient'?'':'none';
+}
+$('#dockTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dockAdd()}});
+function localParse(t){
+  return t.split(/[\n,，、;；]+/).map(x=>x.trim()).filter(Boolean).map(seg=>{
+    const m=seg.match(/^(\S+)\s+(.+)$/);return m?{name:m[1],qty:m[2],on:true}:{name:seg,qty:'',on:true}});
+}
+async function saveList(list,thumb){if(kind==='tool')cache._toolChanged=true;
+  const saved=await run('saveItems',list.map(p=>({type:kind,name:p.name.trim(),qty:p.qty||'',thumb:thumb||''})));
+  if(!saved)throw new Error('伺服器沒有回傳資料，可能不是最新版 Code.gs');
+  cache[kind]=saved.slice().reverse().concat(cache[kind]||[]);return saved.length;
+}
+async function dockAdd(){
+  const inp=$('#dockTxt'),t=inp.value.trim();if(!t){inp.focus();return}
+  if(kind==='shopping'){const b=$('#dockAdd');b.disabled=true;
+    try{cache.shopping=await run('addShopping',localParse(t).map(x=>({name:x.name,qty:x.qty,cat:'食材'})));inp.value='';drawKitchen();toast('已加入採買清單')}
+    catch(e){toast('加入失敗：'+e.message)}b.disabled=false;return}
+  const list=kind==='ingredient'?localParse(t):t.split(/[\n,，、;；]+/).map(s=>s.trim()).filter(Boolean).map(n=>({name:n,qty:''}));
+  const b=$('#dockAdd');b.disabled=true;
+  let back=0;
+  if(kind==='ingredient'){const rest=[];
+    for(const p of list){const u=(cache.ingredient||[]).find(x=>isUsed(x)&&x.name===p.name.trim());
+      if(u){try{await restore(u.id,prevLoc(u),p.qty||'');back++}catch(e){}}else rest.push(p)}
+    list.length=0;rest.forEach(x=>list.push(x));
+    if(!list.length){inp.value='';b.disabled=false;sel=null;drawKitchen();toast('已加回 '+back+' 項（原本用完的）');return}}
+  try{const n=await saveList(list,'');inp.value='';drawKitchen();toast('已加入 '+n+' 項'+(back?'、加回 '+back+' 項':'')+(kind==='ingredient'?'（新的放在冷藏）':''))}
+  catch(e){toast('加入失敗：'+e.message)}
+  b.disabled=false;
+}
+async function dockAI(){
+  const t=$('#dockTxt').value.trim();if(!t){$('#dockTxt').focus();toast('先在輸入框打字');return}
+  addSrc='text';pending=[];
+  if(noKey())return dockAIPrompt();const g=++AIGEN;
+  openSheet('AI 辨識','<div id="status"><p class="sub"><span class="spin"></span>AI 辨識中… '+kt()+'</p>'+pbtn('dockAIPrompt()')+'</div><div id="preview"></div>');
+  try{const r=await runRetry('parseIngredientText',t);if(g!==AIGEN)return;pending=(r||[]).map(x=>({...x,on:true}));
+    $('#status').innerHTML=pending.length?'':'<div class="err">沒有辨識到食材</div>';$('#preview').innerHTML=previewHtml()}
+  catch(e){if(g!==AIGEN)return;$('#status').innerHTML='<div class="err">AI 辨識失敗：'+esc(e.message)+'<br>可以直接按輸入列的「加入」（不用 AI）。</div>'+pbtn('dockAIPrompt()')}
+}
+function showPending(title){openSheet(title,'<div id="status">'+(pending.length?'':'<div class="err">沒有辨識到內容</div>')+'</div><div id="preview">'+previewHtml()+'</div>')}
+function dockAIPrompt(){const t=$('#dockTxt').value.trim();if(!t){closeSheet();$('#dockTxt').focus();toast('先在輸入框打字');return}
+  addSrc='text';pasteFlow('用提示詞辨識','buildIngTextPrompt',[t],'parseItemList',x=>[x],r=>{pending=(r||[]).map(x=>({...x,on:true}));showPending('AI 辨識')},'不會用到 API 額度。複製後貼給任一個 AI（Gemini App、ChatGPT…）。')}
+function photoPrompt(){addSrc='photo';lastThumb='';pasteFlow('用提示詞辨識照片','buildPhotoPrompt',[kind],'parseItemList',x=>[x],r=>{pending=(r||[]).map(x=>({...x,on:true}));showPending('拍照辨識')},
+  '不會用到 API 額度。打開 Gemini App，<b>先附上照片</b>，再貼上提示詞送出。')}
+function dockCam(){if(noKey())return photoPrompt();const f=$('#file');f.value='';f.onchange=()=>{if(f.files[0]){addSrc='photo';pending=[];openSheet('拍照辨識','<div id="status"></div><div id="preview"></div>');handlePhoto(f.files[0])}};f.click()}
+function resize(file,max,q){return new Promise((res,rej)=>{
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};
+  img.onerror=()=>rej(new Error('無法讀取照片'));img.src=url})}
+async function handlePhoto(file){
+  $('#status').innerHTML='<p class="sub"><span class="spin"></span>AI 辨識中… '+kt()+'</p>'+pbtn('photoPrompt()');
+  const g=++AIGEN;
+  try{const big=await resize(file,1024,.8);lastThumb=await resize(file,96,.7);
+    const items=await runRetry('identifyPhoto',kind,big.split(',')[1],'image/jpeg');if(g!==AIGEN)return;
+    pending=(items||[]).map(x=>({...x,on:true}));
+    $('#status').innerHTML=pending.length?'':'<div class="err">沒有辨識到內容，換個角度再拍，或直接打字</div>'+pbtn('photoPrompt()');
+    $('#preview').innerHTML=previewHtml()}
+  catch(e){if(g!==AIGEN)return;$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>'+pbtn('photoPrompt()')}
+}
+function previewHtml(){
+  if(!pending.length)return '';
+  return '<div class="sub" style="margin:0 0 10px">可修改，取消勾選就不加入</div>'+
+   pending.map((p,i)=>`<div class="prow"><input type="checkbox" ${p.on?'checked':''} onchange="pending[${i}].on=this.checked;$('#confirmBtn').textContent='加入 '+pending.filter(p=>p.on).length+' 項'">
+     <input class="in grow" type="text" value="${esc(p.name)}" oninput="pending[${i}].name=this.value">
+     ${kind==='ingredient'?`<input class="in" type="text" value="${esc(p.qty)}" placeholder="數量" oninput="pending[${i}].qty=this.value" style="width:96px">`:''}</div>`).join('')+
+   '<button class="btn w" style="margin-top:8px" id="confirmBtn" onclick="confirmAdd()">加入 '+pending.filter(p=>p.on).length+' 項</button>';
+}
+async function confirmAdd(){
+  const list=pending.filter(p=>p.on&&String(p.name).trim());if(!list.length)return;
+  const b=$('#confirmBtn');b.disabled=true;
+  try{const n=await saveList(list,addSrc==='photo'&&list.length===1?lastThumb:'');
+    if(addSrc==='text')$('#dockTxt').value='';closeSheet();drawKitchen();toast('已加入 '+n+' 項')}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>';b.disabled=false}
+}
+
+/* ═══════════ 今天 ═══════════ */
+async function renderToday(){
+  if(!cache.ingredient)loadKind('ingredient').then(()=>{if(tab==='today'&&!plan)drawToday()}).catch(()=>{});
+  if(!cache.tool)loadKind('tool').then(()=>{if(tab==='today'&&!plan)drawToday()}).catch(()=>{});
+  if(!setLoaded){setLoaded=true;try{const s=await run('getSettings');if(s)settings=Object.assign(settings,s)}catch(e){}}
+  if(tab==='today')drawToday();
+  if(cache._toolChanged){cache._toolChanged=false;try{const s=await run('getSettings');if(s&&s.burners!==settings.burners){settings.burners=s.burners;if(tab==='today')drawToday()}}catch(e){}}
+}
+
+/* ─── 今天頁的插畫：早上、傍晚、晚上三種天色 ─── */
+function sceneSvg(){const h=new Date().getHours(),t=h>=5&&h<15?'am':h>=15&&h<18?'pm':'nt';
+  const sky={am:['#BFD3D9','#E3E6DA','#F6EBD4'],pm:['#3E4A63','#9C7F8A','#E8B48A'],nt:['#1F2838','#2C3850','#46506A']}[t];
+  const orb=t==='am'?'<circle cx="300" cy="72" r="12" fill="#FFF3D1"/>':t==='pm'?'<circle cx="300" cy="80" r="9" fill="#F4E3C2" opacity=".9"/>':'<circle cx="305" cy="70" r="8" fill="#EEE6CF"/><circle cx="309" cy="67" r="7" fill="#2C3850"/><g fill="#E9E2CC"><circle cx="190" cy="60" r="1.3"/><circle cx="220" cy="92" r="1"/><circle cx="270" cy="54" r="1.2"/><circle cx="325" cy="104" r="1"/><circle cx="175" cy="100" r="1"/></g>';
+  const glow=t==='am'?.25:t==='pm'?.8:1;
+  return `<svg viewBox="0 20 393 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+ <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".55" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+ <radialGradient id="lp" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#FFE7B5" stop-opacity="${glow}"/><stop offset="1" stop-color="#FFE7B5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t==='nt'?'#D9CCB9':'#E6DACA'}"/><stop offset="1" stop-color="#F2EBDF"/></linearGradient></defs>
+<rect y="0" width="393" height="350" fill="url(#wl)"/>
+<rect x="150" y="34" width="190" height="170" fill="url(#sk)"/>${orb}
+<path d="M150 170 Q200 150 250 162 T340 150 V204 H150Z" fill="#4E5A55" opacity="${t==='am'?.45:.7}"/><path d="M150 186 Q220 170 290 184 T340 178 V204 H150Z" fill="#3D4843" opacity="${t==='am'?.55:.8}"/>
+<g fill="none" stroke="#F2EBDF" stroke-width="7"><rect x="150" y="34" width="190" height="170"/><line x1="245" y1="34" x2="245" y2="204"/><line x1="150" y1="119" x2="340" y2="119"/></g>
+<rect x="140" y="204" width="210" height="9" fill="#CDBFA9"/>
+<path d="M180 204 h26 l-3 -22 h-20z" fill="#B0644A"/><g fill="#7D8058"><ellipse cx="186" cy="168" rx="6" ry="15" transform="rotate(-25 186 168)"/><ellipse cx="198" cy="162" rx="6" ry="18" transform="rotate(10 198 162)"/><ellipse cx="208" cy="172" rx="5" ry="13" transform="rotate(35 208 172)"/></g>
+<line x1="88" y1="0" x2="88" y2="60" stroke="#3B332C" stroke-width="1.2"/><path d="M66 82 Q88 52 110 82Z" fill="#3B332C"/><ellipse cx="88" cy="150" rx="95" ry="95" fill="url(#lp)"/>
+<rect x="22" y="128" width="96" height="5" fill="#A88B6A"/><rect x="30" y="104" width="14" height="24" rx="3" fill="#C9A15B"/><rect x="50" y="110" width="12" height="18" rx="3" fill="#B0644A" opacity=".85"/><rect x="68" y="100" width="16" height="28" rx="4" fill="#8FA39A"/><path d="M92 128 v-14 a8 8 0 0 1 16 0 v14z" fill="#E8DCC6" stroke="#A88B6A" stroke-width="1"/>
+<rect x="0" y="262" width="393" height="88" fill="#BFA486"/><rect x="0" y="262" width="393" height="8" fill="#A88B6A"/>
+<path d="M44 222 h92 v30 a14 14 0 0 1 -14 14 h-64 a14 14 0 0 1 -14 -14z" fill="#4F6157"/><rect x="38" y="216" width="104" height="9" rx="4" fill="#3F4F46"/><rect x="80" y="207" width="20" height="7" rx="3" fill="#3F4F46"/>
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"><path d="M72 200 q-8 -12 2 -22 q9 -10 0 -22"/><path d="M92 196 q-7 -10 2 -19 q8 -9 0 -19"/><path d="M110 202 q-6 -9 2 -16"/></g>
+<rect x="196" y="248" width="132" height="18" rx="4" fill="#D9BE96"/><circle cx="318" cy="257" r="4" fill="#BFA486"/><path d="M214 252 l46 -6 l3 6 l-46 7z" fill="#D9774A"/>
+<g fill="#7D8058"><path d="M260 246 q10 -12 6 -22 q-6 8 -10 20z"/><path d="M262 247 q14 -6 18 -16 q-10 2 -18 14z"/></g><ellipse cx="292" cy="252" rx="13" ry="8" fill="#E6D3A3"/><ellipse cx="296" cy="250" rx="6" ry="4" fill="#F3E7C4"/>
+<rect x="350" y="236" width="24" height="28" rx="4" fill="#E8DCC6"/><path d="M374 242 a7 7 0 0 1 0 14" fill="none" stroke="#E8DCC6" stroke-width="4"/></svg>`}
+function zhNum(n){const d='〇一二三四五六七八九';if(n<=10)return n===10?'十':d[n];if(n<20)return '十'+d[n-10];return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')}
+function todayHead(){const d=new Date(),h=d.getHours(),pt=h<11?'早上':h<15?'中午':h<18?'傍晚':'晚上';
+  const t=h<15?'今天，想煮點什麼。':'今晚，想煮點什麼。';
+  const wk=cache.week&&cache.week.days?cache.week.days.length+' 天已排':'還沒排',sp=(cache.shopping||[]).filter(x=>x.status!=='已買').length;
+  return `<div class="ill">${sceneSvg()}</div><div class="tdate">${zhNum(d.getMonth()+1)}月${zhNum(d.getDate())}日 ・ 星期${'日一二三四五六'[d.getDay()]} ・ ${pt}</div>
+   <div class="h1" style="margin-top:6px">${t}</div><div class="tq">${esc(cheer('b'))}</div>
+   ${plan?'':`<div class="toc"><button onclick="const w=$('#wishIn');if(w){w.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>w.focus(),300)}">${ico('search',20,'#B0644A',1.4)}找今天的菜<small>看看冰箱還有什麼</small></button>
+    <button onclick="suggByPrompt()">${ico('note',20,'#7D8058',1.4)}用提示詞找菜<small>不用額度</small></button>
+    <button onclick="goTab('week')">${ico('cal',20,'#C9A15B',1.4)}這週菜單<small>${wk}</small></button>
+    <button onclick="kind='shopping';goTab('kitchen')">${ico('kitchen',20,'#8FA39A',1.4)}採買清單<small>${sp?'還有 '+sp+' 樣':'目前沒有'}</small></button></div>`}`}
+function drawToday(){
+  const d=new Date();
+  let h=todayHead()+'<div style="height:16px"></div>';
+  if(KEYS&&!KEYS.free&&!lsGet('kc_hidekey'))h+=`<div class="tray" style="margin-bottom:18px"><div style="display:flex;align-items:center;gap:12px"><div class="grow"><b>還沒設定 Gemini 金鑰</b><div class="sub" style="margin-top:2px">AI 功能要用你自己的免費金鑰；「用提示詞」不需要。</div></div><button class="btn sm" onclick="openKey()">設定</button></div><button class="link" style="padding:0;min-height:36px" onclick="lsSet('kc_hidekey','1');drawToday();toast('已隱藏，之後可在頁面最下面的「設定」再設金鑰')">不用了，隱藏這個提醒</button></div>`;
+  const A=plan?planCard():picked.size?trayHtml():'';
+  const B=plan?'<div class="desk-only"><div class="sec-h" style="margin-top:0"><span class="eyebrow">全部步驟・點一步從那裡開始煮</span></div>'+stepsListHtml(false)+'</div>':suggHtml();
+  h+=`<div class="tgrid${A&&B?' two':''}">${A?'<div class="tcol">'+A+'</div>':''}<div class="tcol">${B}</div></div>`;
+  $('#main').innerHTML=h+stepSwitch()+verHtml();
+}
+function pickedList(){return [...picked].map(i=>dishes[i]).filter(Boolean)}
+function trayHtml(){
+  const ids=[...picked].filter(i=>dishes[i]);
+  return `<div class="tray"><div class="eyebrow">今天要煮・${ids.length} 道</div>
+   ${ids.map((i,k)=>{const d=dishes[i];return `<div class="tray-i" style="flex-wrap:wrap;padding:6px 0"><span class="dot" style="background:${COLORS[k%COLORS.length]}"></span><span class="grow">${esc(d.name)}</span><span class="sub num">${d.minutes?'約 '+esc(d.minutes)+' 分':''}</span><button class="iconbtn" aria-label="移除 ${esc(d.name)}" onclick="toggleDish(${i})">${ico('x',18,'#6B6B66')}</button>
+     <label class="msel"><span>用</span><select onchange="dishes[${i}].method=this.value">${methodOpts(d.method,d)}</select></label></div>`}).join('')}
+   ${shareHtml()}
+   <button class="setline" onclick="openSettings()"><span>${esc(settings.people)} 人・${esc(settings.burners)} 爐口・${PACE[settings.pace]||'正常'}</span><u>調整</u></button>
+   <button class="btn acc w" onclick="openPromptMode()">用提示詞排流程<span class="kt n">不用API</span></button>
+   <div style="display:flex;gap:8px;margin-top:8px"><button class="btn soft" style="flex:1;padding:0 10px" id="planBtn" onclick="doPlan()">直接用 AI 排${kt(true)}</button><button class="btn soft" style="flex:1;padding:0 10px" onclick="shopSuggest(true)">建議採買</button></div>
+   <div id="planStatus"></div></div>`;
+}
+function suggHtml(){
+  let h=`<div class="sec-h"><span class="eyebrow">庫存也能煮</span></div>
+    <textarea id="wishIn" rows="2" style="min-height:0;margin:8px 0 4px" placeholder="今天想吃什麼？（選填）例如：想吃有湯的、想吃魚、想吃辣一點的炒麵" oninput="lsSet('kc_wish',this.value)">${esc(lsGet('kc_wish')||'')}</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px"><button class="btn soft sm" id="sugBtn" onclick="doSuggest()">${ico('search',16)}上網找${kt()}</button><button class="btn soft sm" onclick="suggByPrompt()">用提示詞<span class="kt n">不用API</span></button></div>
+    ${sugNote?'<div class="sub" style="margin:6px 0">'+sugNote+'</div>':''}<div id="sugStatus"></div>`;
+  if(!dishes.length)return h+'<div class="sub" style="padding:8px 0;line-height:1.7">按「上網找」，依你的庫存找出能煮的菜；也可以到「菜譜」把收藏的菜加進來。</div>';
+  const grp=d=>d.wish===true||d.wish==='true'?'你想吃的':/湯/.test(d.role||'')?'湯':/小菜|涼拌/.test(d.role||'')?'小菜':'菜';
+  return h+['你想吃的','菜','小菜','湯'].map(g=>{const ix=dishes.map((d,i)=>i).filter(i=>grp(dishes[i])===g);
+    return ix.length?`<div class="eyebrow" style="margin:18px 0 0;color:var(--acc)">${g}・${ix.length}</div>`+ix.map(i=>dishRow(dishes[i],i)).join(''):''}).join('');
+}
+/* ─── 共用食材檢查：選的菜用到同一樣食材時，比對庫存夠不夠 ─── */
+function invOf(name){const n=String(name||'').trim();if(!n)return null;
+  return (cache.ingredient||[]).filter(x=>!isUsed(x)).find(x=>x.name===n)||(cache.ingredient||[]).filter(x=>!isUsed(x)).find(x=>x.name.includes(n)||n.includes(x.name))||null}
+function amountOf(d,u){const m=d.uses_amount||{};if(m[u])return m[u];const k=Object.keys(m).find(k=>k.includes(u)||u.includes(k));return k?m[k]:''}
+function shareInfo(idxs){
+  const map={};
+  idxs.forEach(i=>{const d=dishes[i];if(!d)return;(d.uses||[]).forEach(u=>{const inv=invOf(u),key=inv?inv.name:String(u);(map[key]=map[key]||{inv,list:[]}).list.push({i,amt:amountOf(d,u)})})});
+  const out=[];
+  Object.keys(map).forEach(k=>{const e=map[k];if(e.list.length<2)return;
+    const have=e.inv&&parseQty(e.inv.qty),need=e.list.map(x=>parseQty(x.amt));
+    const unit=s=>String(s||'').replace(/\s/g,'');
+    let level='share',sum=null;
+    if(have&&need.every(q=>q&&unit(q.unit)===unit(have.unit))){sum=need.reduce((a,q)=>a+q.n,0);if(sum>have.n)level='short';else level='ok'}
+    out.push({name:k,level,have:e.inv?e.inv.qty:'',sum,unit:have?have.unit:'',dishes:e.list.map(x=>dishes[x.i].name+(x.amt?'（'+x.amt+'）':''))});
+  });
+  return out;
+}
+function shareHtml(){
+  const w=shareInfo([...picked]).filter(x=>x.level!=='ok');if(!w.length)return '';
+  return '<div class="warnbox" style="margin-top:12px">'+w.map(x=>x.level==='short'
+    ?`<div><b>⚠️ ${esc(x.name)} 可能不夠</b>：${x.dishes.map(esc).join('、')}，共要約 ${fmtN(x.sum)}${esc(x.unit)}，你只有 ${esc(x.have)}。</div>`
+    :`<div><b>${esc(x.name)}</b> 會被 ${x.dishes.map(esc).join('、')} 一起用到${x.have?'（你有 '+esc(x.have)+'）':''}，留意份量夠不夠。</div>`).join('')+'</div>';
+}
+function dishRow(d,i){
+  const on=picked.has(i),miss=d.missing||[],mm=d.minor_missing||[];
+  const st=miss.length?`<span class="st warn">缺 ${miss.map(esc).join('、')}</span>`
+    :mm.length?`<span class="st amb">調味可替代：${mm.map(m=>esc(m.name)).join('、')}</span>`:'<span class="st ok">食材齊全</span>';
+  let clash='';
+  if(!on&&picked.size){const w=shareInfo([...picked,i]).filter(x=>x.dishes.some(n=>n.startsWith(d.name)));
+    if(w.length)clash=`<span class="st amb">${w.some(x=>x.level==='short')?'⚠️ ':''}和已選的菜都要用：${w.map(x=>esc(x.name)+(x.level==='short'?'（不夠）':'')).join('、')}</span>`}
+  return `<div class="ditem"><div class="rowi"><button class="rowmain" onclick="openDish=openDish===${i}?-1:${i};drawToday()"><div class="t">${esc(d.name)}${d.wish===true||d.wish==='true'?'<span class="wishtag">你想吃的</span>':''}</div>${st}${clash}</button>
+    <span class="sub num">${d.minutes?esc(d.minutes)+' 分':''}</span>
+    <button class="plus ${on?'on':''}" aria-label="${on?'取消':'加入今天'}" onclick="toggleDish(${i})">${ico(on?'check':'plus',20,on?'#fff':'#1A1A1A',2.2)}</button></div>
+    ${openDish===i?dishDetail(d,i):''}</div>`;
+}
+function dishDetail(d,i){
+  const tg=(a,c)=>(a&&a.length)?a.map(x=>'<span class="tg '+(c||'')+'">'+esc(typeof x==='string'?x:x.name+(x.substitute?'（沒有→'+x.substitute+'）':''))+'</span>').join(''):'';
+  return `<div class="ddet">${d.why?'<div>'+esc(d.why)+'</div>':''}
+    ${d.uses&&d.uses.length?'<h5>用到</h5>'+tg(d.uses,'ok'):''}${(d.missing||[]).length?'<h5>缺少</h5>'+tg(d.missing.map(m=>subOf(d,m)?m+'（'+subOf(d,m)+'）':m),'bad'):''}
+    ${(d.minor_missing||[]).length?'<h5>調味（可能沒有）</h5>'+tg(d.minor_missing):''}${(d.tools||[]).length?'<h5>器具</h5>'+tg(d.tools):''}
+    ${d.source?'<h5>參考</h5><div>'+esc(d.source)+'</div>':''}
+    ${d.saved?'':`<button class="btn soft sm" style="margin-top:10px" onclick="saveRecipe(${i})">收藏到菜譜</button>`}</div>`;
+}
+/* AI 建議用什麼煮：從推薦時的 tools 找出爐子或家電，對到我的器具 */
+function suggestedMethod(d,opts){
+  const ts=(d&&d.tools)||[];
+  for(const t of ts){const hit=opts.find(o=>o&&(o.includes(t)||t.includes(shortRes(o))||shortRes(o)===shortRes(t)));if(hit)return hit}
+  const t=ts.find(t=>/爐|鍋|烤|蒸|微波|氣炸|BS\d/i.test(t)&&!/炒鍋|湯鍋|平底鍋|砂鍋/.test(t));
+  if(t)return /瓦斯|爐口/.test(t)?(opts.find(o=>o&&/爐/.test(o)&&!/微波|烤/.test(o))||t):t;
+  if(ts.some(t=>/炒鍋|平底鍋|湯鍋/.test(t)))return opts.find(o=>o&&/爐/.test(o)&&!/微波|烤/.test(o))||'瓦斯爐';
+  return '';
+}
+function methodOpts(cur,d){
+  const tools=(cache.tool||[]).map(t=>t.name),burn=tools.filter(n=>/爐|IH/i.test(n)&&!/烤|氣炸|微波|電鍋/.test(n));
+  const appl=tools.filter(n=>/微波|烤|蒸|電鍋|氣炸|壓力|舒肥|慢燉|電子鍋|水波|BS\d/i.test(n)&&!burn.includes(n));
+  const opts=['',...(burn.length?burn:['瓦斯爐']),...appl];if(cur&&!opts.includes(cur))opts.push(cur);
+  const sug=suggestedMethod(d,opts.slice(1));
+  return opts.map(o=>`<option value="${esc(o)}" ${o===(cur||'')?'selected':''}>${o?esc(o)+(o===sug?'（AI 建議）':''):(sug?'自動（AI 建議：'+esc(shortRes(sug))+'）':'自動（AI 決定）')}</option>`).join('');
+}
+function toggleDish(i){
+  if(picked.has(i))picked.delete(i);
+  else{picked.add(i);const w=shareInfo([...picked]).filter(x=>x.level==='short'&&x.dishes.some(n=>n.startsWith(dishes[i].name)));
+    if(w.length)toast('⚠️ '+w.map(x=>x.name).join('、')+' 可能不夠這幾道菜用');}
+  drawToday();
+}
+function openSettings(){
+  const segb=k=>`<button class="${(settings.pace||'normal')===k?'on':''}" onclick="settings.pace='${k}';document.querySelectorAll('#paceSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k==='${k}'))" data-k="${k}">${PACE[k]}</button>`;
+  openSheet('今天的條件',`<div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+     <div><label class="f">人數</label><input class="in num" type="number" id="s_people" min="1" max="12" value="${esc(settings.people)}"></div>
+     <div><label class="f">單菜上限(分)</label><input class="in num" type="number" id="s_max" min="10" max="240" value="${esc(settings.maxMinutes)}"></div></div>
+    <label class="f" style="margin-top:14px">時間從容程度</label><div class="seg" id="paceSeg">${segb('fast')}${segb('normal')}${segb('relaxed')}</div>
+    <label class="f" style="margin-top:14px">想吃的風格（選填）</label><input class="in" id="s_style" placeholder="例如：清爽、不要油炸" value="${esc(settings.style)}">
+    <div class="sub" style="margin-top:14px">AI 會優先用電鍋、蒸烤微波爐這類不用顧的家電，瓦斯爐只留給一定要炒的菜。</div>
+    <div class="sub" style="margin-top:14px">爐口：${esc(settings.burners)} 口（依「廚房 → 器具」裡的爐子自動計算，例如「瓦斯爐 雙口」）</div>
+    <button class="btn w" style="margin-top:16px" onclick="saveSet()">完成</button>`);
+}
+function saveSet(){
+  settings={people:+$('#s_people').value||2,burners:settings.burners,maxMinutes:+$('#s_max').value||60,style:$('#s_style').value.trim(),pace:settings.pace||'normal'};
+  run('saveSettings',{people:settings.people,maxMinutes:settings.maxMinutes,style:settings.style,pace:settings.pace}).catch(()=>{});closeSheet();drawToday();
+}
+let sugNote='';
+/* 菜名裡的主角食材（涼拌小黃瓜的小黃瓜）家裡沒有，就不推薦；想吃的菜例外 */
+function mainMissing(d,wt){const n=String(d.name||''),w=d.wish===true||d.wish==='true',sub=d.missing_sub||null;wt=wt||'';
+  return (d.missing||[]).find(raw=>{const m=String(raw).replace(/[（(].*$/,'').replace(/[\d.]+.*$/,'').trim();if(!m||w&&wt.includes(m))return false;
+    if(n.includes(m)||m.length>=3&&n.includes(m.slice(-2)))return true;return !!sub&&!String(sub[raw]||sub[m]||'').trim()})}
+function subOf(d,m){const s=d.missing_sub||{};return String(s[m]||s[String(m).replace(/[（(].*$/,'').trim()]||'').trim()}
+function applySugg(r){
+  let drop=0;const wt=lsGet('kc_wish')||'';if(r&&r.dishes)r.dishes=r.dishes.filter(d=>{if(mainMissing(d,wt)){drop++;return false}return true});
+  const keepIdx=[...picked].filter(i=>dishes[i]),keep=keepIdx.map(i=>dishes[i]);
+  const nd=((r&&r.dishes)||[]).filter(d=>!keep.some(k=>k.name===d.name)).sort((a,b)=>(b.wish===true||b.wish==='true')-(a.wish===true||a.wish==='true'));
+  dishes=keep.concat(nd);picked=new Set(keep.map((_,i)=>i));openDish=-1;
+  sugNote=r&&r.no_search?'⚠️ 這次搜尋額度用完，沒有上網查，是 AI 依自己的知識推薦的。想要上網查可以改按「用提示詞」。':r&&r.pasted?'這份推薦來自你貼上的 AI 回覆。':'';
+  if(drop)sugNote=(sugNote?sugNote+'<br>':'')+'拿掉了 '+drop+' 道缺了材料又沒有東西可以代替的菜（例如缺鹹蛋的鹹蛋炒苦瓜）。';
+  if(tab==='today')drawToday();
+}
+function sugOpts(){const w=($('#wishIn')&&$('#wishIn').value.trim())||'';lsSet('kc_wish',w);return Object.assign({},settings,{wish:w})}
+function suggByPrompt(){pasteFlow('用 Gemini App 找菜','buildSuggestPrompt',[sugOpts()],'parseSuggestText',t=>[t],applySugg)}
+/* 通用的提示詞流程：複製提示詞 → 貼到免費的 AI App → 把回覆貼回來 */
+let PASTE=null;
+async function pasteFlow(title,buildFn,buildArgs,parseFn,parseArgs,onOk,tip){
+  openSheet(title,'<p class="sub"><span class="spin"></span>整理中…</p>');
+  try{const txt=await run(buildFn,...buildArgs);PASTE={parseFn,parseArgs,onOk};
+    openSheet(title,`<div class="sub" style="margin-bottom:12px">${tip||'不會用到 API 額度。建議貼到手機上的 Gemini App，它會自己上網搜尋。'}</div>
+     <div class="eyebrow" style="margin-bottom:8px">① 複製，貼給 AI</div>
+     <textarea id="promptTxt" readonly style="min-height:110px;font-size:16px">${esc(txt)}</textarea>
+     <button class="btn w" style="margin:8px 0 18px" onclick="copyEl('promptTxt')">複製提示詞</button>
+     <div class="eyebrow" style="margin-bottom:8px">② 把 AI 的回覆整段貼回來</div>
+     <button class="btn soft w" style="margin:0 0 8px" onclick="pasteInto('pasteTxt')">貼上（清除舊內容）</button>
+     <textarea id="pasteTxt" placeholder="貼上 AI 回覆（含 JSON 的整段內容）"></textarea>
+     <div id="status"></div><button class="btn acc w" style="margin-top:8px" id="pasteBtn" onclick="pasteGo()">完成</button>`)}
+  catch(e){openSheet(title,'<div class="err">'+esc(e.message)+'</div>')}
+}
+async function pasteGo(){
+  const t=$('#pasteTxt').value.trim();if(!t){toast('先貼上 AI 的回覆');return}
+  try{const r=await run(PASTE.parseFn,...PASTE.parseArgs(t));closeSheet();PASTE.onOk(r);toast('已載入（沒有用到 API）')}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+}
+async function doSuggest(){
+  const b=$('#sugBtn');b.disabled=true;
+  $('#sugStatus').innerHTML='<p class="sub"><span class="spin"></span>正在搜尋食譜並比對你的庫存…（約 20～40 秒）</p>';
+  try{applySugg(await run('suggestDishes',sugOpts()))}
+  catch(e){if($('#sugStatus'))$('#sugStatus').innerHTML='<div class="err">'+esc(e.message)+'</div>';if($('#sugBtn'))$('#sugBtn').disabled=false}
+}
+async function doPlan(){
+  const pd=pickedList();if(!pd.length){toast('先選至少一道菜');return}
+  $('#planBtn').disabled=true;
+  $('#planStatus').innerHTML='<p class="sub"><span class="spin"></span>正在安排最佳順序…（約 20～40 秒）</p>';
+  try{const names=pd.map(d=>d.name),notes=pd.filter(d=>d.text).map(d=>d.name+'：'+String(d.text).slice(0,1200));
+    let pl=await run('planCooking',names,Object.assign({},settings,{recipeNotes:notes,methods:methodsOf(pd),fine:cookMode==='dual'}));
+    if($('#planStatus'))$('#planStatus').innerHTML='<p class="sub"><span class="spin"></span>AI 正在審核實際可行性…（約 10～30 秒）</p>';
+    try{pl=await run('reviewPlan',pl,names,Object.assign({},settings,{methods:methodsOf(pd),fine:cookMode==='dual'}))}catch(e){pl.review_failed=true;toast('審核沒成功，先顯示未審核的流程')}
+    setPlan(pd,pl);toast('流程排好了')}
+  catch(e){if($('#planStatus'))$('#planStatus').innerHTML='<div class="err">'+esc(e.message)+'</div>';if($('#planBtn'))$('#planBtn').disabled=false}
+}
+function methodsOf(pd){const m={};pd.forEach(d=>{if(d.method)m[d.name]=d.method});return m}
+function setPlan(pd,pl){planDishes=pd;plan=pl;planSavedId=null;ci=0;cookStart=0;cdEnd=0;if(tab!=='today')goTab('today');else drawToday();window.scrollTo(0,0)}
+function replan(){plan=null;planSavedId=null;ci=0;cookStart=0;drawToday()}
+
+/* 流程卡與時間軌 */
+/* 依時間排序；「很短的動作＋緊接著同一處、同一道菜的等待」合併成一步（例如開火煮水＋等水滾） */
+function ordered(){
+  const st=((plan&&plan.steps)||[]).map((s,i)=>Object.assign({_i:i},s)).sort((a,b)=>((+a.t||0)-(+b.t||0))||(a._i-b._i));
+  const out=[],used=new Set();
+  st.forEach((s,i)=>{
+    if(used.has(i))return;
+    const x=Object.assign({},s);x.parts=[{t:+s.t||0,dur:Math.max(1,+s.dur||1),kind:s.kind}];
+    if(s.kind!=='wait'&&(+s.dur||1)<=3){
+      const end=(+s.t||0)+(+s.dur||1);
+      const j=st.findIndex((w,k)=>k>i&&!used.has(k)&&w.kind==='wait'&&resOf(w.resource)===resOf(s.resource)&&w.dish===s.dish&&(+w.t||0)<=end+1);
+      if(j>=0){const w=st[j];used.add(j);
+        x.parts.push({t:+w.t||0,dur:Math.max(1,+w.dur||1),kind:'wait'});
+        x.waitTask=w.task;x.waitDur=Math.max(1,+w.dur||1);x.dur=(+w.t||0)+x.waitDur-(+s.t||0);
+        x.cue=w.cue||s.cue;x.note=[s.note,w.note].filter(Boolean).join(' ');x.watch=[...(s.watch||[]),...(w.watch||[])];}
+    }
+    out.push(x);
+  });
+  return out;
+}
+function resOf(r){r=String(r||'').trim();if(!r||/手/.test(r))return '手';if(/爐口|瓦斯爐|^爐\s*\d/.test(r)){const m=r.match(/(\d)/);return '爐'+(m?m[1]:'')}return r}
+/* 家電名稱縮短：去掉品牌與型號，例如「Panasonic 蒸烤微波爐 BS1700」→「蒸烤微波爐」，「大同電鍋」→「電鍋」 */
+function shortRes(x){if(x==='手'||/^爐\d?$/.test(x))return x;if(/BS\s?\d/i.test(x))return '蒸烤微波爐';if(/IH|電磁爐/i.test(x))return 'IH爐';
+  const k=['瓦斯爐','蒸烤微波爐','微波爐','電子鍋','電鍋','氣炸鍋','烤箱','壓力鍋','燜燒鍋','蒸爐','水波爐','烤盤','湯鍋','炒鍋','平底鍋'].find(n=>x.includes(n));
+  return k||x.replace(/[A-Za-z0-9\-\s]+/g,'').slice(0,5)||x.slice(0,6)}
+function resLabel(r){const x=resOf(r);return x==='手'?'雙手':/^爐\d$/.test(x)?x.replace(/^爐(\d)$/,'爐口 $1'):shortRes(x)}
+function rank(x){if(x==='手')return 0;const m=x.match(/^爐(\d)$/);return m?+m[1]:9}
+function dishColor(name){
+  if(name==='共用')return '#78716C';
+  const names=[...new Set([...planDishes.map(d=>d.name),...((plan&&plan.steps)||[]).map(s=>s.dish).filter(n=>n!=='共用')])];
+  const i=names.indexOf(name);return COLORS[(i<0?0:i)%COLORS.length];
+}
+function lanesHtml(dark,cur){
+  const st=ordered();if(!st.length)return '';
+  const total=Math.max(1,...st.map(s=>Math.max(...s.parts.map(p=>p.t+p.dur))));
+  const res=[...new Set(st.map(s=>resOf(s.resource)))].sort((a,b)=>rank(a)-rank(b));
+  let h=`<div class="lanes ${dark?'dark':''}">`;
+  res.forEach(r=>{
+    h+=`<div class="ln"><span class="l">${esc(shortRes(r).slice(0,3))}</span><div class="bar">`;
+    st.forEach((s,i)=>{if(resOf(s.resource)!==r)return;
+      const c=dishColor(s.dish),op=cur==null||i<=cur?1:.35;
+      s.parts.forEach(p=>{const a=p.t/total*100,w=p.dur/total*100,wait=p.kind==='wait';
+        h+=`<span class="b${wait?' w':''}${i===cur?' cur':''}" style="left:${a.toFixed(2)}%;width:${w.toFixed(2)}%;${wait?'border-color:'+c+';background:'+c+'33':'background:'+c};opacity:${op}"></span>`})});
+    h+='</div></div>';
+  });
+  if(cur!=null&&st[cur])h+=`<div class="nowl" style="left:calc(50px + (100% - 50px) * ${((+st[cur].t||0)/total).toFixed(4)})"></div>`;
+  return h+'</div>';
+}
+/* 烹調模式用：所有步驟畫在同一條線上，用顏色分「雙手／爐口／家電」；等待型畫成下方細條 */
+const RES_COLORS={'手':'#6E655B','爐1':'#A85A40','爐2':'#46657A','爐3':'#76668C','爐4':'#8E5566'};
+function resColor(r){if(r==='side')return '#6E655B';if(RES_COLORS[r])return RES_COLORS[r];const o=['#237A3B','#0B7285','#8A4B00'];let h=0;for(const ch of r)h+=ch.charCodeAt(0);return o[h%o.length]}
+/* 醒目的「現在在哪裡做」：大色塊＋爐台小圖，正在用的爐口亮起來 */
+function resTag(r){const x=resOf(r);return `<span class="rtag" style="background:${resColor(x)}">${esc(resLabel(r))}</span>`}
+function stationHtml(s){
+  const x=resOf(s.resource),col=resColor(x),m=x.match(/^爐(\d)$/);
+  let stove='';
+  if(m){const n=Math.max(+m[1],Math.min(4,+settings.burners||2));
+    stove='<div class="stove" aria-hidden="true">'+Array.from({length:n},(_,i)=>{const on=i+1===+m[1],cc=resColor('爐'+(i+1));
+      return `<span class="bn${on?' on':''}" style="${on?'background:'+cc+';border-color:'+cc:'border-color:'+cc+'55;color:'+cc}">${i+1}</span>`}).join('')+'</div>';}
+  const big=x==='手'?'雙手（不用爐）':resLabel(s.resource);
+  return `<div class="station" style="border-color:${col};background:${col}14"><div class="grow"><div class="st-l" style="color:${col}">現在在</div><div class="st-n" style="color:${col}">${esc(big)}</div></div>${stove}</div>`;
+}
+function miniBar(cur){
+  const st=ordered();if(!st.length)return '';
+  const total=Math.max(1,...st.map(s=>Math.max(...s.parts.map(p=>p.t+p.dur))));
+  const res=[...new Set(st.map(s=>resOf(s.resource)))].sort((a,b)=>rank(a)-rank(b));
+  let b='';
+  st.forEach((s,i)=>{const c=resColor(resOf(s.resource));
+    s.parts.forEach(p=>{const a=p.t/total*100,w=p.dur/total*100,wait=p.kind==='wait';
+      b+=`<span class="mb${wait?' w':''}${i===cur?' cur':''}" style="left:${a.toFixed(2)}%;width:${w.toFixed(2)}%;background:${c};opacity:${i<=cur?1:.35}"></span>`})});
+  const now=st[cur]?`<span class="mnow" style="left:${((+st[cur].t||0)/total*100).toFixed(2)}%"></span>`:'';
+  const lg=res.map(r=>`<span><i style="background:${resColor(r)}"></i>${esc(r==='手'?'雙手':/^爐\d$/.test(r)?r:shortRes(r))}</span>`).join('')+'<span><i class="wl"></i>等待</span>';
+  return `<div class="mchart">${b}${now}</div><div class="mleg">${lg}</div>`;
+}
+function planCard(){
+  let names=planDishes.map(d=>d.name);if(!names.length)names=[...new Set(ordered().map(s=>s.dish).filter(n=>n&&n!=='共用'))];
+  const st=ordered(),total=plan.total_minutes||(st.length?Math.max(...st.map(s=>(+s.t||0)+(+s.dur||0))):'?');
+  const rv=plan.review_summary?'<span class="badge ok">✓ AI 已審核</span>'
+    :plan.review_failed?'<span class="badge no">審核未成功</span>'
+    :'';
+  const rvb=plan.review_summary?'':`<button class="badge no" id="reviewBtn" onclick="${noKey()?'reviewPrompt()':'reviewNow()'}">AI 審核${kt(true)}</button><button class="badge no" onclick="reviewPrompt()">用提示詞審核</button>`;
+  const miss=[];planDishes.forEach(d=>(d.missing||[]).forEach(m=>miss.push(m)));
+  const extra=[...picked].filter(i=>dishes[i]&&!names.includes(dishes[i].name)).length;
+  return `<div class="pc"><div class="pc-top"><span class="eyebrow">${planSavedId?'已排好・已儲存':'已排好'}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rv}${rvb}</span></div>
+    <div class="pc-names">${names.map(n=>{const m=(planDishes.find(d=>d.name===n)||{}).method;return `<div><span class="dot" style="background:${dishColor(n)}"></span>${esc(n)}${m?'<span style="font-size:13px;font-weight:600;color:#B8B5AD;margin-left:8px">用 '+esc(m)+'</span>':''}</div>`}).join('')}</div>
+    <div class="pc-time"><span class="big num">${esc(total)}</span><span style="font-weight:700">分鐘</span><span class="m">${esc(settings.burners)} 爐口・${PACE[settings.pace]||'正常'}${plan.pasted?'・來自貼上':''}</span></div>
+    ${lanesHtml(true)}
+<button class="btn w pc-go" onclick="openCook(${cookStart?ci:0})">${cookStart?'繼續煮・第 '+(ci+1)+' 步':'開始煮'}</button>
+    <div class="pc-row"><button onclick="openPrep()">食材・備料</button><button onclick="openAllSteps()">全部步驟</button><button onclick="savePlan()">${planSavedId?'已儲存':'儲存'}</button></div></div>
+    ${plan.no_search?'<div class="sub" style="margin-top:10px">這份流程沒有上網查（搜尋額度用完），步驟是 AI 依自己的知識排的。</div>':''}
+    ${(plan.before||[]).length?'<div class="warnbox" style="background:var(--blus);color:#123E6B"><b>開煮前要先做</b>'+ul(plan.before)+'</div>':''}
+    ${miss.length?'<div class="warnbox">開煮前先備齊：'+miss.map(esc).join('、')+'（或看「食材・備料」的替代方式）</div>':''}
+    <div style="display:flex;justify-content:space-between;margin-top:6px"><button class="link" onclick="replan()">換菜重排${extra?'（已多選 '+extra+' 道）':''}</button><button class="link" onclick="shopSuggest(true)">建議採買</button><button class="link" onclick="doConsume()">煮完扣食材</button></div>`;
+}
+function reviewPrompt(){if(!plan)return;const names=planDishes.map(d=>d.name);
+  pasteFlow('用提示詞審核流程','buildReviewPrompt',[plan,names,Object.assign({},settings,{methods:methodsOf(planDishes),fine:cookMode==='dual'})],'parseReviewText',x=>[plan,x],r=>{plan=r;drawToday();toast('審核完成')},'不會用到 API 額度。複製後貼給任一個 AI，把它回的修正版流程貼回來。')}
+async function reviewNow(){
+  const b=$('#reviewBtn');if(b){b.disabled=true;b.textContent='審核中…'}
+  try{plan=await run('reviewPlan',plan,planDishes.map(d=>d.name),Object.assign({},settings,{methods:methodsOf(planDishes),fine:cookMode==='dual'}));drawToday();toast('審核完成')}
+  catch(e){toast('審核失敗：'+e.message);drawToday()}
+}
+function openPrep(){
+  const dish=planDishes.map(d=>{const tg=(a,c)=>(a||[]).map(x=>'<span class="tg '+(c||'')+'">'+esc(typeof x==='string'?x:x.name)+'</span>').join('');
+    return `<div style="margin-bottom:16px"><div style="display:flex;align-items:center;font-size:17px;font-weight:800"><span class="dot" style="background:${dishColor(d.name)}"></span>${esc(d.name)}</div>
+      ${(d.uses||[]).length?'<div style="margin-top:6px">'+tg(d.uses,'ok')+'</div>':''}${(d.missing||[]).length?'<div>'+tg(d.missing,'bad')+'</div>':''}
+      ${(d.minor_missing||[]).length?'<div>'+tg(d.minor_missing)+'</div>':''}${(d.tools||[]).length?'<div class="sub" style="margin-top:4px">器具：'+d.tools.map(esc).join('、')+'</div>':''}</div>`}).join('');
+  const miss=[],subs=[],seen=new Set();
+  planDishes.forEach(d=>{(d.missing||[]).forEach(m=>miss.push(m+'（'+d.name+'）'));
+    (d.minor_missing||[]).forEach(m=>{if(!seen.has(m.name)){seen.add(m.name);subs.push({item:m.name,use_instead:m.substitute||'可省略',where:d.name})}})});
+  (plan.substitutions||[]).forEach(x=>{if(x.item&&!seen.has(x.item)){seen.add(x.item);subs.push(x)}});
+  openSheet('食材・備料','<div class="info">'+((plan.before||[]).length?'<h4 style="color:var(--blu)">開煮前要先做（退冰等）</h4>'+ul(plan.before):'')+(dish?'<h4>每道菜用到</h4>'+dish:'')+
+    (plan.prep&&plan.prep.length?'<h4>備料（先切好、量好）</h4>'+ul(plan.prep):'')+
+    (miss.length?'<h4 style="color:var(--warn)">缺少的材料（開煮前備齊或換菜）</h4>'+ul(miss):'')+
+    (subs.length?'<h4>沒有就用替代</h4><ul>'+subs.map(x=>'<li><b>'+esc(x.item)+'</b>'+(x.where?'（'+esc(x.where)+'）':'')+'：'+esc(x.use_instead)+'</li>').join('')+'</ul>':'')+
+    (plan.tips&&plan.tips.length?'<h4>小提醒</h4>'+ul(plan.tips):'')+'</div>');
+}
+function openAllSteps(){
+  const st=ordered(),inCook=$('#cook').classList.contains('show');
+  const rv=(plan.review_summary||(plan.changes||[]).length||(plan.conflicts_left||[]).length)?
+    '<div class="info" style="margin-bottom:12px">'+(plan.review_summary?'<h4>AI 審核</h4><div>'+esc(plan.review_summary)+'</div>':'')+((plan.changes||[]).length?'<h4>調整了哪些地方</h4>'+ul(plan.changes):'')+((plan.conflicts_left||[]).length?'<h4 style="color:var(--warn)">仍可能衝突</h4>'+ul(plan.conflicts_left):'')+'</div>':'';
+  openSheet('全部步驟・'+st.length+' 步',rv+'<div class="sub" style="margin-bottom:8px">點任一步，直接從那一步開始煮</div>'+stepsListHtml(inCook));
+}
+function stepsListHtml(inCook){
+  const st=ordered();
+  return '<div class="slist">'+st.map((s,i)=>
+    `<button class="si ${s.kind==='wait'?'wait':''} ${inCook&&i===ci?'cur':''}" style="--c:${dishColor(s.dish)}" onclick="openCook(${i})">
+      <div class="m num">第 ${esc(s.t)} 分・${resTag(s.resource)}・${esc(s.dish||'')}${s.kind==='wait'?'・等待':''}${s.adjusted?'・已調整':''}</div>
+      <div class="t">${i+1}. ${esc(s.task)}</div>${(s.watch||[]).length?'<div class="n">'+s.watch.map(w=>'・'+esc(w.see)+' → '+esc(w.do)).join('<br>')+'</div>':''}${s.waitTask?'<div class="n" style="color:var(--blu)">接著等待約 '+esc(s.waitDur)+' 分：'+esc(s.waitTask)+'</div>':''}${s.cue?'<div class="n" style="color:var(--grn)">好了：'+esc(s.cue)+'</div>':''}${s.note?'<div class="n">'+esc(s.note)+'</div>':''}${s.adjusted&&s.adjust_note?'<div class="n" style="color:var(--amb)">調整原因：'+esc(s.adjust_note)+'</div>':''}</button>`).join('')+'</div>'+
+    (plan.sources&&plan.sources.length?'<div class="sub info" style="margin-top:14px">參考：'+plan.sources.map(s=>'<a href="'+esc(s.url)+'" target="_blank">'+esc(s.title)+'</a>').join('、')+'</div>':'');
+}
+
+/* ═══════════ 浮動計時器（可多個、可拖曳、存在這台裝置） ═══════════ */
+let timers=[];try{timers=JSON.parse(lsGet('kc_timers')||'[]')}catch(e){timers=[]}
+let tickH=null,actx=null,twMin=false;
+function saveTimers(){lsSet('kc_timers',JSON.stringify(timers))}
+function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function beep(){try{unlockAudio();const t0=actx.currentTime;[0,.5,1].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.35,t0+d);g.gain.exponentialRampToValueAtTime(.001,t0+d+.35);o.start(t0+d);o.stop(t0+d+.4)})}catch(e){}}
+function addTimer(min,label){
+  min=Math.max(.1,+min||1);unlockAudio();
+  timers.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),label:label||'計時',end:Date.now()+min*60000,dur:Math.round(min*60),done:false});
+  twMin=false;saveTimers();drawTimers();ensureTick();toast('開始計時 '+min+' 分鐘');
+}
+function rmTimer(id){timers=timers.filter(t=>t.id!==id);saveTimers();drawTimers()}
+function plusTimer(id,m){const t=timers.find(x=>x.id===id);if(!t)return;t.end=Math.max(Date.now(),t.end)+m*60000;t.done=false;saveTimers();drawTimers();ensureTick()}
+function ensureTick(){if(!tickH)tickH=setInterval(tickTimers,500)}
+function tickTimers(){
+  if(!timers.length){clearInterval(tickH);tickH=null;drawTimers();return}
+  const now=Date.now();let rang=false;
+  timers.forEach(t=>{if(!t.done&&now>=t.end){t.done=true;rang=true;toast('⏰ 時間到：'+t.label)}});
+  if(rang){saveTimers();beep();try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}drawTimers();return}
+  timers.forEach(t=>{const el=document.getElementById('tt_'+t.id);if(el)el.textContent=t.done?'時間到':fmt((t.end-now)/1000)});
+  if(timers.some(t=>t.done)&&Math.floor(now/1000)%4===0)beep();
+}
+function drawTimers(){
+  const w=$('#tw');
+  if(!timers.length){w.style.display='none';return}
+  w.style.display='block';w.classList.toggle('min',twMin);
+  const now=Date.now();
+  w.innerHTML=`<div class="tw-h" id="twHandle"><span class="tw-g" aria-hidden="true">⋮⋮</span><span class="grow">計時器・${timers.length}</span>
+    <button class="tw-b" aria-label="新增計時" onclick="openTimerAdd()">＋</button><button class="tw-b" aria-label="${twMin?'展開':'縮小'}" onclick="twMin=!twMin;drawTimers()">${twMin?'▢':'—'}</button></div>`+
+    (twMin?`<div class="tw-mini">${timers.map(t=>`<span class="${t.done?'done':''}" id="tt_${t.id}">${t.done?'時間到':fmt((t.end-now)/1000)}</span>`).join('')}</div>`:
+    timers.map(t=>`<div class="tw-r${t.done?' done':''}"><div class="grow" style="min-width:0"><div class="tw-l">${esc(t.label)}</div><div class="tw-t num" id="tt_${t.id}">${t.done?'時間到':fmt((t.end-now)/1000)}</div></div>
+      ${t.done?`<button class="tw-x stop" onclick="rmTimer('${t.id}')">停止</button>`:`<button class="tw-x" onclick="plusTimer('${t.id}',1)">+1分</button><button class="tw-x" aria-label="取消" onclick="rmTimer('${t.id}')">✕</button>`}</div>`).join(''));
+  placeTw();
+}
+function placeTw(){const w=$('#tw');let p=null;try{p=JSON.parse(lsGet('kc_twpos')||'null')}catch(e){}
+  if(p){const x=Math.min(Math.max(4,p.x),innerWidth-w.offsetWidth-4),y=Math.min(Math.max(4,p.y),innerHeight-w.offsetHeight-4);w.style.left=x+'px';w.style.top=y+'px';w.style.right='auto';w.style.bottom='auto'}}
+(function(){let sx,sy,ox,oy,drag=false;
+  document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('#twHandle');if(!h||e.target.closest('button'))return;
+    const w=$('#tw'),r=w.getBoundingClientRect();drag=true;sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;h.setPointerCapture&&h.setPointerCapture(e.pointerId);e.preventDefault()});
+  document.addEventListener('pointermove',e=>{if(!drag)return;const w=$('#tw');
+    const x=Math.min(Math.max(4,ox+e.clientX-sx),innerWidth-w.offsetWidth-4),y=Math.min(Math.max(4,oy+e.clientY-sy),innerHeight-w.offsetHeight-4);
+    w.style.left=x+'px';w.style.top=y+'px';w.style.right='auto';w.style.bottom='auto'});
+  document.addEventListener('pointerup',()=>{if(!drag)return;drag=false;const r=$('#tw').getBoundingClientRect();lsSet('kc_twpos',JSON.stringify({x:r.left,y:r.top}))});
+  window.addEventListener('resize',()=>{if(timers.length)placeTw()});
+})();
+function openTimerAdd(){
+  const s=$('#cook').classList.contains('show')?timerLabel():'';
+  openSheet('新增計時',`<input class="in" id="tlab" placeholder="要計時什麼（例如：燉湯、電鍋煮飯）" value="${esc(s)}" style="margin-bottom:12px">
+    <div class="grid3" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[1,2,3,5,8,10,15,20,30,40,60].map(m=>`<button class="btn soft" onclick="addTimer(${m},$('#tlab').value.trim());closeSheet()">${m} 分</button>`).join('')}
+    <button class="btn soft" onclick="const m=parseFloat(prompt('幾分鐘？')||'');if(m>0){addTimer(m,$('#tlab').value.trim());closeSheet()}">自訂</button></div>`);
+}
+
+/* ═══════════ 烹調模式 ═══════════ */
+/* ═══════════ 雙爐模式：先開火 → 備料 → 各爐口各自按進度 ═══════════ */
+let cookMode=lsGet('kc_cookmode')||'dual',DC=null,dcRung={};
+function stepModeHtml(fn){return `<div class="stepmode"><span>步驟要排成</span>${segBar(cookMode==='dual'?'dual':'one',[['dual','雙爐・細步驟'],['one','一步一頁']],fn)}</div>
+   <p class="sub" style="margin:-2px 0 10px;font-size:13px">${cookMode==='dual'?'一個動作一步，兩個爐口分兩頁，空檔會跳出手邊的事':'一步寫完整一段，一頁看一步'}</p>`}
+function setPromptMode(m){cookMode=m;lsSet('kc_cookmode',m);openPromptMode()}
+function stepSwitch(){const d=cookMode==='dual';return `<div class="stsw"><span>排步驟</span><button class="${d?'on':''}" onclick="setPlanMode('dual')">雙爐細步驟</button><button class="${d?'':'on'}" onclick="setPlanMode('one')">一步一頁</button></div>`}
+function setPlanMode(m){cookMode=m;lsSet('kc_cookmode',m);drawToday()}
+function setCookMode(m){cookMode=m;lsSet('kc_cookmode',m);if(m==='dual')openDual();else{ONE_T0=Date.now();clearInterval(timer);timer=setInterval(tickCook,1000);drawCookMode()}}
+function dcKey(){return (plan.steps||[]).map(s=>(s.t||0)+String(s.task||'').slice(0,6)).join('|')}
+function dcSave(){try{lsSet('kc_dual',JSON.stringify(DC))}catch(e){}}
+function dcLabel(k){return k==='side'?'手邊・家電':k==='手'?'手邊':/^爐\d$/.test(k)?'爐 '+k.slice(1):shortRes(k)}
+/* 一個步驟太長（舊流程常見）：依句號、「接著／再／最後」拆成好幾個小步驟，每步一件事 */
+function dcClean(t){return String(t||'').replace(/^\s*留\s*\d+\s*分鐘?\s*緩衝(後)?(回到[^，,。]*)?[，,、]?\s*/,'').replace(/^(回到|在)?爐口\s*\d\s*[，,]\s*/,'').trim()}
+function dcSplit(s){
+  const raw=dcClean(String(s.task||'').split('\n').join('。'));
+  let parts=raw.replace(/[，,]\s*(接著|然後|再來|最後|隨即)/g,'。$1').replace(/[，,]\s*(?=(先下|再下|再加|再倒|再放|加入|倒入|放入|下(?!方|面|一)|轉(?:大|中|小)|撒入|撒上|淋上|淋入|關火|熄火|起鍋|盛盤|盛起|蓋上))/g,'。').replace(/。(再|先)(?=[下加倒放])/g,'。').split(/(?<=[。；！])/).map(x=>x.replace(/^[。；，,\s]+/,'').replace(/^(接著|然後)[，,]?\s*/,'').trim()).filter(x=>x&&!/^趁.{0,10}(時間|空檔).*(備料|處理|準備)/.test(x));
+  const merged=[];parts.forEach(p=>{if(merged.length&&p.replace(/[。；！]/g,'').length<8)merged[merged.length-1]+=p;else merged.push(p)});parts=merged;
+  if(parts.length<2)return [Object.assign({},s,{task:raw||s.task})];
+  const tot=Math.max(1,(+s.dur||1)-(s.waitTask?(+s.waitDur||0):0)),est=parts.map(p=>{const m=p.match(/約?\s*(\d+(?:\.\d+)?)(?:\s*[~～\-]\s*(\d+(?:\.\d+)?))?\s*分鐘/);if(m)return Math.max(1,Math.ceil(+(m[2]||m[1])));return /秒/.test(p)?1:0});
+  const known=est.reduce((a,b)=>a+b,0),unk=est.filter(x=>!x).length,fill=unk?Math.max(1,Math.round(Math.max(0,tot-known)/unk)):0;
+  const ng=t=>{const o=new Set();t=String(t||'');for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
+  const watchAt=(s.watch||[]).map(w=>{const g=ng(w.see+w.do);let bi=0,bs=-1;parts.forEach((p,i)=>{const q=ng(p);let n=0;g.forEach(x=>{if(q.has(x))n++});if(n>bs){bs=n;bi=i}});return bi});
+  const isW=s.kind==='wait'||!!s.waitTask;
+  return parts.map((p,i)=>Object.assign({},s,{task:p,dur:est[i]||fill||1,waitTask:i===parts.length-1?s.waitTask:'',kind:isW&&/(燜|燉|煮滾|等|蓋上鍋蓋|蓋鍋|保溫)/.test(p)&&(est[i]||0)>=3?'wait':'active',
+    watch:(s.watch||[]).filter((w,j)=>watchAt[j]===i),cue:i===parts.length-1?s.cue:'',note:i===parts.length-1?s.note:'',part:(i+1)+'/'+parts.length}))}
+/* 備料：一種東西一列（「切絲：洋蔥（…）、紅蘿蔔（…）」拆成兩列） */
+function dcSplitList(t){const out=[];let cur='',d=0;for(const ch of String(t)){if('（('.includes(ch))d++;if('）)'.includes(ch))d=Math.max(0,d-1);if(d===0&&'、;；'.includes(ch)){if(cur.trim())out.push(cur.trim());cur=''}else cur+=ch}if(cur.trim())out.push(cur.trim());return out}
+function dcPrepItems(steps){const items=[];
+  steps.forEach(ps=>{const ls=String(ps.task||'').split(/\n+/).map(x=>x.replace(/^[\s・\-•*\d.、]+/,'').trim()).filter(Boolean);
+    (ls.length>1?ls.slice(1):ls).forEach(l=>{const m=l.match(/^([^：:]{1,8})[：:](.+)$/),g=m?m[1].trim():'',body=m?m[2].trim():l;
+      if(!m&&/備料[：:]?$/.test(l))return;
+      let use=null;const am=body.match(/^(.*?)\s*(?:→|->|➜|⇒)\s*(.+)$/);
+      if(am){body=am[1].trim();use=dcSplitList(am[2].replace(/[。]$/,'')).map(u=>{const q=u.match(/^(.*?[^\s\d.])\s*((?:約\s*)?[\d.½¼一二兩三四五半~～\-\/]+\s*[^\s\d]{0,3})$/);return q?{dish:q[1].trim(),q:q[2].trim()}:{dish:u.trim(),q:''}})}
+      dcSplitList(body).forEach(x=>{const it=dcPrepItem(g,x.replace(/[。]$/,''));if(use)it.d=use;items.push(it)})})});
+  /* 同一樣食材合成一列：「清洗 蒜頭」「切末 蒜頭」→「清洗・切末 蒜頭」 */
+  const out=[],by={};
+  items.forEach(it=>{const nm=it.t.replace(/\s.*$/,'');const o=by[nm];
+    if(!o){by[nm]=it;out.push(it);return}
+    if(it.g&&!String(o.g||'').split('・').includes(it.g))o.g=o.g?o.g+'・'+it.g:it.g;
+    if(!/\s/.test(o.t)&&/\s/.test(it.t))o.t=it.t;
+    if(it.n&&it.n!==o.n)o.n=o.n?o.n+'；'+it.n:it.n;
+    if(it.d&&!o.d)o.d=it.d});
+  return out}
+/* 「洋蔥（0.5 顆，去皮，0.3 cm 細絲）」→ 切絲｜洋蔥 0.5 顆｜去皮，切 0.3 cm 細絲 */
+function dcPrepItem(g,x){
+  let name=x,qty='',det='';const m=x.match(/^([^（(｜|]+)[（(](.+)[）)]\s*$/)||x.match(/^([^｜|]+)[｜|](.+)$/);
+  if(m){name=m[1].trim();const parts=m[2].split(/[，,]/).map(t=>t.trim()).filter(Boolean);
+    if(parts.length&&/^約?\s*[\d½¼一二三半兩]|[0-9]\s*(g|克|顆|條|瓣|片|根|把|杯|匙|大匙|小匙|ml|盒|塊|尾|隻|朵|包)/i.test(parts[0])&&parts[0].length<=12){qty=parts.shift()}
+    det=parts.join('，')}
+  const all=det+name,act=/蛋液|打散/.test(all)?'蛋液':/磨泥/.test(all)&&/丁/.test(all)?'切丁磨泥':/磨泥|泥/.test(all)?'磨泥':/細絲|切絲|絲/.test(det)?'切絲':/滾刀/.test(all)?'滾刀塊':/丁/.test(det)?'切丁':/切末|末/.test(det)?'切末':/片/.test(det)||/肉片/.test(name)?'切片':/條/.test(det)?'切條':/塊/.test(det)?'切塊':/泡/.test(det)?'泡':/醃/.test(det)?'醃':'';
+  return {g:act||g.replace(/與.*/,''),t:name+(qty?' '+qty:''),n:det}}
+/* 備料每一列標出是哪道菜要用（從後面步驟找食材名，順便抓份量） */
+function dcPrepDish(items,rest){
+  const nm=p=>p.t.replace(/\s.*$/,'').replace(/^(新鮮|冷凍|小|大)/,'');
+  const names=items.map(nm);
+  items.forEach((p,i)=>{const n=names[i];if(!n||p.d)return;
+    const AL={'雞蛋':['蛋'],'蒜頭':['蒜'],'大蒜':['蒜'],'青蔥':['蔥'],'老薑':['薑'],'嫩薑':['薑'],'辣椒':['辣椒']};
+    const keys=[n,...(AL[n]||[])];if(n.length>=3){keys.push(n.slice(-2),n.slice(0,2))}if(/頭$/.test(n)&&n.length>=2)keys.push(n.slice(0,-1));
+    const longer=names.filter(o=>o!==n&&o.length>n.length&&o.includes(n));
+    const by={};
+    rest.forEach(st=>{const d=String(st.dish||'').trim();if(!d||d==='共用')return;
+      let tx=String(st.task||'')+' '+String(st.waitTask||'');longer.forEach(o=>{tx=tx.split(o).join('＿')});
+      const k=keys.find(k=>k&&tx.includes(k));if(!k)return;
+      if(!by[d])by[d]='';
+      if(!by[d]){const j=tx.indexOf(k),Q='((?:約\\s*)?(?:\\d+(?:\\.\\d+)?(?:[~～-]\\d+(?:\\.\\d+)?)?|[一二兩三四半])\\s*(?:瓣|顆|條|克|g|片|支|根|把|大匙|小匙|杯|塊|朵|份|ml))',
+        q=tx.slice(Math.max(0,j-10),j).match(new RegExp(Q+'\\s*(?:的)?$','i'))||tx.slice(j+k.length,j+k.length+8).match(new RegExp('^[末絲丁片塊段花泥液]?\\s*'+Q,'i'));
+        if(q)by[d]=q[1].replace(/\s+/g,' ')}});
+    p.d=Object.keys(by).map(d=>({dish:d,q:by[d]}))})}
+function dcModel(){
+  const st=ordered(),isPrep=s=>resOf(s.resource)==='手'&&/備料/.test(String(s.task||'').split('\n')[0]);
+  let pi=st.findIndex(isPrep);
+  if(pi<0)pi=st.findIndex(s=>resOf(s.resource)==='手'&&/\n/.test(s.task||''));
+  let start=pi>0?st.slice(0,pi):[];const preps=pi>=0?[st[pi],...st.slice(pi+1).filter(isPrep)]:[];
+  const items=dcPrepItems(preps);
+  /* 「先開」裡如果要用到還沒切的料（番茄塊、薑片…），一定是備料後才做得到，改排到備料之後 */
+  const cutN=items.filter(x=>/切|塊|絲|丁|末|片|泥|段|花|磨|剁|拍/.test(x.g||'')).map(x=>x.t.replace(/\s.*$/,'')).filter(Boolean);
+  const needCut=s=>{const t=String(s.task||'');return cutN.some(n=>t.includes(n)||n.length>=3&&t.includes(n.slice(-2)))||/[塊絲丁]|切|末(?!端)/.test(t)};
+  const late=start.filter(needCut);start=start.filter(s=>!late.includes(s));
+  const rest=[...late,...(pi>=0?st.slice(pi+1):st)].filter(s=>!preps.includes(s)),lanes={};
+  dcPrepDish(items,st.filter(s=>!preps.includes(s)));
+  rest.forEach(s=>{const r=resOf(s.resource),k=/^爐/.test(r)?r:'side';(lanes[k]=lanes[k]||[]).push(...dcSplit(s).map(x=>Object.assign(x,{_res:r})))});
+  if(lanes.side)lanes.side.sort((a,b)=>(+a.t||0)-(+b.t||0));
+  /* 爐口不夠、三道菜搶爐子：哪一爐先空出來，下一道還沒開始的菜就搬到那一爐 */
+  {const bz=Object.keys(lanes).filter(k=>/^爐\d$/.test(k)),ds=new Set();bz.forEach(k=>lanes[k].forEach(x=>ds.add(x.dish)));
+   const nb=Math.max(+(typeof settings!=='undefined'&&settings.burners)||2,bz.length);
+   if(ds.size>bz.length)for(let n=1;n<=nb&&Object.keys(lanes).filter(k=>/^爐\d$/.test(k)).length<Math.min(nb,ds.size);n++)if(!lanes['爐'+n])lanes['爐'+n]=[];
+   ((typeof DC!=='undefined'&&DC&&DC.mv)||[]).forEach(m=>{const F=lanes[m.from];if(!F)return;const blk=F.filter(x=>x.dish===m.dish);if(!blk.length)return;
+     lanes[m.from]=F.filter(x=>x.dish!==m.dish);(lanes[m.to]=lanes[m.to]||[]).push(...blk.map(x=>Object.assign(x,{_from:m.from})))})}
+  const seq=[];rest.map((s,i)=>[s,i]).sort((a,b)=>((+a[0].t||0)-(+b[0].t||0))||(a[1]-b[1])).forEach(([s])=>{const r=resOf(s.resource);
+    dcSplit(s).forEach(x=>{const wt=x.waitTask;x=Object.assign({},x,{_res:r,waitTask:''});
+      if(wt){const cue=x.cue;x.cue='';x.kind='active';if(+x.dur===+s.dur)x.dur=Math.max(1,(+s.dur||1)-(+s.waitDur||0));seq.push(x);seq.push(Object.assign({},x,{task:wt,kind:'wait',dur:+s.waitDur||+((wt.match(/(\d+)\s*分/)||[])[1])||5,cue,watch:[],note:'',part:''}))}else seq.push(x)})});
+  const keys=Object.keys(lanes);let big=keys.filter(k=>/^爐/.test(k)).sort(),small=keys.filter(k=>k==='side');
+  if(!big.length){big=small;small=[]}
+  return {start,prepS:preps[0]||null,items,lanes,big,small,seq};
+}
+function openDual(){
+  if(!plan||!(plan.steps||[]).length){toast('還沒有流程');return}
+  const k=dcKey();
+  if(!DC){try{DC=JSON.parse(lsGet('kc_dual')||'null')}catch(e){DC=null}}
+  if(!DC||DC.key!==k){const M=dcModel();DC={key:k,phase:M.start.length?'start':M.items.length?'prep':'cook',sd:{},pd:{},idx:{},t0:{},timers:[]};if(DC.phase==='cook')dcBeginCook(M)}
+  if(!cookStart){cookStart=Date.now();STEPLOG=[];lsSet('kc_steplog','[]')}
+  closeSheet();$('#cook').classList.add('show','dual');document.body.style.overflow='hidden';unlockAudio();
+  drawDual();clearInterval(timer);timer=setInterval(dcTick,1000);
+  try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(l=>wake=l).catch(()=>{})}catch(e){}
+}
+function dcBeginCook(M){const now=Date.now();DC.gi=DC.gi||0;DC.gt=now;Object.keys(M.lanes).forEach(k=>{DC.idx[k]=DC.idx[k]||0;DC.t0[k]=now});DC.phase='cook';dcRebalance()}
+function dcStepSec(s){return Math.max(1,+s.dur||1)*60}
+function dcIsWait(s){return s.kind==='wait'||!!s.waitTask}
+function dcHead(ph){return `<div class="c-top"><span class="num" style="font-weight:800" id="elapsed"></span><span class="dc-ph">${ph}</span><span class="grow"></span>
+  <button class="iconbtn" aria-label="離開" onclick="closeCook()" style="margin-right:-10px">${ico('x')}</button></div>`}
+function dcChips(){const now=Date.now();return (DC.timers||[]).filter(t=>!t.ok).map((t,i)=>`<div class="dc-chip" style="--c:${resColor(t.res)}" data-end="${t.end}" data-chip="${i}"><span class="n">${esc(dcLabel(t.res))}</span><span class="l">${esc(t.label)}</span><span class="v num">${fmt((t.end-now)/1000)}</span><button onclick="DC.timers[${i}].ok=1;dcSave();drawDual()">好了</button></div>`).join('')}
+function drawDual(){
+  const M=dcModel(),C=$('#cook');let h='';
+  if(DC.phase==='start'){
+    const n=Object.keys(DC.sd).length;
+    h=dcHead('① 先開火')+`<div class="dc-scroll"><div class="dc-cheer">${esc(cheer('b'))}</div><div class="dc-intro"><b>先把要等的開起來</b><span>不用顧、要等比較久的先開，備料的時候它們就在跑。</span></div>
+    ${M.start.map((s,i)=>{const k=resOf(s.resource);return `<div class="dc-st ${DC.sd[i]?'ok':''}" style="--c:${resColor(k)}"><span class="rtag" style="background:${resColor(k)}">${esc(dcLabel(k))}</span>
+      <div class="t">${esc(s.task)}${s.waitTask?'<div class="w">'+esc(s.waitTask)+'</div>':''}</div>${DC.sd[i]?'<span class="ck">✓</span>':`<button onclick="dcStart(${i})">開好了</button>`}</div>`}).join('')}</div>
+    <div class="c-foot"><button class="btn acc w cbig" onclick="dcToPrep()">${n<M.start.length?'先跳過，去備料':'去備料'}</button></div>`;
+  }else if(DC.phase==='prep'){
+    const n=Object.keys(DC.pd).length,all=n>=M.items.length;
+    h=dcHead('② 備料')+`${M.start.length?'':'<div class="dc-cheer">'+esc(cheer('b'))+'</div>'}<div class="dc-chips">${dcChips()}</div><div class="dc-scroll dc-prep">
+     <div class="dc-ph2"><b>集中備料</b><span>${n}/${M.items.length}</span><button class="dc-all" onclick="dcAll()">${all?'全不選':'全選'}</button></div>
+     ${M.items.map((p,i)=>`<button class="dc-chk ${DC.pd[i]?'on':''}" onclick="dcTog(${i})"><span class="bx">${DC.pd[i]?'✓':''}</span><span class="ct">${p.g?'<b>'+esc(p.g)+'</b>':''}${esc(p.t)}${p.n?'<span class="dn">'+esc(p.n)+'</span>':''}</span>${(p.d||[]).length?'<span class="dd">'+p.d.map(x=>'<span title="'+esc(x.dish)+'"><em class="fl">'+esc(x.dish)+'</em><em class="sh">'+esc(x.dish.length>8?x.dish.slice(-6):x.dish)+'</em>'+(x.q?' <i>'+esc(x.q)+'</i>':'')+'</span>').join('')+'</span>':''}</button>`).join('')}</div>
+    <div class="c-foot"><button class="btn acc w cbig" onclick="dcToCook()">${all?'都切好了，開火':'還沒切完也先開火'}</button></div>`;
+  }else{
+    h=dcHead('③ 開火')+`<div class="gstat">${bgChips(M)}${sidePill(M)}</div><div class="dc-main"><div class="dc-lanes">${M.big.map(k=>dcLane(M,k,true)).join('')}</div></div>`+sideSheet(M);
+  }
+  C.innerHTML=h;dcTick();
+}
+function dcLane(M,k,big){
+  const L=M.lanes[k],i=DC.idx[k]||0,s=L[i],c=resColor(k),name=dcLabel(k);
+  if(!s)return `<div class="dl fin ${big==='mid'?'mid':big?'':'sm'}" style="--c:${c}"><b>✓ ${esc(name)} 都做完了</b>${i?`<button class="dc-undo" onclick="dcBack('${k}')">上一步</button>`:''}</div>`;
+  const w=dcIsWait(s),st=(DC.run||{})[k+'#'+i],end=st?st+dcStepSec(s)*1000:0,nx=L[i+1];
+  const md=big==='mid';if(md)big=false;
+  return `<div class="dl ${md?'mid':big?'':'sm'}" style="--c:${c}" data-lane="${k}">
+   <div class="dh"><span class="rtag" style="background:${c}">${esc(name)}</span>${s._res&&k==='side'?'<span class="rsub">'+esc(s._res==='手'?'雙手':shortRes(s._res))+'</span>':''}<span class="dd"><span class="dot" style="background:${dishColor(s.dish)}"></span>${esc(s.dish||'')}</span>${s._from?'<span class="rsub">從'+esc(dcLabel(s._from))+'換過來</span>':''}<span class="dn num">${i+1}/${L.length}</span></div>
+   <div class="bd"><div class="bi">${dcTask(s.task)}${s.waitTask?`<div class="dw">接著：${esc(s.waitTask)}</div>`:''}
+    ${st?`<div class="dt ${w?'w':''}" data-end="${end}" data-tot="${dcStepSec(s)}" data-w="${w?1:0}" data-id="${k}#${i}"><span class="v num"></span><span class="u"></span><button class="dc-re" onclick="dcGo('${k}',${i},1)">重新計時</button></div><div class="dbar"><i></i></div>`
+      :`<button class="dc-go" onclick="dcGo('${k}',${i})">${ico('clock',18)} 開始計時・約 ${Math.round(dcStepSec(s)/60)} 分</button>`}
+    ${(s.watch||[]).length?'<div class="dwatch">'+s.watch.map(x=>'<div>'+esc(x.see)+' <b>→</b> '+esc(x.do)+'</div>').join('')+'</div>':''}
+    ${s.cue?'<div class="dcue">好了的樣子：'+esc(s.cue)+'</div>':''}${s.note&&big?'<div class="dnote">'+esc(s.note)+'</div>':''}</div></div>
+   <div class="df">${i?`<button class="dc-undo" onclick="dcBack('${k}')">上一步</button>`:''}<div class="nx">${nx?'接著：'+esc(String(nx.task).split('\n')[0]):'這是最後一步'}</div><button class="dc-done" onclick="dcNext('${k}')">完成</button></div></div>`;
+}
+
+
+/* ─── 手邊・家電的事不佔一欄：到了該做的時候，或爐子在等的空檔，跳出半頁叫你去做 ─── */
+function bgChips(M){const bg=bgRes(),now=Date.now();(DC.timers||[]).forEach(t=>{if(!bg[t.res]&&!t.ok)bg[t.res]={label:t.label,end:t.end}});
+  return Object.keys(bg).filter(r=>!bg[r].ok).map(r=>{const b=bg[r],c=resColor(r);
+    return `<div class="gs run" style="--c:${c}" data-end="${b.end}" data-res="${esc(r)}"><span class="n">${esc(dcLabel(r))}</span><span class="l">${esc(b.label)}</span><span class="v num"></span><button onclick="gDone('${esc(r)}')">好了</button></div>`}).join('')}
+function sideState(M){const L=(M.lanes.side||[]),i=DC.idx.side||0,s=L[i];if(!s)return null;const now=Date.now(),bg=bgRes();
+  // 上一件手邊/家電的事還在跑（例如還在微波），就先不叫你
+  for(let j=i-1;j>=0;j--){const p=L[j];if(p.kind==='wait'){const b=bg[p._res];if(b&&!b.ok&&b.end>now&&p.dish===s.dish)return {s,i,wait:b};break}}
+  // 照計畫的時間已經輪到它了（它之前的爐上步驟都做完）
+  const reached=M.big.every(k=>{const BL=M.lanes[k]||[],need=BL.findIndex(x=>(+x.t||0)>=(+s.t||0));return need<0?(DC.idx[k]||0)>=BL.length:(DC.idx[k]||0)>=need});
+  // 空檔：有爐子正在等（燜煮、等水滾），或還沒開火
+  const gap=M.big.some(k=>{const BL=M.lanes[k]||[],x=BL[DC.idx[k]||0];return !x||dcIsWait(x)&&(DC.run||{})[k+'#'+(DC.idx[k]||0)]});
+  const snz=DC.snz&&DC.snz.i===i&&DC.snz.until>now;
+  const force=DC.forceI===i;
+  return {s,i,show:force||(reached||gap)&&!snz,reached,gap}}
+function sidePill(M){const st=sideState(M);if(!st||st.show||st.wait)return '';const s=st.s,r=s._res;
+  return `<button class="ss-pill" style="--c:${resColor(r)}" onclick="DC.forceI=${st.i};DC.snz=null;dcSave();drawDual()"><span class="rtag" style="background:${resColor(r)}">${esc(r==='手'?'雙手':dcLabel(r))}</span><span class="t">${esc(String(s.task).split('\n')[0].replace(/Panasonic\s*NN-?\s*/gi,''))}</span><b>›</b></button>`}
+function sideSheet(M){const st=sideState(M);if(!st||!st.show||st.wait)return '';const s=st.s,r=s._res,c=resColor(r),w=s.kind==='wait';
+  const ru=(DC.run||{})['side#'+st.i],end=ru?ru+dcStepSec(s)*1000:0;
+  return `<div class="ss-mask"></div><div class="ss" style="--c:${c}">
+   <div class="ss-h">${st.reached?'輪到這件了':'趁空檔，先做這件'}<span class="rtag" style="background:${c}">${esc(r==='手'?'雙手':dcLabel(r))}</span><span class="dd">${esc(s.dish||'')}</span></div>
+   <div class="ss-b">${dcTask(s.task)}
+    ${w?`<div class="gw">這件要 ${Math.round(dcStepSec(s)/60)} 分鐘，不用守著。按下面開始計時，就回去顧爐子。</div>`
+      :ru?`<div class="dt" data-end="${end}" data-tot="${dcStepSec(s)}" data-w="0" data-id="side#${st.i}"><span class="v num"></span><span class="u"></span></div><div class="dbar"><i></i></div>`
+      :`<button class="dc-go" onclick="DC.run=DC.run||{};DC.run['side#${st.i}']=Date.now();dcSave();drawDual()">${ico('clock',18)} 開始計時・約 ${Math.round(dcStepSec(s)/60)} 分</button>`}
+    ${(s.watch||[]).length?'<div class="dwatch">'+s.watch.map(x=>'<div>'+esc(x.see)+' <b>→</b> '+esc(x.do)+'</div>').join('')+'</div>':''}${s.cue?'<div class="dcue">好了的樣子：'+esc(s.cue)+'</div>':''}</div>
+   <div class="ss-f"><button class="link" onclick="DC.forceI=null;DC.snz={i:${st.i},until:Date.now()+90000};dcSave();drawDual()">等一下再做</button><button class="dc-done" style="background:${c}" onclick="sideNext()">${w?'開始計時，回去顧爐子':'做好了'}</button></div></div>`}
+function sideNext(){const M=dcModel(),i=DC.idx.side||0,s=(M.lanes.side||[])[i];if(!s)return;
+  stepLog(s,s._res,(DC.run||{})['side#'+i]||Date.now());
+  if(s.kind==='wait'&&s._res!=='手')bgRes()[s._res]={label:gLabel(s),end:Date.now()+dcStepSec(s)*1000};
+  DC.idx.side=i+1;DC.forceI=null;dcSave();unlockAudio();
+  if(Object.keys(M.lanes).every(x=>(DC.idx[x]||0)>=M.lanes[x].length)){drawDual();if(!DC.fin){DC.fin=1;setTimeout(()=>finishCook(),700)}return}
+  drawDual()}
+/* ═══════ 開火後：照最佳順序一次只給一件事；爐子、家電在跑的放在上面狀態列 ═══════ */
+function bgRes(){DC.bg=DC.bg||{};return DC.bg}
+/* 挑下一件：同一道菜、同一口爐前面的都做完了，而且不用等還在跑的東西；都要等的話就挑最早的 */
+function gBlock(L,i,now){const s=L[i],bg=bgRes();
+  if(s._res!=='手'&&bg[s._res]&&!bg[s._res].ok&&bg[s._res].end>now)return bg[s._res];
+  for(let j=i-1;j>=0;j--){const p=L[j];if(p.dish===s.dish&&p.kind==='wait'&&DC.done[j]){const b=bg[p._res];if(b&&!b.ok&&b.end>now&&b.from===j)return b;break}}
+  return null}
+function gPick(L){DC.done=DC.done||{};const now=Date.now(),open=[];
+  for(let i=0;i<L.length;i++){if(DC.done[i])continue;const s=L[i];
+    const ready=!L.slice(0,i).some((p,j)=>!DC.done[j]&&(p.dish===s.dish&&s.dish!=='共用'||p._res===s._res&&p._res!=='手'));
+    if(ready)open.push(i)}
+  if(!open.length)return -1;const free=open.find(i=>!gBlock(L,i,now));return free!=null?free:open[0]}
+function guideHtml(M){
+  const L=M.seq,gi=gPick(L),s=gi>=0?L[gi]:null,bg=bgRes(),now=Date.now();DC.gi=gi;
+  // 狀態列：所有用到的爐口和家電
+  const resList=[...new Set([...L.map(x=>x._res),...(DC.timers||[]).map(t=>t.res)])].filter(r=>r&&r!=='手');
+  (DC.timers||[]).forEach(t=>{if(!bg[t.res]&&!t.ok)bg[t.res]={label:t.label,end:t.end}});
+  const stat=resList.sort((a,b)=>(/^爐/.test(b)-/^爐/.test(a))||a.localeCompare(b)).map(r=>{const b=bg[r],c=resColor(r);
+    if(b&&!b.ok)return `<div class="gs run" style="--c:${c}" data-end="${b.end}" data-res="${esc(r)}"><span class="n">${esc(dcLabel(r))}</span><span class="l">${esc(b.label)}</span><span class="v num"></span><button onclick="gDone('${esc(r)}')">好了</button></div>`;
+    return `<div class="gs idle" style="--c:${c}"><span class="n">${esc(dcLabel(r))}</span><span class="l">空著</span></div>`}).join('');
+  if(!s)return `<div class="gstat">${stat}</div><div class="gcard fin"><div class="dtask">都做完了，辛苦了！</div><div class="sub" style="margin-top:6px">還在跑的爐子或家電好了就可以上桌。</div><button class="btn acc w cbig" style="margin-top:18px" onclick="finishCook()">全部完成</button></div>`;
+  const r=s._res,c=resColor(r),w=s.kind==='wait',st=(DC.run||{})['g#'+gi],end=st?st+dcStepSec(s)*1000:0;
+  const busy=gBlock(L,gi,now);
+  const nx=L.map((x,i)=>[x,i]).filter(([x,i])=>!DC.done[i]&&i!==gi).slice(0,2).map(([x])=>x);
+  return `<div class="gstat">${stat}</div>
+   <div class="gcard" style="--c:${c}">
+    <div class="gh"><span class="rtag" style="background:${c}">${esc(r==='手'?'雙手':dcLabel(r))}</span><span class="dd"><span class="dot" style="background:${dishColor(s.dish)}"></span>${esc(s.dish||'')}</span><span class="dn num">${Object.keys(DC.done||{}).length+1}/${L.length}</span></div>
+    ${busy?`<div class="gwait">還在「${esc(busy.label)}」，剩 <b class="num" data-end="${busy.end}" data-cd="1"></b>。其他事都做完了，等它好了再做這步。</div>`:''}
+    <div class="gbody">${dcTask(s.task)}
+     ${w?`<div class="gw">這一步要等 ${Math.round(dcStepSec(s)/60)} 分鐘，不用守著。按下面的按鈕開始計時，先去做下一件事。</div>`
+       :st?`<div class="dt" data-end="${end}" data-tot="${dcStepSec(s)}" data-w="0" data-id="g#${gi}"><span class="v num"></span><span class="u"></span><button class="dc-re" onclick="gGo(1)">重新計時</button></div><div class="dbar"><i></i></div>`
+       :`<button class="dc-go" onclick="gGo()">${ico('clock',18)} 開始計時・約 ${Math.round(dcStepSec(s)/60)} 分</button>`}
+     ${(s.watch||[]).length?'<div class="dwatch">'+s.watch.map(x=>'<div>'+esc(x.see)+' <b>→</b> '+esc(x.do)+'</div>').join('')+'</div>':''}
+     ${s.cue?'<div class="dcue">好了的樣子：'+esc(s.cue)+'</div>':''}${s.note?'<div class="dnote">'+esc(s.note)+'</div>':''}</div>
+    <button class="btn w cbig gbtn" style="background:${c}" onclick="gNext()">${w?'開始計時，去做下一件':'完成，下一件'}</button>
+    <div class="gnx">${nx.length?nx.map((x,i)=>`<div><span class="rtag" style="background:${resColor(x._res)}">${esc(x._res==='手'?'雙手':dcLabel(x._res))}</span>${i?'再來':'接著'}：${esc(String(x.task).split('\n')[0].replace(/Panasonic\s*NN-?\s*/gi,''))}</div>`).join(''):'<div>這是最後一件事</div>'}</div>
+    ${(DC.hist||[]).length?'<button class="link" style="margin-top:4px" onclick="gBack()">上一步</button>':''}
+   </div>`}
+function gLabel(s){const t=String(s.task||''),k=(t.match(/燜煮|燉煮|燉|燜|煮滾|蒸|微波|加熱|烤|煮飯|保溫|煮/)||['進行中'])[0];const d=String(s.dish||'').replace(/^(共用)$/,'');return k+(d?'・'+d.slice(0,4):'')}
+function gGo(re){if(re&&!confirm('從頭重新計時？'))return;DC.run=DC.run||{};DC.run['g#'+DC.gi]=Date.now();unlockAudio();dcSave();drawDual()}
+function gNext(){const M=dcModel(),gi=DC.gi!=null&&DC.gi>=0&&!(DC.done||{})[DC.gi]?DC.gi:gPick(M.seq),s=M.seq[gi];if(!s)return;DC.done=DC.done||{};DC.done[gi]=1;(DC.hist=DC.hist||[]).push(gi);
+  stepLog(s,s._res,(DC.run||{})['g#'+gi]||DC.gt||Date.now());
+  if(s.kind==='wait'&&s._res!=='手'){bgRes()[s._res]={from:gi,label:gLabel(s),end:Date.now()+dcStepSec(s)*1000};unlockAudio()}
+  else if(s.kind==='wait'){DC.run=DC.run||{};}
+  DC.gt=Date.now();dcSave();drawDual();const sc=$('.gcard');sc&&(sc.scrollTop=0)}
+function gBack(){const h=DC.hist||[];if(!h.length)return;const i=h.pop();delete DC.done[i];const s=dcModel().seq[i];if(s&&s.kind==='wait'&&bgRes()[s._res]&&bgRes()[s._res].from===i)delete bgRes()[s._res];DC.gt=Date.now();dcSave();drawDual()}
+function gDone(r){const b=bgRes()[r];if(b)b.ok=1;(DC.timers||[]).forEach(t=>{if(t.res===r)t.ok=1});dcSave();drawDual()}
+function dcTask(t){const ls=String(t||'').replace(/Panasonic\s*NN-?\s*/gi,'').split(/\n+/).filter(Boolean);return '<div class="dtask">'+esc(ls[0]||'')+'</div>'+(ls.length>1?'<div class="dsub">'+ls.slice(1).map(esc).join('<br>')+'</div>':'')}
+function dcStart(i){const M=dcModel(),s=M.start[i];DC.sd[i]=1;const k=resOf(s.resource);if(k==='手'){dcSave();drawDual();return}
+  DC.timers.push({res:k,label:/煮水|水滾/.test(s.task)?'煮水':(s.dish&&s.dish!=='共用'?s.dish:String(s.task).split('\n')[0].slice(0,8)),end:Date.now()+dcStepSec(s)*1000});dcSave();drawDual()}
+function dcToPrep(){const M=dcModel();DC.phase=M.items.length?'prep':'cook';if(DC.phase==='cook')dcBeginCook(M);dcSave();drawDual()}
+function dcTog(i){DC.pd[i]?delete DC.pd[i]:DC.pd[i]=1;dcSave();const sc=$('.dc-scroll'),y=sc?sc.scrollTop:0;drawDual();const s2=$('.dc-scroll');if(s2)s2.scrollTop=y}
+function dcAll(){const M=dcModel(),full=Object.keys(DC.pd).length>=M.items.length;DC.pd={};if(!full)M.items.forEach((p,i)=>DC.pd[i]=1);dcSave();drawDual()}
+function dcToCook(){dcBeginCook(dcModel());dcSave();drawDual()}
+function dcRebalance(){if(!DC||DC.phase!=='cook')return false;const M=dcModel();
+  for(const k of M.big){if(!/^爐\d$/.test(k)||(DC.idx[k]||0)<M.lanes[k].length)continue;let best=null;
+    M.big.forEach(j=>{if(j===k||!/^爐\d$/.test(j))return;const L=M.lanes[j],i=DC.idx[j]||0,cur=L[i];if(!cur)return;
+      const seen=new Set();for(let x=i;x<L.length;x++){const d=L[x].dish;if(seen.has(d))continue;seen.add(d);
+        if(d===cur.dish||L.findIndex(y=>y.dish===d)<i)continue;const t=+L[x].t||0;if(!best||t<best.t)best={d,from:j,t}}});
+    if(best){DC.mv=DC.mv||[];DC.mv.push({dish:best.d,from:best.from,to:k});DC.idx[k]=M.lanes[k].length;DC.t0[k]=Date.now();dcSave();
+      toast(dcLabel(k)+' 空出來了，「'+best.d+'」改在'+dcLabel(k)+'煮');return true}}
+  return false}
+function dcNext(k){const M=dcModel(),cur=M.lanes[k][DC.idx[k]||0];stepLog(cur,k,(DC.run||{})[k+'#'+(DC.idx[k]||0)]||DC.t0[k]);DC.idx[k]=(DC.idx[k]||0)+1;DC.t0[k]=Date.now();dcSave();dcRebalance();
+  if(Object.keys(dcModel().lanes).every(x=>(DC.idx[x]||0)>=dcModel().lanes[x].length)){drawDual();if(!DC.fin){DC.fin=1;setTimeout(()=>finishCook(),700)}return}
+  if(Object.keys(M.lanes).every(x=>(DC.idx[x]||0)>=M.lanes[x].length)){drawDual();if(!DC.fin){DC.fin=1;setTimeout(()=>finishCook(),700)}return}
+  drawDual()}
+function dcGo(k,i,re){if(re&&!confirm('從頭重新計時？'))return;DC.run=DC.run||{};DC.run[k+'#'+i]=Date.now();unlockAudio();dcSave();drawDual()}
+function dcBack(k){if((DC.idx[k]||0)>0){DC.idx[k]--;DC.t0[k]=Date.now();dcSave();drawDual()}}
+function dcTick(){
+  const el=$('#elapsed');if(el)el.textContent=fmt((Date.now()-cookStart)/1000);
+  const now=Date.now();
+  document.querySelectorAll('#cook .dt').forEach(d=>{const r=(+d.dataset.end-now)/1000,tot=+d.dataset.tot,w=d.dataset.w==='1';
+    const v=d.querySelector('.v'),u=d.querySelector('.u'),bar=d.nextElementSibling&&d.nextElementSibling.querySelector('i');
+    if(w){v.textContent=r>0?fmt(r):'時間到';u.textContent=r>0?'剩下':'看一下狀態'}
+    else{v.textContent=r>0?'剩 '+fmt(r):'差不多了';u.textContent=r>0?'約 '+Math.round(tot/60)+' 分':'看「好了的樣子」再按完成'}
+    if(bar)bar.style.width=Math.min(100,100*(1-r/tot))+'%';
+    const card=d.closest('.dl');if(w&&r<=0){card&&card.classList.add('alarm');if(!dcRung[d.dataset.id+d.dataset.end]){dcRung[d.dataset.id+d.dataset.end]=1;beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}});
+  document.querySelectorAll('#cook .gs.run').forEach(c=>{const r=(+c.dataset.end-now)/1000;c.querySelector('.v').textContent=r>0?fmt(r):'好了';
+    if(r<=0){c.classList.add('ring');const id='gs'+c.dataset.end;if(!dcRung[id]){dcRung[id]=1;beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){};toast(c.querySelector('.n').textContent+'：'+c.querySelector('.l').textContent+' 好了');if(DC&&DC.phase==='cook')setTimeout(drawDual,400)}}});
+  if(DC&&DC.phase==='cook'){const M=dcModel(),st=sideState(M),has=!!document.querySelector('#cook .ss');if(st&&st.show&&!st.wait&&!has&&!window.__ssT){window.__ssT=setTimeout(()=>{window.__ssT=0;drawDual();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}},300)}}
+  document.querySelectorAll('#cook [data-cd]').forEach(b=>{const r=(+b.dataset.end-now)/1000;b.textContent=r>0?fmt(r):'0:00'});
+  document.querySelectorAll('#cook .dc-chip').forEach(c=>{const r=(+c.dataset.end-now)/1000;c.querySelector('.v').textContent=r>0?fmt(r):'時間到';
+    if(r<=0){c.classList.add('ring');const id='chip'+c.dataset.end;if(!dcRung[id]){dcRung[id]=1;beep()}}});
+}
+
+function openCook(i,one){
+  if(!plan||!(plan.steps||[]).length){toast('還沒有流程');return}
+  if(cookMode==='dual'&&!one)return openDual();
+  ci=Math.max(0,Math.min(i||0,plan.steps.length-1));if(!cookStart){cookStart=Date.now();STEPLOG=[];lsSet('kc_steplog','[]');toast(cheer('b'))}ONE_T0=Date.now();
+  closeSheet();$('#cook').classList.add('show');document.body.style.overflow='hidden';
+  drawCookMode();clearInterval(timer);timer=setInterval(tickCook,1000);
+  try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(l=>wake=l).catch(()=>{})}catch(e){}
+}
+function closeCook(){
+  $('#cook').classList.remove('show');document.body.style.overflow='';clearInterval(timer);
+  if(wake){try{wake.release()}catch(e){}wake=null}
+  if(tab==='today')drawToday();
+}
+function fmt(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function drawCookMode(){$('#cook').classList.remove('dual');
+  const st=ordered(),s=st[ci],nx=st[ci+1],last=ci>=st.length-1,c=dishColor(s.dish),wait=s.kind==='wait',dur=Math.max(1,+s.dur||1);
+  $('#cook').innerHTML=`
+   <div class="c-head"><div class="c-top"><span class="num" style="font-weight:800">步驟 ${ci+1} ／ ${st.length}</span><span class="sub num grow" id="elapsed"></span><button class="iconbtn" aria-label="離開烹調模式" onclick="closeCook()" style="margin-right:-10px">${ico('x')}</button></div>
+   ${miniBar(ci)}</div>
+   <div class="c-mid" id="cmid"><div class="cfit" id="cfit">
+     ${stationHtml(s)}
+     <div class="c-meta" style="margin-top:10px"><span class="c-dish"><span class="dot" style="background:${c}"></span>${esc(s.dish||'')}</span>${wait?'<span class="pill" style="background:var(--blus);color:var(--blu)">等待・不用動手</span>':''}</div>
+     <div class="c-body"><div class="c-l">${taskHtml(s.task)}
+     ${s.waitTask?`<div class="cwait"><b>接著等待・約 ${esc(s.waitDur)} 分</b>${esc(s.waitTask)}</div>`:''}</div><div class="c-r">
+     ${(s.watch||[]).length?'<div class="cwatch"><b>邊煮邊留意</b>'+s.watch.map(w=>'<div class="wr"><span class="ws">'+esc(w.see)+'</span><span class="wa">→</span><span class="wd">'+esc(w.do)+'</span></div>').join('')+'</div>':''}
+     ${s.cue?'<div class="ccue"><b>好了的樣子</b>'+esc(s.cue)+'</div>':''}
+     ${s.note?'<div class="cnote">'+esc(s.note)+'</div>':''}</div></div>
+     <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap"><span class="sub num">約 ${esc(dur)} 分</span>
+       ${s.waitTask||wait||dur>=3?`<button class="btn soft sm" onclick="addTimer(${s.waitDur||dur},timerLabel())">${ico('clock',16)}計時 ${s.waitDur||dur} 分鐘</button>`:''}<button class="btn soft sm" onclick="openTimerAdd()">${ico('plus',16)}其他計時</button>
+   </div></div></div>
+   <div class="c-foot">${nx?`<div class="cnext ${nx.kind==='wait'?'wait':''}"><span class="tm num">第 ${esc(nx.t)} 分</span><div class="grow"><div class="l">下一步${nx.kind==='wait'?'・等待':''}・${resTag(nx.resource)}・${esc(nx.dish||'')}</div><div class="t">${esc(nx.task)}</div></div></div>`:'<div style="height:12px"></div>'}
+   <button class="btn acc w cbig" onclick="${last?'stepLog(ordered()[ci],\'\',ONE_T0);finishCook()':'stepTo('+(ci+1)+')'}">${last?'全部完成':'完成，下一步'}</button>
+   <div style="display:flex"><button class="link" style="flex:1" onclick="stepTo(${ci-1})" ${ci===0?'disabled':''}>上一步</button><button class="link mob-only" style="flex:1" onclick="openAllSteps()">全部步驟</button></div></div>
+   <div class="cside desk-only">${nx?`<div class="cnext side ${nx.kind==='wait'?'wait':''}"><span class="tm num">第 ${esc(nx.t)} 分</span><div class="grow"><div class="l">下一步${nx.kind==='wait'?'・等待':''}・${resTag(nx.resource)}・${esc(nx.dish||'')}</div><div class="t">${esc(nx.task)}</div></div></div>`:'<div style="height:12px"></div>'}<div class="eyebrow" style="margin:6px 0 10px">全部步驟</div>${stepsListHtml(true)}</div>`;
+  tickCook();fitCook();
+}
+/* 內容自動縮小到一頁放得下（最小 0.62 倍），不用往下滑 */
+function fitCook(){const m=$('#cmid'),f=$('#cfit');if(!m||!f)return;
+  let z=1;f.style.zoom=1;
+  while(m.scrollHeight>m.clientHeight+2&&z>0.71){z=Math.round((z-0.04)*100)/100;f.style.zoom=z}
+  m.scrollTop=0}
+addEventListener('resize',()=>{if($('#cook')&&$('#cook').classList.contains('show'))fitCook()});
+/* 多行的步驟（例如備料）：第一行當標題，其餘條列；「動作：」加粗 */
+function taskHtml(t){
+  const ls=String(t||'').split(/\n+/).map(x=>x.replace(/^[\s・\-•*\d.、]+/,'').trim()).filter(Boolean);
+  const lg=String(t||'').length>90?' long':'';
+  if(ls.length<2)return '<div class="ctask'+lg+'">'+esc(t)+'</div>';
+  return '<div class="ctask'+lg+'">'+esc(ls[0])+'</div><ul class="clist">'+ls.slice(1).map(l=>{const m=l.match(/^([^：:]{1,8})[：:](.+)$/);
+    return '<li>'+(m?'<b>'+esc(m[1])+'</b>'+esc(m[2].trim()):esc(l))+'</li>'}).join('')+'</ul>';
+}
+function stepTo(i){const n=ordered().length;if(i<0||i>=n)return;if(i===ci+1&&cookMode!=='dual')stepLog(ordered()[ci],'',ONE_T0);ONE_T0=Date.now();ci=i;drawCookMode();const m=$('#cmid');if(m)m.scrollTop=0}
+function timerLabel(){const s=ordered()[ci];if(!s)return '計時';const t=String(s.waitTask||s.task||'').split(/\n/)[0].replace(/^[^：:]{0,8}[：:]/,'');return (s.dish&&s.dish!=='共用'?s.dish+'・':'')+t.slice(0,14)}
+function tickCook(){
+  const el=$('#elapsed');if(!el)return;
+  let t='經過 '+fmt((Date.now()-cookStart)/1000);
+  el.innerHTML=t;
+}
+
+/* ─── 每一步實際花多久：按「完成」時記下來，煮完存進日曆 ─── */
+let ONE_T0=0,STEPLOG=(()=>{try{return JSON.parse(lsGet('kc_steplog')||'[]')}catch(e){return []}})();
+function stepLog(s,lane,t0){if(!s||!t0)return;const now=Date.now(),sec=Math.round((now-t0)/1000);if(sec<3)return;
+  STEPLOG.push({d:s.dish||'',t:String(s.task||'').split('\n')[0].slice(0,40),r:lane||resOf(s.resource),s:sec,p:(+s.dur||0)*60,a:t0,b:now});lsSet('kc_steplog',JSON.stringify(STEPLOG))}
+function timingSummary(){const L=STEPLOG;if(!L.length)return null;const per={};
+  L.forEach(x=>{if(!x.d||x.d==='共用')return;const e=per[x.d]=per[x.d]||{a:x.a,b:x.b};e.a=Math.min(e.a,x.a);e.b=Math.max(e.b,x.b)});
+  const dishes={};Object.keys(per).forEach(k=>dishes[k]=Math.round((per[k].b-per[k].a)/1000));
+  return {steps:L.map(x=>({d:x.d,t:x.t,r:x.r,s:x.s,p:x.p})),dishes}}
+function finishCook(){const _m=cookStart?Math.round((Date.now()-cookStart)/60000):0;if(cookStart)logCookedNow(_m,timingSummary());STEPLOG=[];lsSet('kc_steplog','[]');ONE_T0=0;closeCook();DC=null;lsSet('kc_dual','');cookStart=0;ci=0;cdEnd=0;if(tab==='today')drawToday();doConsume()}
+
+/* 煮完扣除食材 */
+async function doConsume(){
+  if(!plan)return;
+  const names=[...new Set((plan.steps||[]).map(s=>s.dish).filter(d=>d&&d!=='共用'))];
+  if(noKey())return consumePrompt();const g=++AIGEN;
+  openSheet('這餐用掉的食材','<p class="sub"><span class="spin"></span>AI 正在估算用掉的食材… '+kt()+'</p>'+pbtn('consumePrompt()'));
+  try{const r=(await run('planConsumption',names,settings.people,planText()))||[];if(g!==AIGEN)return;usage=r;drawUsage()}
+  catch(e){if(g!==AIGEN)return;openSheet('這餐用掉的食材','<div class="err">'+esc(e.message)+'</div>'+pbtn('consumePrompt()'))}
+}
+function planText(){return ((plan&&plan.steps)||[]).map(s=>'['+(s.dish||'')+'] '+String(s.task||'').replace(/\n+/g,'；')+(s.waitTask?'；'+s.waitTask:'')).join('\n')}
+function consumePrompt(){if(!plan)return;const names=[...new Set((plan.steps||[]).map(s=>s.dish).filter(d=>d&&d!=='共用'))];
+  pasteFlow('用提示詞估算用量','buildConsumePrompt',[names,settings.people,planText()],'parseConsumeText',x=>[x],r=>{usage=r||[];drawUsage()},'不會用到 API 額度。複製後貼給任一個 AI，把回覆貼回來，下一步可以再修改。')
+}
+function drawUsage(){
+  openSheet('這餐用掉的食材','<div class="sub" style="margin-bottom:12px">AI 估算，可修改。勾「用完」會移到「用完了」區（之後可一鍵加回），否則更新剩餘量。</div>'+
+   (usage.length?usage.map((u,i)=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="font-size:16px;font-weight:700">${esc(u.name)} <span class="sub">用掉 ${esc(u.used)}</span></div>
+     <div class="prow" style="margin:8px 0 0"><input class="in grow" type="text" value="${esc(u.remaining)}" placeholder="剩餘數量" oninput="usage[${i}].remaining=this.value">
+     <label class="sub" style="white-space:nowrap;display:flex;align-items:center;gap:6px"><input type="checkbox" ${u.finished?'checked':''} onchange="usage[${i}].finished=this.checked">用完</label></div></div>`).join('')
+    :'<div class="empty">沒有需要扣除的食材</div>')+
+   '<div id="status"></div><button class="btn w" style="margin-top:14px" id="applyBtn" onclick="applyConsume()">確認扣除</button>');
+}
+async function applyConsume(){
+  if(!usage.length){closeSheet();return}
+  $('#applyBtn').disabled=true;
+  try{await run('applyUsage',usage,'煮完扣除');cache.ingredient=null;closeSheet();toast('已扣除食材')}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>';$('#applyBtn').disabled=false}
+}
+
+/* 提示詞模式（不用 API） */
+async function openPromptMode(){
+  const pd=pickedList();if(!pd.length){toast('先選至少一道菜');return}
+  openSheet('用別的 AI 排流程','<p class="sub"><span class="spin"></span>整理中…</p>');
+  try{const txt=await run('buildPlanPrompt',pd,Object.assign({},settings,{methods:methodsOf(pd),fine:cookMode==='dual'}));
+    openSheet('用別的 AI 排流程',`<div class="eyebrow" style="margin-bottom:8px">① 複製，貼給任一個 AI</div>
+     <textarea id="promptTxt" readonly style="min-height:120px;font-size:16px">${esc(txt)}</textarea>
+     <button class="btn w" style="margin:8px 0 18px" onclick="copyEl('promptTxt')">複製提示詞</button>
+     <div class="eyebrow" style="margin-bottom:8px">② 把 AI 的回覆貼回來</div>
+     <button class="btn soft w" style="margin:0 0 8px" onclick="pasteInto('pasteTxt')">貼上（清除舊內容）</button>
+     <textarea id="pasteTxt" placeholder="貼上 AI 回覆的整段內容（JSON 或一般文字都可以）"></textarea>
+     <div id="status"></div>
+     <button class="btn acc w" style="margin-top:8px" id="parseBtn" onclick="doParse()">排出烹調步驟<span class="kt n">貼 JSON 不用 API</span></button>`)}
+  catch(e){openSheet('用別的 AI 排流程','<div class="err">'+esc(e.message)+'</div>')}
+}
+/* 貼上：先清掉舊內容，再從剪貼簿貼上（手機會跳出「貼上」確認） */
+async function pasteInto(id){
+  const el=$('#'+id);if(!el)return;el.value='';
+  try{
+    if(!navigator.clipboard||!navigator.clipboard.readText)throw 0;
+    const t=await navigator.clipboard.readText();
+    if(!t){toast('剪貼簿是空的，先去 AI 那邊複製回覆');return}
+    el.value=t;toast('已貼上 '+t.length+' 字');
+  }catch(e){el.focus();
+    toast(!WEB?'Apps Script 版不能讀剪貼簿（請改用 netlify.app 網頁版）。已清空，請長按輸入框選「貼上」'
+      :'沒有讀到剪貼簿'+(e&&e.name?'（'+e.name+'）':'')+'。已清空，請長按輸入框選「貼上」')}
+}
+function copyEl(id){
+  const el=$('#'+id);el.focus();el.select();try{el.setSelectionRange(0,999999)}catch(e){}
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  try{el.blur();window.getSelection().removeAllRanges()}catch(e){}
+  if(ok){toast('已複製');return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(()=>toast('已複製'),()=>toast('請長按文字，全選後手動複製'));return}
+  toast('請長按文字，全選後手動複製');
+}
+async function doParse(){
+  const t=$('#pasteTxt').value.trim();if(!t){toast('先貼上 AI 的回覆');return}
+  $('#parseBtn').disabled=true;$('#status').innerHTML='<p class="sub"><span class="spin"></span>解析中…</p>';
+  try{const pd=pickedList(),pl=await run('parsePlanText',t,settings);
+    closeSheet();setPlan(pd,pl);toast(pl.converted_by_ai?'已用 AI 轉成流程':'流程已載入（沒有用到 API）')}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>';$('#parseBtn').disabled=false}
+}
+
+/* ═══════════ 菜譜 ═══════════ */
+async function renderRecipes(){
+  if(!cache.recipe||!cache.plan){
+    $('#main').innerHTML='<div class="h1">煮飯日曆</div><div class="empty"><span class="spin"></span>載入中…</div>';
+    try{const r=await Promise.all([run('listItems','recipe'),run('listItems','plan'),run('listCooked').catch(()=>[])]);cache.cooked=r[2]||[];
+      if(!r[0]||!r[1])throw new Error('伺服器回傳空值，請確認已貼上最新版 Code.gs 並重新部署');cache.recipe=r[0];cache.plan=r[1];}
+    catch(e){$('#main').innerHTML='<div class="h1">菜譜</div><div class="err">'+esc(e.message)+'</div>';return}
+  }
+  if(tab==='recipe')drawRecipes();
+}
+
+/* ═══════════ 這週菜單 → 採買清單 ═══════════ */
+let weekEdit=false,weekBuy=null;
+function weekOpts(){const d=new Date();return {wish:($('#weekWish')||{}).value||lsGet('kc_weekwish')||'',days:+(lsGet('kc_wdays')||5),perDay:+(lsGet('kc_wper')||2),people:settings.people,
+  start:'週'+'日一二三四五六'[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate()}}
+function weekHtml(){
+  const w=cache.week;
+  if(!w||weekEdit){const o=weekOpts(),seg=(k,v,arr,suf)=>arr.map(n=>`<button class="${v===n?'on':''}" onclick="lsSet('${k}','${n}');drawWeek()">${n}${suf}</button>`).join('');
+    return `<div class="tray wk"><div class="eyebrow">這週想吃什麼</div>
+     <textarea id="weekWish" rows="3" style="min-height:0;margin:8px 0" placeholder="這週想吃什麼？例如：想吃一次魚、一次咖哩，週五想吃火鍋，少一點油炸" oninput="lsSet('kc_weekwish',this.value)">${esc(o.wish)}</textarea>
+     <div class="wk-row"><span>排幾天</span><div class="seg">${seg('kc_wdays',o.days,[3,5,7],' 天')}</div></div>
+     <div class="wk-row"><span>每天幾道</span><div class="seg">${seg('kc_wper',o.perDay,[2,3,4],' 道')}</div></div>
+     <div class="sub" style="margin:4px 0 10px">${esc(settings.people)} 人吃・先用掉庫存，缺的整理成整週採買清單</div>
+     <button class="btn acc w" onclick="weekPrompt()">用提示詞排這週<span class="kt n">不用API</span></button>
+     <div style="display:flex;gap:8px;margin-top:8px"><button class="btn soft" style="flex:1" id="weekBtn" onclick="weekAI()">直接用 AI 排${kt(true)}</button>${w?'<button class="btn soft" style="flex:1" onclick="weekEdit=false;drawWeek()">取消</button>':''}</div>
+     <div id="weekStatus"></div></div>`}
+  if(!weekBuy)weekBuy=new Set(w.shopping.map((x,i)=>i));
+  const days=w.days.map((d,i)=>`<div class="wk-day"><div class="wk-dh"><b>${esc(d.day)}</b><button class="btn line sm" onclick="weekToToday(${i})">這天煮</button></div>
+     ${d.dishes.map(x=>`<div class="wk-d"><span class="grow">${x.wish?'<span class="wk-w">想吃</span>':''}${esc(x.name)}<span class="sub">・${esc(x.role)}${x.minutes?'・約 '+esc(x.minutes)+' 分':''}</span></span>${(x.missing||[]).length?'<span class="wk-m">要買 '+x.missing.length+'</span>':''}</div>`).join('')}
+     ${d.note?'<div class="wk-note">'+esc(d.note)+'</div>':''}</div>`).join('');
+  const n=weekBuy.size;
+  const sg=segBar(weekTab,[['menu','每天的菜・'+w.days.length+' 天'],['buy','要買的・'+w.shopping.length+' 項']],'setWeekTab');
+  if(weekTab==='menu')return sg+`<div class="tray wk"><div style="display:flex;align-items:center"><div class="eyebrow grow">這週菜單</div><button class="btn soft sm" onclick="weekEdit=true;drawWeek()">重排</button></div>${days}</div>`;
+  return sg+`<div class="tray wk"><div class="eyebrow" style="margin:0 0 4px">這週要買・${w.shopping.length} 項</div>
+   ${w.shopping.length?`<div style="display:flex;justify-content:flex-end"><button class="link" onclick="weekAll()">${n<w.shopping.length?'全選':'全不選'}</button></div>`+w.shopping.map((x,i)=>`<button class="wk-buy ${weekBuy.has(i)?'on':''}" onclick="weekBuy.has(${i})?weekBuy.delete(${i}):weekBuy.add(${i});drawWeek()"><span class="bx">${weekBuy.has(i)?'✓':''}</span><span class="grow"><b>${esc(x.name)}</b> ${esc(x.qty)}${x.reason?'<span class="sub">'+esc(x.reason)+'</span>':''}</span><span class="sub">${esc(x.cat)}</span></button>`).join('')
+     +`<button class="btn acc w" style="margin-top:12px" ${n?'':'disabled'} onclick="weekToShop()">加到採買清單（${n} 項）</button>`:'<div class="sub">庫存都夠，不用另外買。</div>'}
+   ${w.tips?'<div class="sub" style="margin-top:10px;line-height:1.7">'+esc(w.tips)+'</div>':''}</div>`;
+}
+function weekSet(w){cache.week=w;weekEdit=false;weekBuy=null;drawWeek();window.scrollTo(0,0)}
+function weekPrompt(){const o=weekOpts();pasteFlow('用提示詞排這週','buildWeekPrompt',[o],'parseWeekText',x=>[x],r=>{closeSheet();weekSet(r);toast('這週菜單排好了')},'不會用到 API 額度。建議貼到 Gemini App，排好後把整段回覆貼回來。')}
+async function weekAI(){const o=weekOpts();if(noKey())return weekPrompt();const g=++AIGEN;
+  $('#weekStatus').innerHTML='<p class="sub"><span class="spin"></span>AI 正在排這週菜單…（約 20～40 秒）</p>'+pbtn('weekPrompt()');
+  try{const r=await runRetry('weekPlan',o);if(g!==AIGEN)return;weekSet(r)}catch(e){if(g!==AIGEN)return;const t=$('#weekStatus');if(t)t.innerHTML='<div class="err">'+esc(e.message)+'</div>'+pbtn('weekPrompt()')}}
+function weekAll(){const w=cache.week;if(weekBuy.size<w.shopping.length)weekBuy=new Set(w.shopping.map((x,i)=>i));else weekBuy=new Set();drawWeek()}
+async function weekToShop(){const w=cache.week,items=[...weekBuy].map(i=>w.shopping[i]).filter(Boolean).map(x=>({name:x.name,qty:x.qty,cat:x.cat,reason:x.reason}));
+  if(!items.length)return;try{cache.shopping=await run('addShopping',items);toast('已加入 '+items.length+' 項（已有的不重複加）');kind='shopping';goTab('kitchen')}catch(e){toast(e.message)}}
+function weekToToday(i){const d=cache.week.days[i];if(!d)return;
+  if(plan&&!confirm('今天已經有排好的流程，要換成「'+d.day+'」的菜嗎？'))return;
+  plan=null;planSavedId=null;planDishes=[];dishes=d.dishes.map(x=>Object.assign({},x));picked=new Set(dishes.map((x,k)=>k));goTab('today');toast('已帶入 '+d.day+' 的菜，可以排流程了')}
+
+async function renderWeek(){
+  if(cache.week===undefined){$('#main').innerHTML='<div class="h1">這週菜單</div><div class="empty"><span class="spin"></span>載入中…</div>';
+    try{cache.week=await run('getWeek')}catch(e){$('#main').innerHTML='<div class="h1">這週菜單</div><div class="err">'+esc(e.message)+'</div>';return}}
+  drawWeek()}
+function drawWeek(){if(tab!=='week')return;$('#main').innerHTML='<div class="h1">這週菜單</div><div class="sub" style="margin:4px 0 16px">寫下這週想吃的，排好每天的菜，缺的一次整理成採買清單。</div>'+weekHtml()+verHtml()}
+/* ═══════════ 我的煮菜習慣 ═══════════ */
+const HCATS=[['步驟','做法習慣','例如：炒青菜一定先爆香蒜末；煎魚前先用紙巾擦乾'],['搭配','什麼配什麼','例如：咖哩一定配白飯和一道燙青菜；有炸物就要有湯'],['要加','一定要加','例如：番茄炒蛋要加一點糖；滷肉要加冰糖和八角'],['不要','不要／不吃','例如：不吃香菜；少用油炸；不加味精']];
+let habCat='步驟',habEdit=-1,habOpen=true;
+function habHtml(){
+  const L=cache.habits||[],cur=HCATS.find(c=>c[0]===habCat)||HCATS[0];
+  let h=`<div class="sub" style="margin:4px 0 16px;line-height:1.6">寫在這裡的，AI 推薦菜、排這週菜單、排流程時都會照做。目前 ${L.length} 條。</div><div class="tray wk">`;
+  if(!L.length)h+='<div class="sub">還沒有寫。先選下面的類型，再寫一條試試。</div>';
+  h+=HCATS.map(c=>{const xs=L.map((x,i)=>[x,i]).filter(([x])=>x.cat===c[0]);return xs.length?`<div class="eyebrow" style="margin:14px 0 2px;color:var(--acc)">${c[1]}</div>`+xs.map(([x,i])=>`<div class="hb-i ${habEdit===i?'ed':''}"><span class="grow">${esc(x.text)}</span><button class="link" onclick="habStartEdit(${i})">改</button><button class="iconbtn" aria-label="刪除" onclick="habDel(${i})">${ico('x',16,'#6B6B66')}</button></div>`).join(''):''}).join('');
+  h+=`<div class="hb-add" ${L.length?'':'style="margin-top:0;padding-top:0;border-top:0"'}><div class="hb-cats">${HCATS.map(c=>`<button class="${habCat===c[0]?'on':''}" onclick="habCat='${c[0]}';drawHab();setTimeout(()=>$('#habIn').focus(),30)">${c[1]}</button>`).join('')}</div>
+    <textarea id="habIn" rows="2" style="min-height:0;margin:8px 0" placeholder="${esc(cur[2])}">${habEdit>=0&&L[habEdit]?esc(L[habEdit].text):''}</textarea>
+    <div style="display:flex;gap:8px"><button class="btn acc" style="flex:1" id="habBtn" onclick="habSave()">${habEdit>=0?'改好了':'加入'}</button>${habEdit>=0?'<button class="btn soft" style="flex:1" onclick="habEdit=-1;drawHab()">取消</button>':''}</div>
+    <div class="sub" style="margin-top:6px">一次寫一條；也可以一次貼好幾行，每一行會變成一條。</div></div></div>`;
+  return h;
+}
+function habStartEdit(i){const x=(cache.habits||[])[i];if(!x)return;habEdit=i;habCat=x.cat;drawHab();setTimeout(()=>{const t=$('#habIn');t&&t.focus()},30)}
+async function habSave(){const t=($('#habIn').value||'').trim();if(!t){$('#habIn').focus();return}
+  const L=[...(cache.habits||[])],lines=t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(habEdit>=0){L[habEdit]={cat:habCat,text:lines.join('；')}}else lines.forEach(x=>L.push({cat:habCat,text:x}));
+  try{cache.habits=await run('saveHabits',L);habEdit=-1;drawHab();toast('已儲存')}catch(e){toast(e.message)}}
+async function habDel(i){const L=[...(cache.habits||[])];const x=L[i];if(!x||!confirm('刪掉「'+x.text+'」？'))return;L.splice(i,1);
+  try{cache.habits=await run('saveHabits',L);if(habEdit===i)habEdit=-1;drawHab()}catch(e){toast(e.message)}}
+async function renderHab(){
+  if(cache.habits===undefined){$('#main').innerHTML='<div class="h1">我的煮菜習慣</div><div class="empty"><span class="spin"></span>載入中…</div>';
+    try{cache.habits=await run('getHabits')||[]}catch(e){$('#main').innerHTML='<div class="h1">我的煮菜習慣</div><div class="err">'+esc(e.message)+'</div>';return}}
+  drawHab()}
+function drawHab(){if(tab!=='habit')return;$('#main').innerHTML='<div class="h1">我的煮菜習慣</div>'+habHtml()+verHtml()}
+
+/* ═══════════ 煮飯日曆 ═══════════ */
+let calM=null,calSel=null,calAdd=false,calAnim=0;
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function cookedMap(){const m={};(cache.cooked||[]).forEach(x=>{(m[x.name]=m[x.name]||[]).push(x)});return m}
+function calStats(m){const today=new Date(),tk=ymd(today),days=Object.keys(m).sort();
+  let streak=0,d=new Date(today);if(!m[tk])d.setDate(d.getDate()-1);while(m[ymd(d)]){streak++;d.setDate(d.getDate()-1)}
+  const ym=tk.slice(0,7);return {month:days.filter(x=>x.startsWith(ym)).length,streak,total:days.length}}
+function calHtml(){
+  const m=cookedMap(),now=new Date(),tk=ymd(now);if(!calM)calM=new Date(now.getFullYear(),now.getMonth(),1);if(!calSel)calSel=tk;
+  const st=calStats(m),y=calM.getFullYear(),mo=calM.getMonth(),first=new Date(y,mo,1).getDay(),nd=new Date(y,mo+1,0).getDate();
+  const ym=y+'-'+String(mo+1).padStart(2,'0'),mc=Object.keys(m).filter(x=>x.startsWith(ym)).length,isCur=ym===tk.slice(0,7);
+  let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+  for(let dd=1;dd<=nd;dd++){const k=ym+'-'+String(dd).padStart(2,'0'),on=!!m[k],fut=k>tk;
+    cells+=`<button class="cd-d ${on?'on':''} ${k===tk?'td':''} ${k===calSel?'sel':''} ${fut?'fut':''}" onclick="calSel='${k}';calAdd=false;drawRecipes()"><span>${dd}</span>${on?'<i>'+ico('check',14,'#fff',3)+'</i>':''}</button>`}
+  const sel=m[calSel]||[],sd=new Date(calSel+'T00:00:00'),selFut=calSel>tk;
+  const det=`<div class="cd-det"><div class="cd-dh"><b>${sd.getMonth()+1}/${sd.getDate()} 週${'日一二三四五六'[sd.getDay()]}</b><span class="sub">${sel.length?'有自己煮 ✓':selFut?'還沒到':'沒有紀錄'}</span></div>${sel.length?'<div class="cd-day">'+esc(calSel===tk?cheer('a',sd):cheer('a',sd).replace(/今天|今晚/g,'這天'))+'</div>':''}
+    ${sel.map(x=>{const i=x.info||{};return `<div class="cd-e"><span class="grow">${x.note?esc(x.note):i.source==='log'?'有煮（從「煮完扣庫存」找到的紀錄）':'有煮'}${i.minutes?'<span class="sub">・'+(i.source==='plan'?'流程預估約 ':'總共 ')+i.minutes+' 分鐘</span>':''}${i.source==='manual'?'<span class="sub">・補記</span>':''}${i.source==='plan'?'<span class="sub">・從存好的流程</span>':''}</span>${i.source==='log'||i.source==='plan'?'':`<button class="iconbtn" aria-label="刪除" onclick="calDel('${x.id}')">${ico('x',16,'#6B6B66')}</button>`}</div>${timingHtml(i.timing)}`}).join('')}
+    ${selFut?'':calAdd?`<textarea id="calIn" rows="2" style="min-height:0;margin:8px 0" placeholder="煮了什麼？例如：番茄炒蛋、燙青菜（可以不寫）"></textarea><div style="display:flex;gap:8px"><button class="btn acc" style="flex:1" onclick="calSave()">記下來</button><button class="btn soft" style="flex:1" onclick="calAdd=false;drawRecipes()">取消</button></div>`
+      :`<button class="btn soft w" style="margin-top:8px" onclick="calAdd=true;drawRecipes();setTimeout(()=>{const t=$('#calIn');t&&t.focus()},30)">${sel.length?'這天再補一筆':'補記：這天有自己煮'}</button>`}</div>`;
+  const an=calAnim?' cd-anim':'';calAnim=0;
+  const pr=isCur?praiseHtml(st,!!m[tk]):monthPraise(mo,mc,y);
+  if(calTab==='heat')return praiseHtml(st,!!m[tk])+heatHtml(m)+(calSel&&m[calSel]?'<div class="tray cd" style="margin-top:16px">'+det+'</div>':'');
+  if(calTab==='stat')return praiseHtml(st,!!m[tk])+barsHtml(m)+badgeHtml(st);
+  return `${pr}
+   <div class="tray cd">
+    <div class="cd-mh"><button class="iconbtn" aria-label="上個月" onclick="calGo(${y},${mo-1})">‹</button><b>${y} 年 ${mo+1} 月</b><span class="sub">${mc} 天</span><button class="iconbtn" aria-label="下個月" ${isCur?'disabled style="opacity:.25"':''} onclick="calGo(${y},${mo+1})">›</button></div>
+    <div class="cd-g cd-wk">${'日一二三四五六'.split('').map(x=>'<span>'+x+'</span>').join('')}</div>
+    <div class="cd-g${an}">${cells}</div>${det}</div>`;
+}
+/* 半年的格子：一格一天，那天煮越多道顏色越深；點一格就跳到那天 */
+function heatHtml(m){const today=new Date(),end=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  const start=new Date(end);start.setDate(start.getDate()-end.getDay()-7*25);let cols='',n=0;
+  for(let w=0;w<26;w++){let col='';for(let d=0;d<7;d++){const x=new Date(start);x.setDate(start.getDate()+w*7+d);const k=ymd(x);
+    if(x>end){col+='<i class="hx"></i>';continue}
+    const es=m[k]||[];let v=0;if(es.length){n++;v=Math.min(3,Math.max(1,es.reduce((a,e)=>a+(String(e.note||'').split(/[、,，]/).filter(Boolean).length||1),0)))}
+    col+=`<i class="h${v}${k===calSel?' sel':''}" onclick="calPick('${k}')"></i>`}cols+='<div class="hc">'+col+'</div>'}
+  return `<div class="hm-h"><span>這半年</span><span>自己煮了 ${n} 天</span></div><div class="heat">${cols}</div>
+   <div class="hm-lg">少<i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i>多<span>顏色越深，那天煮越多道</span></div>`}
+function calPick(k){calSel=k;const d=new Date(k+'T00:00:00');calM=new Date(d.getFullYear(),d.getMonth(),1);calAdd=false;drawRecipes();setTimeout(()=>{const e=$('.cd-det');e&&e.scrollIntoView({behavior:'smooth',block:'center'})},60)}
+function barsHtml(m){const now=new Date(),L=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),ym=ymd(d).slice(0,7);L.push([(d.getMonth()+1)+'月',Object.keys(m).filter(x=>x.startsWith(ym)).length,i===0])}
+  const mx=Math.max(1,...L.map(x=>x[1]));
+  return `<div class="hm-h"><span>每個月煮了幾天</span></div><div class="mchart">${L.map(([n,v,c])=>`<div class="mchi"><em>${v}</em><i class="${c?'cur':''}" style="height:${Math.max(3,Math.round(70*v/mx))}px"></i><span>${n}</span></div>`).join('')}</div>`}
+function badgeHtml(st){const T=st.total,M=[1,10,30,50,100,200,365],got=M.filter(x=>T>=x),nx=M.find(x=>T<x);
+  const lab=x=>x===1?'第一次':x===365?'一整年份':x+' 天';
+  return `<div class="hm-h" style="margin-top:28px"><span>里程碑</span></div><div class="bdg">${got.map(x=>`<span class="b"><i>${x}</i>${lab(x)}</span>`).join('')}${nx?`<span class="b off"><i>${nx}</i>${lab(nx)}</span>`:''}</div>`}
+
+function mmin(sec){sec=Math.round(sec);return sec<60?sec+' 秒':Math.floor(sec/60)+' 分'+(sec%60?' '+(sec%60)+' 秒':'')}
+function timingHtml(t){if(!t||!(t.steps||[]).length)return '';
+  const ds=Object.keys(t.dishes||{}).sort((a,b)=>t.dishes[b]-t.dishes[a]);
+  const slow=[...t.steps].sort((a,b)=>b.s-a.s).slice(0,3);
+  const row=(x,i)=>{const over=x.p&&x.s>x.p*1.3;return `<div class="tm-r">${i!=null?'<span class="tm-n">'+(i+1)+'</span>':''}<span class="grow">${esc(x.t)}<span class="sub">${x.d&&x.d!=='共用'?'・'+esc(x.d):''}</span></span><b ${over?'class="over"':''}>${mmin(x.s)}</b>${x.p?'<span class="sub tm-p">預估 '+Math.round(x.p/60)+' 分</span>':''}</div>`};
+  return `<div class="tm">${ds.length?'<div class="tm-h">每道菜從開始到完成</div>'+ds.map(d=>`<div class="tm-r"><span class="grow">${esc(d)}</span><b>${mmin(t.dishes[d])}</b></div>`).join(''):''}
+   <div class="tm-h">花最久的步驟（紅字＝比預估多 3 成以上）</div>${slow.map((x,i)=>row(x,i)).join('')}
+   <button class="link" style="margin-top:6px" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">看全部 ${t.steps.length} 步的時間</button>
+   <div hidden>${t.steps.map(x=>row(x,null)).join('')}</div></div>`}
+/* 稱讚：只看已經做到的，不設目標、不催 */
+function praiseLines(st,today){
+  const L=[],T=st.total,MS=[100,50,30,20,10,5,1].find(n=>T===n||(T>n&&T<n+1));
+  if(today)L.push(['今天也自己煮了，辛苦了！',cheer('a')]);
+  if([1,5,10,20,30,50,100,150,200,300,365].includes(T))L.push([T===1?'第一筆煮飯紀錄，好的開始！':'累計自己煮第 '+T+' 天了！',T>=50?'這已經是生活的一部分了，很了不起。':T>=10?'一天一天累積起來的，值得驕傲。':'每一次都算數。']);
+  if(st.month>=15)L.push(['這個月已經自己煮 '+st.month+' 天','超過半個月都是自己下廚，太厲害了。']);
+  else if(st.month>=8)L.push(['這個月已經自己煮 '+st.month+' 天','差不多每週兩三次，很棒的節奏。']);
+  else if(st.month>=1)L.push(['這個月已經自己煮 '+st.month+' 天','每一餐都是自己用心做的。']);
+  if(!L.length)L.push(T?['累計自己煮了 '+T+' 天','想煮的時候再煮就好，煮完會自動記上來。']:['還沒有紀錄','煮完按「完成」，就會自動記在這裡。']);
+  return L}
+function praiseHtml(st,today){const L=praiseLines(st,today),p=L[0];
+  return `<div class="cd-praise"><b>${esc(p[0])}</b><span>${esc(p[1])}</span>${L.length>1?'<div class="cd-more">'+L.slice(1,3).map(x=>'<span>'+esc(x[0])+'</span>').join('')+'</div>':''}</div>`}
+function calGo(y,mo){calM=new Date(y,mo,1);const ym=ymd(calM).slice(0,7),tk=ymd(new Date()),days=Object.keys(cookedMap()).filter(x=>x.startsWith(ym)).sort();
+  calSel=ym===tk.slice(0,7)?tk:(days.length?days[days.length-1]:ym+'-01');calAdd=false;calAnim=1;drawRecipes()}
+function monthPraise(mo,n,y){const name=(mo+1)+' 月';
+  const h=n>=20?[name+'自己煮了 '+n+' 天，超厲害！','幾乎天天都是自己下廚，這份用心家人都吃到了。']
+   :n>=15?[name+'自己煮了 '+n+' 天！','超過半個月都是自己下廚，真的很了不起。']
+   :n>=8?[name+'自己煮了 '+n+' 天','差不多每週兩三次，很棒的節奏，值得驕傲。']
+   :n>=1?[name+'自己煮了 '+n+' 天','每一次都是你特地為自己和家人做的，都算數。']
+   :[name+'沒有紀錄','那個月可能比較忙，沒關係，想煮的時候再煮就好。'];
+  return `<div class="cd-praise"><b>${esc(h[0])}</b><span>${esc(h[1])}</span>${n?'<div class="cd-more"><span>'+esc(cheer('a',new Date(y,mo,15)).replace(/今天|今晚/g,'那天'))+'</span></div>':''}</div>`}
+async function calSave(){const t=($('#calIn').value||'').trim(),ds=t?t.split(/[、,，\n]+/).map(x=>x.trim()).filter(Boolean):[];
+  try{const r=await run('logCooked',{date:calSel,dishes:ds,source:'manual'});cache.cooked=[r,...(cache.cooked||[])];calAdd=false;drawRecipes();toast('記下來了')}catch(e){toast(e.message)}}
+async function calDel(id){if(!confirm('刪掉這筆紀錄？'))return;cache.cooked=(cache.cooked||[]).filter(x=>x.id!==id);drawRecipes();try{await run('deleteItem',id)}catch(e){toast('刪除失敗：'+e.message)}}
+function showCheer(t){const d=document.createElement('div');d.className='cheer-pop';d.innerHTML='<b>'+esc(t)+'</b><span>已記到日曆</span>';d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),4200);setTimeout(()=>d.remove(),4800)}
+function logCookedNow(mins,tm){if(!plan)return;const names=[...new Set((plan.steps||[]).map(s=>s.dish).filter(d=>d&&d!=='共用'))];
+  run('logCooked',{date:ymd(new Date()),dishes:names,minutes:mins,source:'app',timing:tm}).then(r=>{if(cache.cooked)cache.cooked=[r,...cache.cooked];
+    let msg=cheer('a');if(cache.cooked){const st=calStats(cookedMap());msg+='（這個月第 '+st.month+' 天自己煮'+''+'）'}showCheer(msg)}).catch(()=>{})}
+
+/* ═══════════ 365 句鼓勵：開始煮之前 182 句、煮完 183 句，每天換一句 ═══════════ */
+const CHEER_B=["願意走進廚房，就已經贏一半了。", "今天也決定自己煮，這個決定很棒。", "不用完美，煮得出來就是好菜。", "慢慢來，一步一步照著做就好。", "你不是在趕工，是在照顧家人。", "先深呼吸一下，我們開始吧。", "今晚的餐桌，由你來點亮。", "你比自己想的還會煮。", "煮飯是愛的一種說法，你正在說。", "鍋子熱了，你也準備好了。", "先把要等的開起來，接下來就輕鬆了。", "備料切好，就成功一半。", "今天的你，也值得一頓熱騰騰的飯。", "做過很多次了，這次也沒問題。", "就算累，你還是選擇好好吃飯，很了不起。", "開火之前，先誇自己一句：我很棒。", "每一次下廚，都是在照顧自己。", "不用跟誰比，煮你想吃的就好。", "今天的廚房，是你的主場。", "手忙腳亂也沒關係，步驟會陪你一步一步來。", "先洗手、穿上圍裙，好戲上場。", "你的手藝，是一天一天練出來的。", "今天也要好好吃飯，就從現在開始。", "煮飯不難，難的是開始，而你開始了。", "家裡的人等一下會很幸福。", "想到等一下的香味，就有動力了。", "你願意花時間做飯，這份心意很珍貴。", "不急，火候跟心情都穩穩的就好。", "今天也是會煮出好吃東西的一天。", "放點喜歡的音樂，邊聽邊煮吧。", "鹹淡可以調，心情先調好。", "失敗也沒關係，下次就更熟了。", "你準備的不只是一頓飯，是一個家的溫度。", "今天的菜單，你已經想好了，很厲害。", "備料的節奏抓好，等一下就順了。", "你很會安排時間，今天也一樣。", "從冰箱拿出食材的那一刻，你就很棒了。", "一個人顧廚房很辛苦，先給自己一個讚。", "今天也要做出讓自己滿意的味道。", "跟著步驟走，沒有做不出來的菜。", "自己煮，吃得安心，也吃得開心。", "你的認真，食物都吃得出來。", "開始吧，好吃的晚餐在前面等你。", "今天就當作跟食材聊聊天。", "切菜的聲音，是家裡最安心的聲音。", "你又要創造一頓好吃的飯了。", "照顧好胃，就是照顧好自己。", "不用很快，穩穩的最好。", "這一餐，是你送給大家的禮物。", "你已經是很可靠的廚師了。", "先把桌面整理好，心也跟著清爽。", "每次下廚都比上次更上手。", "今天也謝謝願意動手的自己。", "煮飯就像充電，煮完會很有成就感。", "你在做一件很有意義的小事。", "等一下開飯的那一刻，會很值得。", "你選的菜都很好，放心煮。", "一口鍋、一把刀，你就能變出一桌菜。", "今天的難度，你完全可以。", "帶著好心情下鍋，菜會更好吃。", "你不只是在煮飯，你在經營生活。", "忙了一整天還願意煮飯，真的很不容易。", "沒有人規定要很厲害，願意就很好。", "開始囉，你一定可以順利完成。", "今天的香味，就從爆香開始。", "你知道怎麼做，相信自己。", "先準備好，剩下的交給火和時間。", "今天就輕鬆煮，簡單也很好吃。", "你的家人很幸運，有你在。", "每一道菜，都是你用心的證明。", "煮飯的時間，也是屬於你的時間。", "有點累的話，選簡單的做也很棒。", "你已經把最難的「決定要煮」做到了。", "一起把今天的晚餐完成吧。", "小心刀子、小心火，其他都放心。", "你一出手，廚房就熱鬧起來了。", "今天也要吃得好、吃得飽。", "慢工出細活，你的菜值得等。", "打開爐火，也打開好心情。", "你比外送更懂家人的口味。", "今天的你，也是很棒的掌廚人。", "自己煮的飯，最有家的味道。", "只要開始，事情就會一件一件完成。", "你會把今天的食材都照顧得很好。", "不需要很多道，好好吃最重要。", "你在練習一件會用一輩子的本事。", "熱鍋冷油，好的開始。", "這次也會是很順的一次。", "你值得被自己煮的好菜款待。", "想像大家說「好好吃」的樣子。", "你很有耐心，這是最好的調味料。", "今天的廚房時光，好好享受。", "有計畫的你，煮起來一定從容。", "東西都備齊了，你真的很細心。", "你不只會煮，還會照顧整個流程。", "今天也用雙手創造美味。", "每個家常味，都是從今天這樣開始的。", "先喝口水，再上場。", "不用擔心，步驟會一步一步帶你。", "你為了吃得健康而努力，很棒。", "今天也要謝謝食材，謝謝自己。", "你在廚房的樣子，很好看。", "準備開動，向美味出發。", "你今天選擇了用心生活。", "這不是家事，是你的拿手好戲。", "冰箱裡的食材，今天會變成好料。", "一點點努力，換一桌好吃的。", "你已經很熟練了，放鬆去做。", "今天就讓爐火替你加油。", "好吃的晚餐，正在你手中成形。", "你是家裡最強的後勤。", "小小的一頓飯，大大的幸福。", "今天也要煮出讓自己笑的味道。", "你的堅持，大家都看得到。", "先做最需要時間的，你很會。", "今天不用逞強，照自己的步調來。", "一邊煮一邊收，等一下就輕鬆。", "你做的菜，有你的味道。", "今天也會是值得記住的一餐。", "你已經準備好了，開火吧。", "外面再忙，家裡有你煮的熱飯。", "選擇自己煮，是在疼惜自己。", "你讓平凡的晚上變得溫暖。", "煮飯不怕慢，怕的是不開始，你很好。", "今天也要給自己一頓好的。", "你對家人的愛，藏在每個步驟裡。", "準備好鍋鏟，今天你最大。", "每一次開火，都是一次小冒險。", "你可以的，就像之前每一次一樣。", "今天的你，有滿滿的行動力。", "讓食材在你手中發光吧。", "這頓飯，會讓今天畫下好的句點。", "認真煮飯的人，很迷人。", "你懂得照顧自己，這很重要。", "今天的挑戰，不過是幾個步驟而已。", "你已經走在好好生活的路上。", "打起精神，香噴噴的飯在等你。", "願意下廚的人，生活都不會太差。", "今天也把愛煮進飯裡吧。", "你真的很能幹。", "動手做，比想像中簡單。", "好的食材，遇到用心的你。", "每一個步驟，你都會做得很好。", "今天也要好好犒賞自己的胃。", "你在廚房裡，是最自在的樣子。", "天氣怎樣都好，熱飯最療癒。", "你今天也很努力，煮完就休息。", "有你掌廚，大家都放心。", "從第一步開始，就很有架勢。", "今天做的，是會被記得的家常菜。", "你的雙手，能做出很多幸福。", "煮飯的你，正在好好過日子。", "今天也要做個快樂的煮飯人。", "一切都準備好了，你最棒。", "有點小失誤也沒關係，味道還是你的。", "煮一頓飯，也是在照顧明天的自己。", "你又一次選擇了健康，很棒。", "今天的鍋，等你大展身手。", "這頓飯，會很好吃的。", "你每一次下廚，都在變得更厲害。", "不用多想，先開火就對了。", "今天的你，也是自己的英雄。", "煮給自己吃，也是很重要的事。", "你讓家裡有了飯菜香。", "從現在開始的每一步，都很值得。", "你很棒，今天也會很棒。", "用心的人，煮什麼都好吃。", "今天就享受切切煮煮的過程。", "你已經比昨天更會煮了。", "準備好了嗎？我們一起來。", "煮飯的節奏，就是生活的節奏。", "今天也要讓自己吃得很滿足。", "你一定會把這頓飯照顧好。", "能自己做飯，是很大的本事。", "今天的努力，很快就會變成美味。", "你值得一個香香的晚上。", "一個好決定：今天自己煮。", "先照顧好爐火，再照顧好自己。", "你做的每一餐，都是生活的小勝利。", "出發吧，廚房小隊長。", "有你在，廚房就有溫度。", "今天也一樣，煮得開開心心。"];
+const CHEER_A=["辛苦了！今天的晚餐是你親手完成的。", "太棒了，又自己煮了一餐。", "你做到了，這一頓很有誠意。", "一桌熱騰騰的飯，是你的功勞。", "今天也好好照顧了自己和家人。", "你真的很厲害，從備料到上桌都完成了。", "這一餐，值得好好被稱讚。", "煮完了！先坐下來好好吃吧。", "今天的你，是最棒的掌廚人。", "一個人顧兩口爐，太強了。", "你又累積了一次好好生活。", "這頓飯的每一口，都是你的用心。", "完成！給自己一個大大的讚。", "你的努力，都在這桌菜裡了。", "今天也沒有放棄自己煮，很了不起。", "好香！這是你做出來的味道。", "辛苦的雙手，今天也謝謝你們。", "大家吃得開心，是因為有你。", "今天的晚餐圓滿完成。", "你讓這個晚上變得很溫暖。", "又一頓家常好味道，出自你的手。", "煮飯這件事，你越來越上手了。", "能把這些菜同時煮好，很有本事。", "今天也成功了，你真的很棒。", "這不是普通的一餐，是你用心的成果。", "先別急著收，先好好享受。", "你值得一頓自己煮的好飯，現在就吃吧。", "恭喜！今天的任務完成。", "你比外面的餐廳更用心。", "一鍋一鏟，你變出了一桌幸福。", "今天也把日子過得很好。", "為自己鼓掌，你做得很好。", "這份成就感，是你應得的。", "今天的你，很有生活的樣子。", "不管味道如何，你都很棒。", "煮完的那一刻，最有成就感了吧。", "你又多了一次下廚經驗。", "今天也是好好吃飯的一天。", "謝謝你，願意為家人下廚。", "你的菜，是家裡最好的味道。", "完成了，接下來是享受時間。", "今天的辛苦，換來滿桌的好菜。", "你真的很能幹，廚房交給你很放心。", "今天的火候，掌握得很好。", "又是一次漂亮的收尾。", "你在照顧大家的胃，也照顧大家的心。", "這頓飯，有你的愛。", "今天的你，值得好好休息。", "自己煮的，吃起來特別香。", "你又讓家裡充滿飯菜香。", "今天也用行動愛自己。", "好樣的，又一餐完成！", "從計畫到上桌，你都做到了。", "你的時間花在最值得的地方。", "這桌菜，是今天最好的風景。", "每一次煮完，你都更厲害一點。", "謝謝今天認真的自己。", "你的手藝，又進步了。", "今天的晚餐，很有你的風格。", "煮飯辛苦了，等一下讓別人洗碗吧。", "你完成了一件很不容易的事。", "今天的成果，值得拍照留念。", "這一餐吃下去，全身都暖了。", "你讓平凡的日子有了滋味。", "今天也守護了家裡的餐桌。", "你很會煮，真的。", "今天的努力，大家都吃到了。", "自己煮的飯，就是最好的獎勵。", "你又一次證明了自己做得到。", "今天也是充滿成就的一天。", "慢慢吃，這是你辛苦做的。", "你的認真，讓這頓飯更好吃。", "為今天的自己乾一杯。", "煮完了！你真是家裡的大功臣。", "這頓飯會被好好記住的。", "今天的你，超級可靠。", "又一個用心生活的晚上。", "你把食材都照顧得好好的。", "一個人完成這麼多，好厲害。", "今天的晚餐，滿分。", "好吃的飯菜，是你送給大家的禮物。", "你今天也很努力，辛苦了。", "這是屬於你的勝利時刻。", "今天的你，值得所有稱讚。", "謝謝你讓大家吃得飽飽的。", "你又累積了一天的好習慣。", "能堅持自己煮，真的很棒。", "今天也吃到了家的味道。", "煮完收工，你辛苦了。", "這桌菜，看了就覺得幸福。", "你在廚房的努力，都很有價值。", "今天的味道，會成為美好的回憶。", "有你在，家裡每天都有熱飯。", "你今天做得非常好。", "每一道菜都是你的作品。", "這頓飯，比任何外送都珍貴。", "今天又多了一個好吃的紀錄。", "你很會照顧人，也記得照顧自己。", "今天的完成度，非常高。", "你的手，做出了一個家的溫暖。", "吃飯囉，這是你的成果。", "今天也謝謝自己沒有偷懶。", "你讓好好吃飯變成一件簡單的事。", "你真的是很棒的人。", "今天的辛苦，都值得了。", "自己煮的晚餐，配什麼都好吃。", "你的堅持，正在一點一點累積。", "一頓飯的時間，你照顧了一整家。", "今天的你，閃閃發亮。", "能把飯煮好，是很了不起的能力。", "今天也讓自己吃得很滿足。", "你做的，比你想像的還要好。", "恭喜完成，今天的你很棒。", "這是用心生活的證明。", "你今天也好好愛了自己。", "好好吃、好好休息，你值得。", "今天的菜，色香味俱全。", "你又一次把日子過得很踏實。", "這桌飯，是你給家人的擁抱。", "你是自己最好的廚師。", "今天也成功開飯了。", "謝謝你，讓家裡有飯菜的香氣。", "一頓自己煮的飯，勝過千言萬語。", "你真的很用心，大家都感受得到。", "今天的你，好好完成了該做的事。", "你的努力，有被看見。", "煮完的成就感，就是最好的甜點。", "這一餐，你做得漂漂亮亮。", "今天又往好生活前進一步。", "你把平凡的一天，煮成了特別的一天。", "家裡的胃，今天也被你照顧得好好的。", "你很棒，不用懷疑。", "今天的晚餐，是滿滿的心意。", "每一次完成，都值得慶祝。", "你讓自己吃得健康，很聰明。", "今天也謝謝你這麼努力。", "你又做出一桌好菜了。", "你的廚藝，大家有口福了。", "今天的你，可以驕傲一下。", "這是你親手做的晚餐，很珍貴。", "一天的疲憊，就用好吃的飯收尾。", "你的心意，都在這碗飯裡。", "今天也做到了，你很穩。", "能自己煮的人，生活都很有底氣。", "你今天的表現，很專業。", "好好享用你的作品吧。", "這頓飯，讓今天變得完整。", "謝謝你把生活過得這麼用心。", "你又成功了，真厲害。", "今天的你，是家裡最溫暖的人。", "這桌菜，值得被好好品嚐。", "你的手藝，會被大家記得。", "今天也是一個好吃的日子。", "你為自己做了一件好事。", "煮好了，辛苦的你先吃第一口。", "每一道菜，都有你的溫柔。", "今天的你，很有成就。", "你做到了，真的很不簡單。", "自己下廚的日子，又多了一天。", "這頓飯，滿滿都是你的用心。", "今天的晚餐，大成功。", "你今天也好好照顧了這個家。", "好吃又安心，這就是你煮的飯。", "今天的你，值得一個擁抱。", "你把今天的時間，用在很美好的事上。", "煮完了，換你好好被照顧。", "你越來越像大廚了。", "今天也謝謝美味，謝謝自己。", "這一桌，是你今天最好的作品。", "你讓吃飯這件事，有了溫度。", "今天也成功守住了好好吃飯。", "你真的很會安排，每口爐都顧到了。", "這一餐，你可以給自己一百分。", "今天又寫下了一頁好生活。", "你的用心，大家都吃得出來。", "能煮出這桌菜，你很了不起。", "今天也是很棒的一天，因為你煮了飯。", "你每一次下廚，都值得被稱讚。", "好好吃飯的人，最幸福。", "今天的你，辛苦了，也很棒。", "這頓飯，是你今天最溫柔的事。", "你又一次把愛端上桌。", "收工！今天的你閃閃發亮。"];
+function doy(d){d=d||new Date();return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5)}
+function cheer(k,d){const L=k==='a'?CHEER_A:CHEER_B,y=(d||new Date()).getFullYear();return L[((doy(d)+y*7)*67)%L.length]}
+function segBar(cur,items,fn){return `<div class="pseg">${items.map(([k,l])=>`<button class="${cur===k?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`}
+let calTab='month',weekTab='menu';
+function setCalTab(k){calTab=k;drawRecipes();window.scrollTo(0,0)}
+function setWeekTab(k){weekTab=k;drawWeek();window.scrollTo(0,0)}
+function drawRecipes(){
+  const plans=cache.plan||[],recs=cache.recipe||[];
+  const segs=segBar(calTab,[['month','月曆'],['heat','半年'],['stat','每月'],['recipe','菜譜']],'setCalTab');
+  if(calTab!=='recipe'){$('#main').innerHTML=`<div class="h1">煮飯日曆</div>`+segs+calHtml()+verHtml();return}
+  let h=`<div class="h1">煮飯日曆</div>`+segs+`<div class="khead" style="margin-top:8px"><div class="h1" style="margin:0;font-size:26px">我的菜譜</div><div style="display:flex"><button class="iconbtn" aria-label="重新整理" onclick="cache.recipe=null;cache.plan=null;renderRecipes()">${ico('refresh',20)}</button><button class="iconbtn" aria-label="新增菜譜" onclick="openRecipeEdit()">${ico('plus',24,null,2.2)}</button></div></div>
+    <div class="sub" style="margin:4px 0 0">流程 ${plans.length} 份・菜譜 ${recs.length} 筆</div>`;
+  h+='<div class="rgrid"><div class="rcol"><div class="sec-h"><span class="eyebrow">存好的流程</span></div>';
+  h+=plans.length?plans.map(p=>{const pi=p.info||{},n=(pi.dishes||[]).length||[...new Set(((pi.plan||{}).steps||[]).map(s=>s.dish).filter(x=>x&&x!=='共用'))].length;
+    return `<div class="ditem"><div class="rowi"><div class="grow"><div style="font-size:17px;font-weight:700">${esc(p.name)}</div><div class="sub num" style="margin-top:2px">${n} 道菜・約 ${esc((pi.plan||{}).total_minutes||'?')} 分鐘</div></div>
+      <button class="btn line sm" onclick="loadPlan('${p.id}')">載入</button><button class="iconbtn" aria-label="刪除" onclick="delRec('plan','${p.id}')">${ico('x',18,'#6B6B66')}</button></div></div>`}).join('')
+    :'<div class="sub" style="padding:8px 0;line-height:1.7">排好流程後，在「今天」的流程卡按「儲存」。</div>';
+  h+='</div><div class="rcol"><div class="sec-h"><span class="eyebrow">收藏的菜</span></div>';
+  h+=recs.length?recs.map(r=>{const i=r.info||{};
+    return `<div class="ditem"><div class="rowi"><button class="rowmain" onclick="openRec=openRec==='${r.id}'?null:'${r.id}';drawRecipes()"><div class="t">${esc(r.name)}</div>
+      <span class="st" style="color:var(--sub)">${esc(i.role||'')}${i.minutes?'・約 '+esc(i.minutes)+' 分':''}${i.text?'・有做法筆記':''}</span></button>
+      <button class="plus" aria-label="加入今天" onclick="addToToday('${r.id}')">${ico('plus',20,'#1A1A1A',2.2)}</button></div>${openRec===r.id?recDetail(r):''}</div>`}).join('')
+    :'<div class="sub" style="padding:8px 0;line-height:1.7">在「今天」點開一道菜按「收藏到菜譜」，或按右上角 ＋ 貼上自己的菜譜。</div>';
+  h+='</div></div>';
+  $('#main').innerHTML=h+verHtml();
+}
+function recDetail(r){
+  const i=r.info||{},tg=(a,c)=>(a&&a.length)?a.map(v=>'<span class="tg '+(c||'')+'">'+esc(typeof v==='string'?v:(v.name||''))+'</span>').join(''):'';
+  return `<div class="ddet">${i.why?'<div>'+esc(i.why)+'</div>':''}${(i.uses||[]).length?'<h5>用到</h5>'+tg(i.uses,'ok'):''}${(i.tools||[]).length?'<h5>器具</h5>'+tg(i.tools):''}
+    ${i.text?'<h5>做法筆記</h5><div style="white-space:pre-wrap">'+esc(i.text)+'</div>':''}${i.source?'<h5>參考</h5><div>'+esc(i.source)+'</div>':''}
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn soft sm" onclick="openRecipeEdit('${r.id}')">編輯</button><button class="btn soft sm" style="color:var(--warn)" onclick="delRec('recipe','${r.id}')">刪除</button></div></div>`;
+}
+async function delRec(k,id){
+  if(!confirm('刪除這一項？'))return;
+  cache[k]=cache[k].filter(x=>x.id!==id);if(k==='plan'&&planSavedId===id)planSavedId=null;drawRecipes();
+  try{await run('deleteItem',id)}catch(e){toast('刪除失敗：'+e.message)}
+}
+function openRecipeEdit(id){
+  editingId=id||null;const r=id?cache.recipe.find(x=>x.id===id):null;
+  openSheet(r?'編輯菜譜':'新增菜譜',`<input class="in" id="r_name" placeholder="菜名，例如：蒜香奶油炒蛋" value="${esc(r?r.name:'')}" style="margin-bottom:10px">
+    <textarea id="r_text" style="min-height:180px" placeholder="貼上做法、食材與心得（網路上看到的、自己的筆記都可以）">${esc(r&&r.info?r.info.text||'':'')}</textarea>
+    <div id="status"></div><button class="btn w" style="margin-top:12px" onclick="saveRecipeEdit()">儲存</button>`);
+}
+async function saveRecipeEdit(){
+  const n=$('#r_name').value.trim(),t=$('#r_text').value.trim();if(!n){toast('請輸入菜名');return}
+  const old=editingId?cache.recipe.find(x=>x.id===editingId):null;
+  const info=Object.assign({role:'',minutes:'',uses:[],missing:[],minor_missing:[],tools:[],why:'',source:''},old?old.info:{},{text:t});
+  const it={type:'recipe',name:n,info};if(editingId)it.id=editingId;
+  try{await run('saveItem',it);cache.recipe=null;closeSheet();toast('已儲存菜譜');renderRecipes()}
+  catch(e){$('#status').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+}
+async function saveRecipe(i){
+  const d=dishes[i];if(!d)return;const info=Object.assign({},d);delete info.saved;
+  try{const r=await run('saveItem',{type:'recipe',name:d.name,info});if(!r||!r.id)throw new Error('伺服器沒有回傳資料，可能不是最新版 Code.gs');
+    d.saved=true;cache.recipe=null;toast('已收藏：'+d.name);drawToday()}
+  catch(e){toast('收藏失敗：'+e.message)}
+}
+function addToToday(id){
+  const r=cache.recipe.find(x=>x.id===id);if(!r)return;
+  const d=Object.assign({role:'',minutes:'',uses:[],missing:[],minor_missing:[],tools:[]},r.info||{},{name:r.name,saved:true});
+  let idx=dishes.findIndex(x=>x.name===d.name);
+  if(idx<0){dishes.push(d);idx=dishes.length-1}else dishes[idx]=Object.assign(dishes[idx],d);
+  picked.add(idx);toast(plan?'已加入；到「今天」按「換菜重排」重新排':'已加入今天要煮：'+d.name);
+}
+async function savePlan(){
+  if(!plan)return;
+  if(!planDishes.length){const ns=[...new Set((plan.steps||[]).map(x=>x.dish).filter(x=>x&&x!=='共用'))];planDishes=ns.map(n=>({name:n}))}
+  const it={type:'plan',name:mdy()+' '+(planDishes.map(d=>d.name).join('、')||'今日流程'),info:{dishes:planDishes,plan}};
+  if(planSavedId)it.id=planSavedId;
+  try{const r=await run('saveItem',it);if(!r||!r.id)throw new Error('伺服器沒有回傳資料，可能不是最新版 Code.gs');
+    planSavedId=r.id;cache.plan=null;toast('已儲存，可在「菜譜」再載入');if(tab==='today')drawToday()}
+  catch(e){toast('儲存失敗：'+e.message)}
+}
+function loadPlan(id){
+  const p=(cache.plan||[]).find(x=>x.id===id);if(!p||!p.info||!p.info.plan){toast('這份流程沒有內容');return}
+  planDishes=p.info.dishes||[];dishes=planDishes.map(d=>Object.assign({},d,{saved:true}));picked=new Set(dishes.map((_,i)=>i));
+  plan=p.info.plan;planSavedId=p.id;ci=0;cookStart=0;cdEnd=0;goTab('today');toast('已載入：'+p.name);
+}
+
+/* ─── 啟動 ─── */
+function startApp(){
+  goTab('today');
+  run('keyInfo').then(k=>{KEYS=k;if(!$('#sheet').classList.contains('show')&&!$('#cook').classList.contains('show')&&!searching)render()}).catch(e=>{if(WEB&&/同步碼/.test(e.message))showSetup(e.message)});
+}
+if(WEB&&(!apiUrl()||!syncCode()))showSetup();else startApp();
+if(timers.length){drawTimers();ensureTick()}
+</script>
+</body>
+</html>
