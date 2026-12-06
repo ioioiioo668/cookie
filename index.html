@@ -16,7 +16,7 @@
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="我家廚房">
-<meta name="theme-color" content="#F2EBDF">
+<meta name="theme-color" content="#EDE2CD">
 <title>我家廚房</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
@@ -422,7 +422,7 @@ body.setup{padding-left:0!important}
 .dc-chk .ct .dn{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-top:2px}.dc-chk.on .ct .dn{text-decoration:none}
 
 /* ═══════ 大人繪本風格 ═══════ */
-:root{--bg:#F2EBDF;--surf:#FBF7F0;--ink:#3B332C;--sub:#8C7E6E;--line:#DDD2C1;--acc:#B0644A;--accs:#EFDCCF;--blu:#46657A;--blus:#E2E7E6;--grn:#6F7A4E;--grns:#E6E8D8;--amb:#93692B;--ambs:#F3E6CC;--warn:#A8452F;--warns:#F3DDD3}
+:root{--bg:#EDE2CD;--surf:#FFFAF0;--ink:#16202C;--sub:#4C5A6B;--line:#BDAE93;--acc:#E0441F;--accs:#FBD3C6;--blu:#1C5B97;--blus:#CFE0F2;--grn:#2F7A33;--grns:#D2EBCE;--amb:#E09A0B;--ambs:#FCE6B3;--warn:#C8301A;--warns:#F9D0C6}
 html,body,button,input,textarea,select{font-family:"Iansui","PingFang TC","Noto Sans TC",serif}
 body *{font-weight:400!important}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(rgba(60,40,20,.045) .8px,transparent 1px) 0 0/4px 4px}
@@ -433,25 +433,25 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;bac
 .tray,.cd,.dc-prep,.dc-intro{background:var(--surf);border:1px solid var(--line)!important;box-shadow:none;border-radius:8px}
 .chip{border:1px solid var(--line);background:var(--surf);border-radius:999px}.chip.on{background:var(--ink);border-color:var(--ink)}
 .plus{border-width:1px}
-nav{background:#EAE1D2;border-top:1px solid var(--line)}
+nav{background:#16202C;border-top:0}nav button{color:#B9C6D4}
 nav svg{display:none}
 nav button{letter-spacing:3px;font-size:14px}
-nav button.on{background:transparent;color:var(--ink);border-radius:0;box-shadow:inset 0 -2px 0 var(--acc)}
-@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){nav button.on{box-shadow:inset 3px 0 0 var(--acc)}}
+nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset 0 -3px 0 #F5A623}
+@media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){nav button.on{box-shadow:inset 3px 0 0 #F5A623}}
 .ksw button.on{color:var(--ink)}
 #dock{border:1px solid var(--line);border-radius:12px;background:var(--surf)}
 .kt{border-color:var(--line)}
-.dl{border-width:1.5px!important;border-radius:10px;background:color-mix(in srgb,var(--c) 6%,#FBF7F0)!important}
+.dl{border-width:2px!important;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,var(--surf))!important}.dc-done{background:var(--c)!important}.dc-chk .dd span{background:var(--accs);border-color:transparent;color:var(--ink)}
 .dc-done,.dc-go{border-radius:10px}
-.dc-cheer,.cd-praise,.cd-day{background:var(--accs);color:#7A3E2A}
-.cd-praise b,.cd-praise>span,.cd-more span{color:#7A3E2A}
+.dc-cheer,.cd-praise,.cd-day{background:var(--accs);color:#8A2A12}
+.cd-praise b,.cd-praise>span,.cd-more span{color:#8A2A12}
 .cd-d{border-radius:50%}.cd-d.on{background:var(--acc)}.cd-d.on i{display:none}
 .cheer-pop{border:1px solid var(--line);border-radius:10px;background:var(--surf)}.cheer-pop b{color:var(--ink)}
 /* 今天：插畫與目錄 */
 .ill{margin:calc(-26px - env(safe-area-inset-top)) -20px 0;height:270px;overflow:hidden;position:relative}
 .ill svg{display:block;width:100%;height:100%}
 .tdate{font-size:12px;letter-spacing:4px;color:var(--sub);margin-top:16px}
-.tq{margin-top:12px;font-size:15px;line-height:1.9;color:#5E5348}.tq::before{content:"";display:block;width:28px;height:1px;background:var(--acc);margin-bottom:8px}
+.tq{margin-top:12px;font-size:15px;line-height:1.9;color:var(--ink)}.tq::before{content:"";display:block;width:28px;height:1px;background:var(--acc);margin-bottom:8px}
 .toc{margin:16px 0 6px;border-top:1px solid var(--line)}
 .toc button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 2px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;letter-spacing:1px;text-align:left}
 .toc small{margin-left:auto;font-size:12px;color:var(--sub)}
@@ -532,7 +532,7 @@ nav button.on{background:transparent;color:var(--ink);border-radius:0;box-shadow
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v85 · 12/3 修開始煮沒反應';
+const APP_VERSION='v86 · 12/6 深藍番茄配色';
 const COLORS=['#C2410C','#1B5FA8','#237A3B','#7C3AED','#B0124F','#0B7285','#8A4B00'];
 const KLABEL={ingredient:'食材',seasoning:'調味料',tool:'器具',shopping:'採買'};
 const KINDS=['ingredient','seasoning','tool','shopping'];
@@ -974,27 +974,27 @@ async function renderToday(){
 
 /* ─── 今天頁的插畫：早上、傍晚、晚上三種天色 ─── */
 function sceneSvg(){const h=new Date().getHours(),t=h>=5&&h<15?'am':h>=15&&h<18?'pm':'nt';
-  const sky={am:['#BFD3D9','#E3E6DA','#F6EBD4'],pm:['#3E4A63','#9C7F8A','#E8B48A'],nt:['#1F2838','#2C3850','#46506A']}[t];
+  const sky={am:['#9BC4EA','#E3E6DA','#F6EBD4'],pm:['#3E4A63','#9C7F8A','#E8B48A'],nt:['#1F2838','#2C3850','#46506A']}[t];
   const orb=t==='am'?'<circle cx="300" cy="72" r="12" fill="#FFF3D1"/>':t==='pm'?'<circle cx="300" cy="80" r="9" fill="#F4E3C2" opacity=".9"/>':'<circle cx="305" cy="70" r="8" fill="#EEE6CF"/><circle cx="309" cy="67" r="7" fill="#2C3850"/><g fill="#E9E2CC"><circle cx="190" cy="60" r="1.3"/><circle cx="220" cy="92" r="1"/><circle cx="270" cy="54" r="1.2"/><circle cx="325" cy="104" r="1"/><circle cx="175" cy="100" r="1"/></g>';
   const glow=t==='am'?.25:t==='pm'?.8:1;
   return `<svg viewBox="0 20 393 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".55" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
  <radialGradient id="lp" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#FFE7B5" stop-opacity="${glow}"/><stop offset="1" stop-color="#FFE7B5" stop-opacity="0"/></radialGradient>
- <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t==='nt'?'#D9CCB9':'#E6DACA'}"/><stop offset="1" stop-color="#F2EBDF"/></linearGradient></defs>
+ <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t==='nt'?'#D9CCB9':'#E6DACA'}"/><stop offset="1" stop-color="#FBF0D8"/></linearGradient></defs>
 <rect y="0" width="393" height="350" fill="url(#wl)"/>
 <rect x="150" y="34" width="190" height="170" fill="url(#sk)"/>${orb}
 <path d="M150 170 Q200 150 250 162 T340 150 V204 H150Z" fill="#4E5A55" opacity="${t==='am'?.45:.7}"/><path d="M150 186 Q220 170 290 184 T340 178 V204 H150Z" fill="#3D4843" opacity="${t==='am'?.55:.8}"/>
-<g fill="none" stroke="#F2EBDF" stroke-width="7"><rect x="150" y="34" width="190" height="170"/><line x1="245" y1="34" x2="245" y2="204"/><line x1="150" y1="119" x2="340" y2="119"/></g>
+<g fill="none" stroke="#FBF0D8" stroke-width="7"><rect x="150" y="34" width="190" height="170"/><line x1="245" y1="34" x2="245" y2="204"/><line x1="150" y1="119" x2="340" y2="119"/></g>
 <rect x="140" y="204" width="210" height="9" fill="#CDBFA9"/>
-<path d="M180 204 h26 l-3 -22 h-20z" fill="#B0644A"/><g fill="#7D8058"><ellipse cx="186" cy="168" rx="6" ry="15" transform="rotate(-25 186 168)"/><ellipse cx="198" cy="162" rx="6" ry="18" transform="rotate(10 198 162)"/><ellipse cx="208" cy="172" rx="5" ry="13" transform="rotate(35 208 172)"/></g>
+<path d="M180 204 h26 l-3 -22 h-20z" fill="#E0441F"/><g fill="#2F7A33"><ellipse cx="186" cy="168" rx="6" ry="15" transform="rotate(-25 186 168)"/><ellipse cx="198" cy="162" rx="6" ry="18" transform="rotate(10 198 162)"/><ellipse cx="208" cy="172" rx="5" ry="13" transform="rotate(35 208 172)"/></g>
 <line x1="88" y1="0" x2="88" y2="60" stroke="#3B332C" stroke-width="1.2"/><path d="M66 82 Q88 52 110 82Z" fill="#3B332C"/><ellipse cx="88" cy="150" rx="95" ry="95" fill="url(#lp)"/>
-<rect x="22" y="128" width="96" height="5" fill="#A88B6A"/><rect x="30" y="104" width="14" height="24" rx="3" fill="#C9A15B"/><rect x="50" y="110" width="12" height="18" rx="3" fill="#B0644A" opacity=".85"/><rect x="68" y="100" width="16" height="28" rx="4" fill="#8FA39A"/><path d="M92 128 v-14 a8 8 0 0 1 16 0 v14z" fill="#E8DCC6" stroke="#A88B6A" stroke-width="1"/>
-<rect x="0" y="262" width="393" height="88" fill="#BFA486"/><rect x="0" y="262" width="393" height="8" fill="#A88B6A"/>
-<path d="M44 222 h92 v30 a14 14 0 0 1 -14 14 h-64 a14 14 0 0 1 -14 -14z" fill="#4F6157"/><rect x="38" y="216" width="104" height="9" rx="4" fill="#3F4F46"/><rect x="80" y="207" width="20" height="7" rx="3" fill="#3F4F46"/>
+<rect x="22" y="128" width="96" height="5" fill="#7A5A3A"/><rect x="30" y="104" width="14" height="24" rx="3" fill="#C9A15B"/><rect x="50" y="110" width="12" height="18" rx="3" fill="#E0441F" opacity=".85"/><rect x="68" y="100" width="16" height="28" rx="4" fill="#5E8FC2"/><path d="M92 128 v-14 a8 8 0 0 1 16 0 v14z" fill="#F5E2B8" stroke="#7A5A3A" stroke-width="1"/>
+<rect x="0" y="262" width="393" height="88" fill="#B08655"/><rect x="0" y="262" width="393" height="8" fill="#7A5A3A"/>
+<path d="M44 222 h92 v30 a14 14 0 0 1 -14 14 h-64 a14 14 0 0 1 -14 -14z" fill="#24384F"/><rect x="38" y="216" width="104" height="9" rx="4" fill="#16202C"/><rect x="80" y="207" width="20" height="7" rx="3" fill="#16202C"/>
 <g fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"><path d="M72 200 q-8 -12 2 -22 q9 -10 0 -22"/><path d="M92 196 q-7 -10 2 -19 q8 -9 0 -19"/><path d="M110 202 q-6 -9 2 -16"/></g>
-<rect x="196" y="248" width="132" height="18" rx="4" fill="#D9BE96"/><circle cx="318" cy="257" r="4" fill="#BFA486"/><path d="M214 252 l46 -6 l3 6 l-46 7z" fill="#D9774A"/>
-<g fill="#7D8058"><path d="M260 246 q10 -12 6 -22 q-6 8 -10 20z"/><path d="M262 247 q14 -6 18 -16 q-10 2 -18 14z"/></g><ellipse cx="292" cy="252" rx="13" ry="8" fill="#E6D3A3"/><ellipse cx="296" cy="250" rx="6" ry="4" fill="#F3E7C4"/>
-<rect x="350" y="236" width="24" height="28" rx="4" fill="#E8DCC6"/><path d="M374 242 a7 7 0 0 1 0 14" fill="none" stroke="#E8DCC6" stroke-width="4"/></svg>`}
+<rect x="196" y="248" width="132" height="18" rx="4" fill="#D9BE96"/><circle cx="318" cy="257" r="4" fill="#B08655"/><path d="M214 252 l46 -6 l3 6 l-46 7z" fill="#F2642B"/>
+<g fill="#2F7A33"><path d="M260 246 q10 -12 6 -22 q-6 8 -10 20z"/><path d="M262 247 q14 -6 18 -16 q-10 2 -18 14z"/></g><ellipse cx="292" cy="252" rx="13" ry="8" fill="#E6D3A3"/><ellipse cx="296" cy="250" rx="6" ry="4" fill="#F3E7C4"/>
+<rect x="350" y="236" width="24" height="28" rx="4" fill="#F5E2B8"/><path d="M374 242 a7 7 0 0 1 0 14" fill="none" stroke="#F5E2B8" stroke-width="4"/></svg>`}
 function zhNum(n){const d='〇一二三四五六七八九';if(n<=10)return n===10?'十':d[n];if(n<20)return '十'+d[n-10];return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')}
 function todayHead(){const d=new Date(),h=d.getHours(),pt=h<11?'早上':h<15?'中午':h<18?'傍晚':'晚上';
   const t=h<15?'今天，想煮點什麼。':'今晚，想煮點什麼。';
@@ -1223,7 +1223,7 @@ function lanesHtml(dark,cur){
   return h+'</div>';
 }
 /* 烹調模式用：所有步驟畫在同一條線上，用顏色分「雙手／爐口／家電」；等待型畫成下方細條 */
-const RES_COLORS={'手':'#6E655B','爐1':'#A85A40','爐2':'#46657A','爐3':'#76668C','爐4':'#8E5566'};
+const RES_COLORS={'手':'#3E4A58','爐1':'#E0441F','爐2':'#1C5B97','爐3':'#2F7A33','爐4':'#8A3FA0'};
 function resColor(r){if(r==='side')return '#6E655B';if(RES_COLORS[r])return RES_COLORS[r];const o=['#237A3B','#0B7285','#8A4B00'];let h=0;for(const ch of r)h+=ch.charCodeAt(0);return o[h%o.length]}
 /* 醒目的「現在在哪裡做」：大色塊＋爐台小圖，正在用的爐口亮起來 */
 function resTag(r){const x=resOf(r);return `<span class="rtag" style="background:${resColor(x)}">${esc(resLabel(r))}</span>`}
