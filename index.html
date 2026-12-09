@@ -531,7 +531,7 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v87 · 12/6 正黑體';
+const APP_VERSION='v88 · 12/9 單爐時手邊家電當第二頁';
 const COLORS=['#C2410C','#1B5FA8','#237A3B','#7C3AED','#B0124F','#0B7285','#8A4B00'];
 const KLABEL={ingredient:'食材',seasoning:'調味料',tool:'器具',shopping:'採買'};
 const KINDS=['ingredient','seasoning','tool','shopping'];
@@ -1483,7 +1483,8 @@ function drawDual(){
      ${M.items.map((p,i)=>`<button class="dc-chk ${DC.pd[i]?'on':''}" onclick="dcTog(${i})"><span class="bx">${DC.pd[i]?'✓':''}</span><span class="ct">${p.g?'<b>'+esc(p.g)+'</b>':''}${esc(p.t)}${p.n?'<span class="dn">'+esc(p.n)+'</span>':''}</span>${(p.d||[]).length?'<span class="dd">'+p.d.map(x=>'<span title="'+esc(x.dish)+'"><em class="fl">'+esc(x.dish)+'</em><em class="sh">'+esc(x.dish.length>8?x.dish.slice(-6):x.dish)+'</em>'+(x.q?' <i>'+esc(x.q)+'</i>':'')+'</span>').join('')+'</span>':''}</button>`).join('')}</div>
     <div class="c-foot"><button class="btn acc w cbig" onclick="dcToCook()">${all?'都切好了，開火':'還沒切完也先開火'}</button></div>`;
   }else{
-    h=dcHead('③ 開火')+`<div class="gstat">${bgChips(M)}${sidePill(M)}</div><div class="dc-main"><div class="dc-lanes">${M.big.map(k=>dcLane(M,k,true)).join('')}</div></div>`+sideSheet(M);
+    const sc=sideAsCard(M);
+    h=dcHead('③ 開火')+`<div class="gstat">${bgChips(M)}${sc?'':sidePill(M)}</div><div class="dc-main"><div class="dc-lanes">${M.big.map(k=>dcLane(M,k,true)).join('')}${sc?sideCard(M):''}</div></div>`+(sc?'':sideSheet(M));
   }
   C.innerHTML=h;dcTick();
 }
@@ -1509,7 +1510,7 @@ function bgChips(M){const bg=bgRes(),now=Date.now();(DC.timers||[]).forEach(t=>{
     return `<div class="gs run" style="--c:${c}" data-end="${b.end}" data-res="${esc(r)}"><span class="n">${esc(dcLabel(r))}</span><span class="l">${esc(b.label)}</span><span class="v num"></span><button onclick="gDone('${esc(r)}')">好了</button></div>`}).join('')}
 function sideState(M){const L=(M.lanes.side||[]),i=DC.idx.side||0,s=L[i];if(!s)return null;const now=Date.now(),bg=bgRes();
   // 上一件手邊/家電的事還在跑（例如還在微波），就先不叫你
-  for(let j=i-1;j>=0;j--){const p=L[j];if(p.kind==='wait'){const b=bg[p._res];if(b&&!b.ok&&b.end>now&&p.dish===s.dish)return {s,i,wait:b};break}}
+  for(let j=i-1;j>=0;j--){const p=L[j];if(p.dish!==s.dish)continue;if(p.kind==='wait'||p.waitTask&&p._res!=='手'){const b=bg[p._res];if(b&&!b.ok&&b.end>now)return {s,i,wait:b};break}}
   // 照計畫的時間已經輪到它了（它之前的爐上步驟都做完）
   const reached=M.big.every(k=>{const BL=M.lanes[k]||[],need=BL.findIndex(x=>(+x.t||0)>=(+s.t||0));return need<0?(DC.idx[k]||0)>=BL.length:(DC.idx[k]||0)>=need});
   // 空檔：有爐子正在等（燜煮、等水滾），或還沒開火
@@ -1517,6 +1518,17 @@ function sideState(M){const L=(M.lanes.side||[]),i=DC.idx.side||0,s=L[i];if(!s)r
   const snz=DC.snz&&DC.snz.i===i&&DC.snz.until>now;
   const force=DC.forceI===i;
   return {s,i,show:force||(reached||gap)&&!snz,reached,gap}}
+/* 只用到一口爐：手邊和家電的事（蒸魚、氣炸）不要藏在半頁裡，直接當第二頁 */
+function sideAsCard(M){return !M.big.includes('side')&&M.big.filter(k=>/^爐\d$/.test(k)).length<2&&(M.lanes.side||[]).length>0}
+function sideCard(M){const st=sideState(M),L=M.lanes.side||[],i=DC.idx.side||0;
+  if(st&&st.wait){const r=Math.max(0,(st.wait.end-Date.now())/1000);
+    return `<div class="dl" style="--c:${resColor(st.s._res)}"><div class="dh"><span class="rtag" style="background:${resColor(st.s._res)}">${esc(st.s._res==='手'?'雙手':dcLabel(st.s._res))}</span><span class="dd"><span class="dot" style="background:${dishColor(st.s.dish)}"></span>${esc(st.s.dish||'')}</span><span class="dn num">${i+1}/${L.length}</span></div>
+     <div class="bd"><div class="bi"><div class="dw" style="font-size:15px;margin-bottom:10px">${esc(st.wait.label||'')} 還在跑（上面有倒數），好了再做：</div>${dcTask(st.s.task)}</div></div>
+     <div class="df">${i?`<button class="dc-undo" onclick="DC.idx.side--;dcSave();drawDual()">上一步</button>`:''}<div class="nx"></div><button class="dc-done" onclick="sideNext()">做好了</button></div></div>`}
+  let h=dcLane(M,'side',true);
+  const s=L[i];if(!s)return h;
+  const lab=(s.kind==='wait'||s.waitTask)&&s._res!=='手'?'放進去了，開始計時':'做好了';
+  return h.replace(`onclick="dcNext('side')">完成</button>`,`onclick="sideNext()">${lab}</button>`)}
 function sidePill(M){const st=sideState(M);if(!st||st.show||st.wait)return '';const s=st.s,r=s._res;
   return `<button class="ss-pill" style="--c:${resColor(r)}" onclick="DC.forceI=${st.i};DC.snz=null;dcSave();drawDual()"><span class="rtag" style="background:${resColor(r)}">${esc(r==='手'?'雙手':dcLabel(r))}</span><span class="t">${esc(String(s.task).split('\n')[0].replace(/Panasonic\s*NN-?\s*/gi,''))}</span><b>›</b></button>`}
 function sideSheet(M){const st=sideState(M);if(!st||!st.show||st.wait)return '';const s=st.s,r=s._res,c=resColor(r),w=s.kind==='wait';
@@ -1531,7 +1543,7 @@ function sideSheet(M){const st=sideState(M);if(!st||!st.show||st.wait)return '';
    <div class="ss-f"><button class="link" onclick="DC.forceI=null;DC.snz={i:${st.i},until:Date.now()+90000};dcSave();drawDual()">等一下再做</button><button class="dc-done" style="background:${c}" onclick="sideNext()">${w?'開始計時，回去顧爐子':'做好了'}</button></div></div>`}
 function sideNext(){const M=dcModel(),i=DC.idx.side||0,s=(M.lanes.side||[])[i];if(!s)return;
   stepLog(s,s._res,(DC.run||{})['side#'+i]||Date.now());
-  if(s.kind==='wait'&&s._res!=='手')bgRes()[s._res]={label:gLabel(s),end:Date.now()+dcStepSec(s)*1000};
+  if(s._res!=='手'&&(s.kind==='wait'||s.waitTask))bgRes()[s._res]={label:s.waitTask&&s.kind!=='wait'?shortRes(s._res)+'・'+String(s.dish||'').slice(0,4):gLabel(s),end:Date.now()+(s.kind!=='wait'&&s.waitTask?(+s.waitDur||+s.dur||1)*60:dcStepSec(s))*1000};
   DC.idx.side=i+1;DC.forceI=null;dcSave();unlockAudio();
   if(Object.keys(M.lanes).every(x=>(DC.idx[x]||0)>=M.lanes[x].length)){drawDual();if(!DC.fin){DC.fin=1;setTimeout(()=>finishCook(),700)}return}
   drawDual()}
