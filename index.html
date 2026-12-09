@@ -531,7 +531,7 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v88 · 12/9 單爐時手邊家電當第二頁';
+const APP_VERSION='v89 · 12/9 先好的先跳';
 const COLORS=['#C2410C','#1B5FA8','#237A3B','#7C3AED','#B0124F','#0B7285','#8A4B00'];
 const KLABEL={ingredient:'食材',seasoning:'調味料',tool:'器具',shopping:'採買'};
 const KINDS=['ingredient','seasoning','tool','shopping'];
@@ -1439,6 +1439,8 @@ function dcModel(){
   dcPrepDish(items,st.filter(s=>!preps.includes(s)));
   rest.forEach(s=>{const r=resOf(s.resource),k=/^爐/.test(r)?r:'side';(lanes[k]=lanes[k]||[]).push(...dcSplit(s).map(x=>Object.assign(x,{_res:r})))});
   if(lanes.side)lanes.side.sort((a,b)=>(+a.t||0)-(+b.t||0));
+  if(lanes.side){lanes.side.forEach((x,j)=>x._sid=j);const so=typeof DC!=='undefined'&&DC&&DC.so;
+    if(so&&so.length===lanes.side.length){const by=lanes.side.slice();lanes.side=so.map(j=>by[j]).filter(Boolean);if(lanes.side.length!==by.length)lanes.side=by}}
   /* 爐口不夠、三道菜搶爐子：哪一爐先空出來，下一道還沒開始的菜就搬到那一爐 */
   {const bz=Object.keys(lanes).filter(k=>/^爐\d$/.test(k)),ds=new Set();bz.forEach(k=>lanes[k].forEach(x=>ds.add(x.dish)));
    const nb=Math.max(+(typeof settings!=='undefined'&&settings.burners)||2,bz.length);
@@ -1483,6 +1485,7 @@ function drawDual(){
      ${M.items.map((p,i)=>`<button class="dc-chk ${DC.pd[i]?'on':''}" onclick="dcTog(${i})"><span class="bx">${DC.pd[i]?'✓':''}</span><span class="ct">${p.g?'<b>'+esc(p.g)+'</b>':''}${esc(p.t)}${p.n?'<span class="dn">'+esc(p.n)+'</span>':''}</span>${(p.d||[]).length?'<span class="dd">'+p.d.map(x=>'<span title="'+esc(x.dish)+'"><em class="fl">'+esc(x.dish)+'</em><em class="sh">'+esc(x.dish.length>8?x.dish.slice(-6):x.dish)+'</em>'+(x.q?' <i>'+esc(x.q)+'</i>':'')+'</span>').join('')+'</span>':''}</button>`).join('')}</div>
     <div class="c-foot"><button class="btn acc w cbig" onclick="dcToCook()">${all?'都切好了，開火':'還沒切完也先開火'}</button></div>`;
   }else{
+    if(sideHop(M))return drawDual();
     const sc=sideAsCard(M);
     h=dcHead('③ 開火')+`<div class="gstat">${bgChips(M)}${sc?'':sidePill(M)}</div><div class="dc-main"><div class="dc-lanes">${M.big.map(k=>dcLane(M,k,true)).join('')}${sc?sideCard(M):''}</div></div>`+(sc?'':sideSheet(M));
   }
@@ -1518,6 +1521,15 @@ function sideState(M){const L=(M.lanes.side||[]),i=DC.idx.side||0,s=L[i];if(!s)r
   const snz=DC.snz&&DC.snz.i===i&&DC.snz.until>now;
   const force=DC.forceI===i;
   return {s,i,show:force||(reached||gap)&&!snz,reached,gap}}
+/* 手邊這件要等（魚還在蒸），後面別道菜已經可以做（起司捲炸好了）→ 先跳那一件 */
+function sideBlocked(L,j,now){const s=L[j],bg=bgRes();for(let x=j-1;x>=0;x--){const p=L[x];if(p.dish!==s.dish)continue;
+  if(p.kind==='wait'||p.waitTask&&p._res!=='手'){const b=bg[p._res];return !!(b&&!b.ok&&b.end>now)}return false}return false}
+function sideHop(M){const L=M.lanes.side||[],i=DC.idx.side||0;if(!L[i])return false;const now=Date.now();
+  if(!sideBlocked(L,i,now))return false;
+  for(let j=i+1;j<L.length;j++){const s=L[j];if(L.slice(i,j).some(x=>x.dish===s.dish))continue;
+    if(sideBlocked(L,j,now))continue;
+    const o=L.map(x=>x._sid);const [m]=o.splice(j,1);o.splice(i,0,m);DC.so=o;dcSave();return true}
+  return false}
 /* 只用到一口爐：手邊和家電的事（蒸魚、氣炸）不要藏在半頁裡，直接當第二頁 */
 function sideAsCard(M){return !M.big.includes('side')&&M.big.filter(k=>/^爐\d$/.test(k)).length<2&&(M.lanes.side||[]).length>0}
 function sideCard(M){const st=sideState(M),L=M.lanes.side||[],i=DC.idx.side||0;
