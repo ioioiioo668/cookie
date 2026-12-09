@@ -418,7 +418,7 @@ body.setup{padding-left:0!important}
 .cd-anim{animation:cdin .35s ease}@keyframes cdin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 .stsw{display:inline-flex;align-items:center;gap:0;margin:18px 0 0;font-size:12px;color:var(--sub)}.stsw span{margin-right:8px}.stsw button{font:inherit;font-size:12px;padding:3px 10px;min-height:0;border:1px solid var(--line);background:transparent;color:var(--sub)}.stsw button:first-of-type{border-radius:999px 0 0 999px}.stsw button:last-of-type{border-radius:0 999px 999px 0;border-left:0}.stsw button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .stepmode{display:flex;align-items:center;gap:10px;margin:6px 0 6px}.stepmode>span{font-size:14px;color:var(--sub);flex:none}.stepmode .pseg{flex:1;margin:0}
-.dc-chk .ct{flex:1;min-width:0}.dc-chk .dd{flex:none;max-width:42%;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:2px}.dc-chk .dd span{font-size:13px;line-height:1.35;color:var(--ink);background:rgba(176,100,74,.10);border:1px solid rgba(176,100,74,.25);border-radius:8px;padding:2px 8px;text-align:right}.dc-chk .dd i{font-style:normal;color:var(--acc)}.dc-chk.on .dd{opacity:.55}.dc-chk .dd em{font-style:normal}.dc-chk .dd .sh{display:none}@media (max-width:600px){.dc-chk .dd .fl{display:none}.dc-chk .dd .sh{display:inline}.dc-chk .dd span{white-space:nowrap}}
+.dc-chk .ct{flex:1;min-width:0}.dc-chk .dd{flex:none;max-width:42%;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:2px}.dc-chk .dd span{font-size:13px;line-height:1.35;color:var(--ink);background:rgba(176,100,74,.10);border:1px solid rgba(176,100,74,.25);border-radius:8px;padding:2px 8px;text-align:right}.dc-chk .dd i{font-style:normal;color:var(--acc)}.dc-chk.on .dd{opacity:.55}.dc-chk .dd em{font-style:normal}.dc-chk .dd .sh{display:none}@media (max-width:600px){.dc-chk{flex-wrap:wrap;row-gap:0}.dc-chk .dd{flex:1 1 100%;max-width:none;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;padding:4px 0 0 44px}.dc-chk .dd span{white-space:normal;text-align:left}}
 .dc-chk .ct .dn{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-top:2px}.dc-chk.on .ct .dn{text-decoration:none}
 
 /* ═══════ 大人繪本風格 ═══════ */
@@ -473,6 +473,7 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 .pseg button{flex:none;border:0;background:none;padding:10px 14px 9px;font-size:15px;letter-spacing:2px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
 .pseg button.on{color:var(--ink);border-bottom-color:var(--acc)}
 .dnext{display:none}
+.dc-chk.cur{outline:3px solid var(--acc);outline-offset:-3px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,var(--surf))}.dc-prep:has(.dc-chk.cur) .dc-chk:not(.cur):not(.on){opacity:.55}.dc-chk.skp .bx::after{content:'跳';font-size:11px;color:var(--amb)}
 .dc-lanes .dl.fin+.wslot,.dc-lanes .dl.fin~.wslot{flex:2}.wslot{flex:.75;min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px}.wslot .wsh{font-size:13px;letter-spacing:2px;color:var(--sub);flex:none}
 .wslot .gs.rich{flex:1 1 0;min-height:0;overflow:hidden;justify-content:center;padding:14px 16px;gap:10px;border-radius:10px}.wslot .gs.rich .l{font-size:19px}.wslot .gs.rich .v{font-size:34px}.wslot .gs.rich .r0{font-size:14px}.wslot .gs.rich .r2{font-size:15px;white-space:normal;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:899px),(max-height:559px) and (pointer:coarse){.wslot{gap:8px}.wslot .gs.rich{padding:10px 12px;gap:6px}.wslot .gs.rich .l{font-size:16px}.wslot .gs.rich .v{font-size:26px}.wslot .gs.rich .r2{font-size:14px;-webkit-line-clamp:1}}
@@ -550,7 +551,7 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v92 · 12/9 語音念步驟、用說的操作';
+const APP_VERSION='v93 · 12/9 備料一樣一樣帶';
 /* GitHub 有快取，手機常常拿到舊版：打開或切回來時偷看一下最新版，有新的就自動換 */
 async function checkNewVersion(){if(!/^https?:/.test(location.protocol)||/script\.google/.test(location.host))return;
   try{if(typeof DC!=='undefined'&&DC&&DC.phase)return;if(document.querySelector('#cook.show'))return;
@@ -1366,12 +1367,13 @@ function srPause(b){srHold=b;if(!LISTEN)return;if(b)srStop();else setTimeout(()=
 /* 念出現在畫面上的事；換步驟時只念新的 */
 function voiceDual(){if(!VOICE||!DC)return;const M=dcModel();
   if(DC.phase==='start'){sayOnce('ph-start','先把要等的開起來。'+M.start.filter((s,i)=>!(DC.sd||{})[i]).map(s=>s.task).join('。'));return}
-  if(DC.phase==='prep'){sayOnce('ph-prep','開始備料，一共 '+M.items.length+' 樣');return}
+  if(DC.phase==='prep'){const c=prepCur(M);if(!SAID['ph-prep']){SAID['ph-prep']=1;if(c>=0){SAID['prep#'+c]=1;say('開始備料，一共 '+M.items.length+' 樣。'+prepSayText(M,c))}return}
+    if(c>=0)sayOnce('prep#'+c+((DC.psk||{})[c]?'s':''),prepSayText(M,c));else sayOnce('prep-done','備料都好了，要開火嗎？說開火，或按下面的按鈕');return}
   M.big.forEach(k=>{const i=DC.idx[k]||0,s=(M.lanes[k]||[])[i];if(s)sayOnce(k+'#'+i+'#'+s.task,dcLabel(k)+'，'+s.task)});
   const st=sideState(M);if(st&&!st.wait&&(sideAsCard(M)?!!sideCard(M):st.show))sayOnce('side#'+st.s.task,'手邊，'+st.s.task)}
 function voiceOne(){if(!VOICE)return;const s=ordered()[ci];if(!s)return;const ls=String(s.task).split('\n').filter(x=>x.trim());
   const body=ls.length>2&&/備料/.test(ls[0])?'集中備料，一共 '+(ls.length-1)+' 樣，照畫面上的清單切':s.task;sayOnce('one#'+ci+'#'+s.task,'第 '+(ci+1)+' 步，'+body+(s.waitTask?'。接著'+s.waitTask:''))}
-function sayAgain(){SAID={};if(cookMode==='dual'&&DC)voiceDual();else voiceOne()}
+function sayAgain(){if(cookMode==='dual'&&DC&&DC.phase==='prep'){const M=dcModel(),c=prepCur(M);if(c>=0)say(prepSayText(M,c),1);return}SAID={};if(cookMode==='dual'&&DC)voiceDual();else voiceOne()}
 /* 聽到的話 → 動作 */
 function voiceCmd(raw){const t=String(raw||'').replace(/\s/g,'');if(!t)return;toast('聽到：'+t);
   const again=/再念|再說|重複|念一次|說一次|再講/.test(t),quiet=/安靜|閉嘴|不要念|停止念/.test(t),timer=/計時|開始算/.test(t),
@@ -1382,7 +1384,8 @@ function voiceCmd(raw){const t=String(raw||'').replace(/\s/g,'');if(!t)return;to
   if(cookMode!=='dual'||!DC){if(done){const n=ordered().length;if(ci>=n-1){stepLog(ordered()[ci],'',ONE_T0);finishCook()}else stepTo(ci+1)}
     else if(back)stepTo(ci-1);else if(timer){const b=document.querySelector('#cook [onclick^="addTimer"]');b&&b.click()}return}
   if(DC.phase==='start'){if(done)dcToPrep();return}
-  if(DC.phase==='prep'){if(done)dcToCook();return}
+  if(DC.phase==='prep'){if(/先開火|開火|點火/.test(t))return dcToCook();if(/跳過|等一下|晚點/.test(t))return prepDo('skip');if(back||/上一樣/.test(t))return prepDo('back');
+    if(done||/下一樣|切好|^好$|^好的?$|可以/.test(t))return prepDo('done');return}
   const M=dcModel(),num={'一':1,'1':1,'二':2,'2':2,'兩':2,'三':3,'3':3},bm=t.match(/(?:[爐炉路魯]口?|第)([一二兩三123])/)||t.match(/([一二兩三123])號?[爐炉路]/);
   const spec=bm?'爐'+num[bm[1]]:null,st=sideState(M),sideOn=!!(st&&!st.wait&&(sideAsCard(M)?sideCard(M):st.show)),wantSide=/手邊|家電|雙手|蒸|氣炸|微波|電鍋|做好了|放進去/.test(t);
   const act=M.big.filter(k=>(M.lanes[k]||[])[DC.idx[k]||0]);
@@ -1562,10 +1565,10 @@ function drawDual(){
       <div class="t">${esc(s.task)}${s.waitTask?'<div class="w">'+esc(s.waitTask)+'</div>':''}</div>${DC.sd[i]?'<span class="ck">✓</span>':`<button onclick="dcStart(${i})">開好了</button>`}</div>`}).join('')}</div>
     <div class="c-foot"><button class="btn acc w cbig" onclick="dcToPrep()">${n<M.start.length?'先跳過，去備料':'去備料'}</button></div>`;
   }else if(DC.phase==='prep'){
-    const n=Object.keys(DC.pd).length,all=n>=M.items.length;
+    const n=Object.keys(DC.pd).length,all=n>=M.items.length,pc=prepCur(M);
     h=dcHead('② 備料')+`${M.start.length?'':'<div class="dc-cheer">'+esc(cheer('b'))+'</div>'}<div class="dc-chips">${dcChips()}</div><div class="dc-scroll dc-prep">
      <div class="dc-ph2"><b>集中備料</b><span>${n}/${M.items.length}</span><button class="dc-all" onclick="dcAll()">${all?'全不選':'全選'}</button></div>
-     ${M.items.map((p,i)=>`<button class="dc-chk ${DC.pd[i]?'on':''}" onclick="dcTog(${i})"><span class="bx">${DC.pd[i]?'✓':''}</span><span class="ct">${p.g?'<b>'+esc(p.g)+'</b>':''}${esc(p.t)}${p.n?'<span class="dn">'+esc(p.n)+'</span>':''}</span>${(p.d||[]).length?'<span class="dd">'+p.d.map(x=>'<span title="'+esc(x.dish)+'"><em class="fl">'+esc(x.dish)+'</em><em class="sh">'+esc(x.dish.length>8?x.dish.slice(-6):x.dish)+'</em>'+(x.q?' <i>'+esc(x.q)+'</i>':'')+'</span>').join('')+'</span>':''}</button>`).join('')}</div>
+     ${M.items.map((p,i)=>`<button class="dc-chk ${DC.pd[i]?'on':''} ${i===pc?'cur':''} ${(DC.psk||{})[i]&&!DC.pd[i]?'skp':''}" onclick="dcTog(${i})"><span class="bx">${DC.pd[i]?'✓':''}</span><span class="ct">${p.g?'<b>'+esc(p.g)+'</b>':''}${esc(p.t)}${p.n?'<span class="dn">'+esc(p.n)+'</span>':''}</span>${(p.d||[]).length?'<span class="dd">'+p.d.map(x=>'<span title="'+esc(x.dish)+'"><em class="fl">'+esc(x.dish)+'</em><em class="sh">'+esc(x.dish.length>8?x.dish.slice(-6):x.dish)+'</em>'+(x.q?' <i>'+esc(x.q)+'</i>':'')+'</span>').join('')+'</span>':''}</button>`).join('')}</div>
     <div class="c-foot"><button class="btn acc w cbig" onclick="dcToCook()">${all?'都切好了，開火':'還沒切完也先開火'}</button></div>`;
   }else{
     if(sideHop(M))return drawDual();
@@ -1573,7 +1576,7 @@ function drawDual(){
     const rc=sc?richChips(M):'',ws=sc&&!sideCard(M)&&rc;
     h=dcHead('③ 開火')+`<div class="gstat">${sc?(ws?'':rc):bgChips(M)}${sc?'':sidePill(M)}</div><div class="dc-main"><div class="dc-lanes${solo&&!ws?' solo':''}">${lanesH}${ws?'<div class="wslot"><div class="wsh">在跑的，好了會叫你</div>'+rc+'</div>':''}</div></div>`+(sc?'':sideSheet(M));
   }
-  C.innerHTML=h;dcTick();voiceDual();if(LISTEN&&!SR)srStart();
+  C.innerHTML=h;dcTick();if(DC.phase==='prep'){const e=C.querySelector('.dc-chk.cur');if(e&&!window.__noPrepScroll)e.scrollIntoView({block:'center',behavior:'smooth'})}voiceDual();if(LISTEN&&!SR)srStart();
 }
 function dcLane(M,k,big){
   const L=M.lanes[k],i=DC.idx[k]||0,s=L[i],c=resColor(k),name=dcLabel(k);
@@ -1707,7 +1710,16 @@ function dcTask(t){const ls=String(t||'').replace(/Panasonic\s*NN-?\s*/gi,'').sp
 function dcStart(i){const M=dcModel(),s=M.start[i];DC.sd[i]=1;const k=resOf(s.resource);if(k==='手'){dcSave();drawDual();return}
   DC.timers.push({res:k,label:/煮水|水滾/.test(s.task)?'煮水':(s.dish&&s.dish!=='共用'?s.dish:String(s.task).split('\n')[0].slice(0,8)),end:Date.now()+dcStepSec(s)*1000});dcSave();drawDual()}
 function dcToPrep(){const M=dcModel();DC.phase=M.items.length?'prep':'cook';if(DC.phase==='cook')dcBeginCook(M);dcSave();drawDual()}
-function dcTog(i){DC.pd[i]?delete DC.pd[i]:DC.pd[i]=1;dcSave();const sc=$('.dc-scroll'),y=sc?sc.scrollTop:0;drawDual();const s2=$('.dc-scroll');if(s2)s2.scrollTop=y}
+/* 備料一樣一樣帶：現在做哪一樣（跳過的放最後） */
+function prepCur(M){const n=M.items.length,pd=DC.pd||{},sk=DC.psk||{};for(let i=0;i<n;i++)if(!pd[i]&&!sk[i])return i;for(let i=0;i<n;i++)if(!pd[i])return i;return -1}
+function prepSayText(M,i){const p=M.items[i];if(!p)return '';const d=p.d||[],sh=x=>x;
+  return ((DC.psk||{})[i]?'剛剛跳過的，':'')+'第 '+(i+1)+' 樣：'+(p.g&&p.g!=='備料'?p.g+'，':'')+p.t+(p.n?'，'+p.n:'')+(d.length>1?'。'+d.map(x=>sh(x.dish)+(x.q?' '+x.q:'')).join('，'):d.length?'，給'+sh(d[0].dish):'')}
+function prepDo(act){const M=dcModel(),c=prepCur(M);DC.pd=DC.pd||{};DC.psk=DC.psk||{};DC.ph=DC.ph||[];
+  if(act==='done'){if(c<0)return dcToCook();DC.pd[c]=1;delete DC.psk[c];DC.ph.push(c)}
+  else if(act==='skip'){if(c>=0){DC.psk[c]=1;say('好，這樣先跳過，最後再提醒你',1)}}
+  else if(act==='back'){const j=DC.ph.pop();if(j!=null){delete DC.pd[j];delete SAID['prep#'+j]}}
+  dcSave();drawDual()}
+function dcTog(i){if(DC.pd[i]){delete DC.pd[i];delete SAID['prep#'+i]}else{DC.pd[i]=1;(DC.ph=DC.ph||[]).push(i);if(DC.psk)delete DC.psk[i]}dcSave();drawDual()}
 function dcAll(){const M=dcModel(),full=Object.keys(DC.pd).length>=M.items.length;DC.pd={};if(!full)M.items.forEach((p,i)=>DC.pd[i]=1);dcSave();drawDual()}
 function dcToCook(){dcBeginCook(dcModel());dcSave();drawDual()}
 function dcRebalance(){if(!DC||DC.phase!=='cook')return false;const M=dcModel();
