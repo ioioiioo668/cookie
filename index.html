@@ -471,13 +471,31 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 .pseg{display:flex;gap:0;margin:14px 0 6px;border-bottom:1px solid var(--line);overflow-x:auto}
 .pseg button{flex:none;border:0;background:none;padding:10px 14px 9px;font-size:15px;letter-spacing:2px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
 .pseg button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.dnext{display:none}
+.dc-lanes .dl.fin+.wslot,.dc-lanes .dl.fin~.wslot{flex:2}.wslot{flex:.75;min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px}.wslot .wsh{font-size:13px;letter-spacing:2px;color:var(--sub);flex:none}
+.wslot .gs.rich{flex:1 1 0;min-height:0;overflow:hidden;justify-content:center;padding:14px 16px;gap:10px;border-radius:10px}.wslot .gs.rich .l{font-size:19px}.wslot .gs.rich .v{font-size:34px}.wslot .gs.rich .r0{font-size:14px}.wslot .gs.rich .r2{font-size:15px;white-space:normal;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:899px),(max-height:559px) and (pointer:coarse){.wslot{gap:8px}.wslot .gs.rich{padding:10px 12px;gap:6px}.wslot .gs.rich .l{font-size:16px}.wslot .gs.rich .v{font-size:26px}.wslot .gs.rich .r2{font-size:14px;-webkit-line-clamp:1}}
+.dc-lanes.solo .dtask{font-size:30px;line-height:1.45}.dc-lanes.solo .dl .bi{margin:auto 0 0}
+.dc-lanes.solo .dnext{display:block;margin:14px 0 8px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:16px;line-height:1.5;color:var(--sub)}
+.dc-lanes.solo .dnext .dnh{font-size:12px;letter-spacing:3px;margin-bottom:6px}.dc-lanes.solo .dnext>div:not(.dnh){display:flex;gap:10px;margin-top:6px}.dc-lanes.solo .dnext .num{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.dc-lanes.solo .nx{visibility:hidden}
 .dl.mid{flex:.8}.dl.mid .dtask{font-size:18px}.dl.mid .dc-done{height:48px;font-size:17px}
 .dl .rsub{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--surf)}
 @media (max-width:899px),(max-height:559px) and (pointer:coarse){.dc-side{display:contents}.dl.mid{order:3;min-height:0}.dc-main{flex-direction:column}.dc-lanes{flex:2}}
 @media (min-width:900px) and (pointer:fine),(min-width:900px) and (min-height:560px){.dc-side{width:340px}.dl.mid{flex:1;min-height:260px}}
 @media (max-width:899px),(max-height:559px) and (pointer:coarse){.dc-main.three .dtask{font-size:17px;line-height:1.45}.dc-main.three .dwatch,.dc-main.three .dnote{display:none}.dc-main.three .dc-go{margin-top:6px;padding:5px 12px;font-size:14px}.dc-main.three .dc-done{height:46px;font-size:17px}.dc-main.three .dl{padding:10px 12px}.dc-chips{order:4}}
 .dl .dh .rtag,.dl .rsub{white-space:nowrap;flex:none}.dl .dh .dd{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@keyframes dcPulse{50%{opacity:.55}}
 .gstat{display:flex;flex-wrap:wrap;gap:8px;flex:none;margin-bottom:10px}
+.gs.rich{flex-direction:column;align-items:stretch;gap:6px;white-space:normal;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surf));padding:10px 12px;font-size:15px}
+.gs.rich .r1{display:flex;align-items:flex-start;gap:8px;min-width:0}.gs.rich .l{white-space:normal;font-weight:700;line-height:1.3;flex:1;min-width:0}.gs.rich .r0{display:flex;align-items:center;gap:8px;font-size:12px}.gs.rich .n{flex:none;color:var(--c)}.gs.rich .r0 .ddots{flex:1}.gs.rich .v{font-size:22px;font-weight:700;color:var(--c)}
+.gs.rich .r2{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs.rich.ring{animation:dcPulse 1s infinite}.gs.rich.ring .r2{color:var(--ink);font-weight:700;font-size:15px;white-space:normal}
+.ddots{display:flex;align-items:center;gap:0;font-size:12px;color:var(--sub)}.ddots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c,var(--ink));flex:none}
+.ddots i.ok{background:var(--c,var(--ink))}.ddots i.now{background:var(--c,var(--ink));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--ink)) 30%,transparent)}
+.ddots i.run{background:repeating-linear-gradient(45deg,var(--c,var(--ink)) 0 3px,transparent 3px 6px);animation:dcPulse 1.4s infinite}
+.ddots b{flex:0 1 18px;height:2px;background:color-mix(in srgb,var(--c,var(--ink)) 40%,transparent)}.ddots span{margin-left:8px}
+.ddots.in{margin:2px 0 6px}
 .gs{flex:1 1 140px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:7px 10px;font-size:13px;min-width:0;white-space:nowrap}
 .gs .n{color:var(--c);flex:none}.gs .l{overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink)}.gs .v{margin-left:auto;flex:none}
 .gs.idle{opacity:.55}.gs.idle .l{color:var(--sub)}
@@ -531,7 +549,7 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v90 · 12/9 自動更新新版';
+const APP_VERSION='v91 · 12/9 第三道菜進度';
 /* GitHub 有快取，手機常常拿到舊版：打開或切回來時偷看一下最新版，有新的就自動換 */
 async function checkNewVersion(){if(!/^https?:/.test(location.protocol)||/script\.google/.test(location.host))return;
   try{if(typeof DC!=='undefined'&&DC&&DC.phase)return;if(document.querySelector('#cook.show'))return;
@@ -1495,8 +1513,9 @@ function drawDual(){
     <div class="c-foot"><button class="btn acc w cbig" onclick="dcToCook()">${all?'都切好了，開火':'還沒切完也先開火'}</button></div>`;
   }else{
     if(sideHop(M))return drawDual();
-    const sc=sideAsCard(M);
-    h=dcHead('③ 開火')+`<div class="gstat">${bgChips(M)}${sc?'':sidePill(M)}</div><div class="dc-main"><div class="dc-lanes">${M.big.map(k=>dcLane(M,k,true)).join('')}${sc?sideCard(M):''}</div></div>`+(sc?'':sideSheet(M));
+    const sc=sideAsCard(M),lanesH=M.big.map(k=>dcLane(M,k,true)).join('')+(sc?sideCard(M):''),solo=(lanesH.match(/class="dl /g)||[]).length-(lanesH.match(/class="dl fin/g)||[]).length===1&&!/class="dl fin/.test(lanesH);
+    const rc=sc?richChips(M):'',ws=sc&&!sideCard(M)&&rc;
+    h=dcHead('③ 開火')+`<div class="gstat">${sc?(ws?'':rc):bgChips(M)}${sc?'':sidePill(M)}</div><div class="dc-main"><div class="dc-lanes${solo&&!ws?' solo':''}">${lanesH}${ws?'<div class="wslot"><div class="wsh">在跑的，好了會叫你</div>'+rc+'</div>':''}</div></div>`+(sc?'':sideSheet(M));
   }
   C.innerHTML=h;dcTick();
 }
@@ -1512,11 +1531,20 @@ function dcLane(M,k,big){
       :`<button class="dc-go" onclick="dcGo('${k}',${i})">${ico('clock',18)} 開始計時・約 ${Math.round(dcStepSec(s)/60)} 分</button>`}
     ${(s.watch||[]).length?'<div class="dwatch">'+s.watch.map(x=>'<div>'+esc(x.see)+' <b>→</b> '+esc(x.do)+'</div>').join('')+'</div>':''}
     ${s.cue?'<div class="dcue">好了的樣子：'+esc(s.cue)+'</div>':''}${s.note&&big?'<div class="dnote">'+esc(s.note)+'</div>':''}</div></div>
+   ${L.length>i+1?'<div class="dnext"><div class="dnh">接下來</div>'+L.slice(i+1,i+3).map((x,j)=>'<div><span class="num">'+(i+2+j)+'</span>'+esc(String(x.task).split("\n")[0])+'</div>').join('')+'</div>':''}
    <div class="df">${i?`<button class="dc-undo" onclick="dcBack('${k}')">上一步</button>`:''}<div class="nx">${nx?'接著：'+esc(String(nx.task).split('\n')[0]):'這是最後一步'}</div><button class="dc-done" onclick="dcNext('${k}')">完成</button></div></div>`;
 }
 
 
 /* ─── 手邊・家電的事不佔一欄：到了該做的時候，或爐子在等的空檔，跳出半頁叫你去做 ─── */
+function richChips(M){const bg=bgRes(),L=M.lanes.side||[],i=DC.idx.side||0;
+  const now=Date.now(),cur=L[i];return Object.keys(bg).filter(r=>!bg[r].ok&&!(bg[r].end<=now&&cur&&bg[r].dish===cur.dish)).map(r=>{const b=bg[r],c=resColor(r),nx=b.dish?L.slice(i).find(x=>x.dish===b.dish):null;
+    return `<div class="gs run rich" style="--c:${c}" data-end="${b.end}" data-res="${esc(r)}"><div class="r1"><span class="l">${esc(b.dish||b.label)}</span><span class="v num"></span><button onclick="gDone('${esc(r)}')">好了</button></div><div class="r0"><span class="n">${esc(shortRes(r))}</span>${b.dish?dishDots(M,b.dish):''}</div>${nx?'<div class="r2">好了要：'+esc(String(nx.task).split('\n')[0].replace(/Panasonic\s*NN-?\s*/gi,''))+'</div>':''}</div>`}).join('')}
+/* 一道菜的進度小點：做完的實心、正在等的閃、還沒做的空心 */
+function dishDots(M,dish){const L=M.lanes.side||[],i=DC.idx.side||0,bg=bgRes();const st=L.map((x,j)=>({x,j})).filter(o=>o.x.dish===dish);if(st.length<2)return '';
+  const done=st.filter(o=>o.j<i).length;
+  return '<div class="ddots">'+st.map(o=>{const run=o.j<i&&(o.x.kind==='wait'||o.x.waitTask)&&o.x._res!=='手'&&bg[o.x._res]&&!bg[o.x._res].ok&&bg[o.x._res].end>Date.now();
+    return '<i class="'+(run?'run':o.j<i?'ok':o.j===i?'now':'')+'" title="'+esc(String(o.x.task).slice(0,30))+'"></i>'}).join('<b></b>')+'<span>'+done+'/'+st.length+'</span></div>'}
 function bgChips(M){const bg=bgRes(),now=Date.now();(DC.timers||[]).forEach(t=>{if(!bg[t.res]&&!t.ok)bg[t.res]={label:t.label,end:t.end}});
   return Object.keys(bg).filter(r=>!bg[r].ok).map(r=>{const b=bg[r],c=resColor(r);
     return `<div class="gs run" style="--c:${c}" data-end="${b.end}" data-res="${esc(r)}"><span class="n">${esc(dcLabel(r))}</span><span class="l">${esc(b.label)}</span><span class="v num"></span><button onclick="gDone('${esc(r)}')">好了</button></div>`}).join('')}
@@ -1542,12 +1570,15 @@ function sideHop(M){const L=M.lanes.side||[],i=DC.idx.side||0;if(!L[i])return fa
 /* 只用到一口爐：手邊和家電的事（蒸魚、氣炸）不要藏在半頁裡，直接當第二頁 */
 function sideAsCard(M){return !M.big.includes('side')&&M.big.filter(k=>/^爐\d$/.test(k)).length<2&&(M.lanes.side||[]).length>0}
 function sideCard(M){const st=sideState(M),L=M.lanes.side||[],i=DC.idx.side||0;
-  if(st&&st.wait){const r=Math.max(0,(st.wait.end-Date.now())/1000);
+  if(!st)return '';
+  if(st.wait)return '';
+  if(0){const r=Math.max(0,(st.wait.end-Date.now())/1000);
     return `<div class="dl" style="--c:${resColor(st.s._res)}"><div class="dh"><span class="rtag" style="background:${resColor(st.s._res)}">${esc(st.s._res==='手'?'雙手':dcLabel(st.s._res))}</span><span class="dd"><span class="dot" style="background:${dishColor(st.s.dish)}"></span>${esc(st.s.dish||'')}</span><span class="dn num">${i+1}/${L.length}</span></div>
      <div class="bd"><div class="bi"><div class="dw" style="font-size:15px;margin-bottom:10px">${esc(st.wait.label||'')} 還在跑（上面有倒數），好了再做：</div>${dcTask(st.s.task)}</div></div>
      <div class="df">${i?`<button class="dc-undo" onclick="DC.idx.side--;dcSave();drawDual()">上一步</button>`:''}<div class="nx"></div><button class="dc-done" onclick="sideNext()">做好了</button></div></div>`}
   let h=dcLane(M,'side',true);
   const s=L[i];if(!s)return h;
+  h=h.replace('<div class="bd">',dishDots(M,s.dish).replace('class="ddots"','class="ddots in"')+'<div class="bd">');
   const lab=(s.kind==='wait'||s.waitTask)&&s._res!=='手'?'放進去了，開始計時':'做好了';
   return h.replace(`onclick="dcNext('side')">完成</button>`,`onclick="sideNext()">${lab}</button>`)}
 function sidePill(M){const st=sideState(M);if(!st||st.show||st.wait)return '';const s=st.s,r=s._res;
@@ -1564,7 +1595,8 @@ function sideSheet(M){const st=sideState(M);if(!st||!st.show||st.wait)return '';
    <div class="ss-f"><button class="link" onclick="DC.forceI=null;DC.snz={i:${st.i},until:Date.now()+90000};dcSave();drawDual()">等一下再做</button><button class="dc-done" style="background:${c}" onclick="sideNext()">${w?'開始計時，回去顧爐子':'做好了'}</button></div></div>`}
 function sideNext(){const M=dcModel(),i=DC.idx.side||0,s=(M.lanes.side||[])[i];if(!s)return;
   stepLog(s,s._res,(DC.run||{})['side#'+i]||Date.now());
-  if(s._res!=='手'&&(s.kind==='wait'||s.waitTask))bgRes()[s._res]={label:s.waitTask&&s.kind!=='wait'?shortRes(s._res)+'・'+String(s.dish||'').slice(0,4):gLabel(s),end:Date.now()+(s.kind!=='wait'&&s.waitTask?(+s.waitDur||+s.dur||1)*60:dcStepSec(s))*1000};
+  {const bg=bgRes(),nw=Date.now();Object.keys(bg).forEach(r=>{if(bg[r].dish===s.dish&&bg[r].end<=nw+60000)bg[r].ok=1})}
+  if(s._res!=='手'&&(s.kind==='wait'||s.waitTask))bgRes()[s._res]={dish:s.dish,label:s.waitTask&&s.kind!=='wait'?shortRes(s._res)+'・'+String(s.dish||'').slice(0,4):gLabel(s),end:Date.now()+(s.kind!=='wait'&&s.waitTask?(+s.waitDur||+s.dur||1)*60:dcStepSec(s))*1000};
   DC.idx.side=i+1;DC.forceI=null;dcSave();unlockAudio();
   if(Object.keys(M.lanes).every(x=>(DC.idx[x]||0)>=M.lanes[x].length)){drawDual();if(!DC.fin){DC.fin=1;setTimeout(()=>finishCook(),700)}return}
   drawDual()}
