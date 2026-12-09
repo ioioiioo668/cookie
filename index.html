@@ -552,7 +552,7 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v94 · 12/9 說菜名就知道是哪一個';
+const APP_VERSION='v95 · 12/9 聲音走耳機';
 /* GitHub 有快取，手機常常拿到舊版：打開或切回來時偷看一下最新版，有新的就自動換 */
 async function checkNewVersion(){if(!/^https?:/.test(location.protocol)||/script\.google/.test(location.host))return;
   try{if(typeof DC!=='undefined'&&DC&&DC.phase)return;if(document.querySelector('#cook.show'))return;
@@ -1348,14 +1348,16 @@ function pickVoice(){const v=VOICES.length?VOICES:(()=>{try{return speechSynthes
   return v.find(x=>/zh[-_]TW/i.test(x.lang)&&/Mei|美/i.test(x.name))||v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/zh[-_](HK|CN)|cmn/i.test(x.lang))||null}
 function sayText(t){return String(t||'').split('\n')[0].replace(/Panasonic\s*NN-?\s*/gi,'').replace(/BS\s?1700/gi,'蒸烤爐').replace(/（[^）]*）|\([^)]*\)/g,'')
   .replace(/(\d+)\s*\/\s*(\d+)/g,(m,a,b)=>b+'分之'+a).replace(/(\d)\s*cm/gi,'$1公分').replace(/(\d)\s*ml/gi,'$1毫升').replace(/(\d)\s*kg/gi,'$1公斤').replace(/(\d)\s*g\b/gi,'$1克').replace(/→/g,'，然後')}
-function say(t,force){if(!VOICE&&!force)return;try{const u=new SpeechSynthesisUtterance(sayText(t));u.lang='zh-TW';const v=pickVoice();if(v)u.voice=v;u.rate=1;
+/* iPhone：告訴系統這是「要聽也要播」的聲音，讓聲音走耳機（iOS 16.4 以上才有） */
+function audioMode(){try{if(navigator.audioSession)navigator.audioSession.type=LISTEN?'play-and-record':'playback'}catch(e){}}
+function say(t,force){audioMode();if(!VOICE&&!force)return;try{const u=new SpeechSynthesisUtterance(sayText(t));u.lang='zh-TW';const v=pickVoice();if(v)u.voice=v;u.rate=1;
   u.onstart=()=>srPause(true);u.onend=u.onerror=()=>{if(!speechSynthesis.speaking)srPause(false)};speechSynthesis.speak(u)}catch(e){}}
 function sayOnce(key,t){if(SAID[key])return;SAID[key]=1;say(t)}
 function voiceBtns(){return `<button class="vbtn ${VOICE?'on':''}" onclick="toggleVoice()" aria-label="念步驟">${VOICE?'🔊':'🔈'} 念</button><button class="vbtn ${LISTEN?'on':''}" onclick="toggleListen()" aria-label="用說的操作">🎤 聽</button>`}
 function redrawCook(){if(!$('#cook').classList.contains('show'))return;if(cookMode==='dual'&&DC)drawDual();else drawCookMode()}
 function toggleVoice(){VOICE=!VOICE;lsSet('kc_voice',VOICE?'1':'0');unlockAudio();try{speechSynthesis.cancel()}catch(e){}SAID={};
   if(VOICE)say('好，我會念步驟給你聽',1);redrawCook()}
-function toggleListen(){LISTEN=!LISTEN;lsSet('kc_listen',LISTEN?'1':'0');if(LISTEN){srStart();toast('可以說：完成、上一步、再念一次、開始計時')}else srStop();redrawCook()}
+function toggleListen(){LISTEN=!LISTEN;lsSet('kc_listen',LISTEN?'1':'0');audioMode();if(LISTEN){srStart();toast('可以說：完成、上一步、再念一次、開始計時')}else srStop();redrawCook()}
 function srStart(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!R){LISTEN=false;lsSet('kc_listen','0');toast('這裡不能聽語音，請用 Safari 打開網址再試');redrawCook();return}
   if(SR||srHold)return;try{SR=new R();SR.lang='zh-TW';SR.continuous=true;SR.interimResults=false;
