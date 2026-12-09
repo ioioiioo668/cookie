@@ -531,7 +531,16 @@ nav button.on{background:transparent;color:#fff;border-radius:0;box-shadow:inset
 <input type="file" id="file" accept="image/*" style="display:none">
 
 <script>
-const APP_VERSION='v89 · 12/9 先好的先跳';
+const APP_VERSION='v90 · 12/9 自動更新新版';
+/* GitHub 有快取，手機常常拿到舊版：打開或切回來時偷看一下最新版，有新的就自動換 */
+async function checkNewVersion(){if(!/^https?:/.test(location.protocol)||/script\.google/.test(location.host))return;
+  try{if(typeof DC!=='undefined'&&DC&&DC.phase)return;if(document.querySelector('#cook.show'))return;
+    const t=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text());
+    const v=(t.match(/APP_VERSION='([^']+)'/)||[])[1];if(!v||v===APP_VERSION)return;
+    const tag=v.split(' ')[0];if(sessionStorage.getItem('kc_upd')===tag)return;sessionStorage.setItem('kc_upd',tag);
+    location.replace(location.pathname+'?v='+encodeURIComponent(tag)+location.hash)}catch(e){}}
+window.addEventListener('load',()=>setTimeout(checkNewVersion,1500));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkNewVersion()});
 const COLORS=['#C2410C','#1B5FA8','#237A3B','#7C3AED','#B0124F','#0B7285','#8A4B00'];
 const KLABEL={ingredient:'食材',seasoning:'調味料',tool:'器具',shopping:'採買'};
 const KINDS=['ingredient','seasoning','tool','shopping'];
